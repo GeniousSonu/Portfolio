@@ -78,7 +78,7 @@ Production web portfolio and technical knowledge hub engineered by **SK Sahinur 
 
 ### Prerequisites
 
-- Node.js 22.12+ (matches CI and the Vitest 5 requirement)
+- Node.js 24.x (pinned in `package.json` engines; required by Firebase 13, matches CI and Vercel)
 - npm 9+
 
 ### Setup Instructions

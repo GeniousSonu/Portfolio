@@ -37,6 +37,17 @@ const nextConfig = {
   // Transpile packages that expose TS development source in node_modules
   transpilePackages: ['@sanity/workbench', '@sanity/sdk-react', 'sanity', '@sanity/vision'],
 
+  webpack(config) {
+    // Sanity 6 probes `React.captureOwnerStack?.()`, an export only React's development
+    // build has. The call is optional-chained, but Next's strict export check fails the
+    // production build on the missing name. Relax that check for Sanity's files only.
+    config.module.rules.push({
+      test: /[\\/]node_modules[\\/]sanity[\\/].*\.m?js$/,
+      parser: { exportsPresence: false },
+    });
+    return config;
+  },
+
   // HTTP Response Headers (Security, Caching, PWA)
   async headers() {
     return [
