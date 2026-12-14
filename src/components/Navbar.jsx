@@ -403,7 +403,9 @@ export default function Navbar() {
       <nav
         id="nav"
         ref={navRef}
-        className={`${scrolled ? 'scrolled' : ''} ${hidden ? 'nav-hidden' : ''}`}
+        // Solid pill everywhere except over the homepage hero: inner pages (e.g. the
+        // dark Space/Lounge canvases) would otherwise put theme text on a clashing bg.
+        className={`${scrolled || pathname !== '/' ? 'scrolled' : ''} ${hidden ? 'nav-hidden' : ''}`}
         role="navigation"
         aria-label="Main navigation"
       >

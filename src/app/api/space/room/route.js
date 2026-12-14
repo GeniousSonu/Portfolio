@@ -93,7 +93,10 @@ export async function GET(req) {
     });
   } catch (err) {
     console.error('[API Space Room GET] Error:', err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Could not load this room. Please try again.' },
+      { status: 500 }
+    );
   }
 }
 

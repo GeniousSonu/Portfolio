@@ -156,8 +156,9 @@ export default function VaultPage() {
         <Container>
           <div className={styles.intro}>
             <p className={styles.introText}>
-              Great engineering is never forged in isolation. It is inspired by stories of daring creation,
-              mathematical rigor, foundational system blueprints, and the acoustic textures that power deep flow states.
+              Great engineering is never forged in isolation. It is inspired by stories of daring
+              creation, mathematical rigor, foundational system blueprints, and the acoustic
+              textures that power deep flow states.
             </p>
           </div>
 
@@ -176,7 +177,14 @@ export default function VaultPage() {
                         <div className={styles.itemTitle}>{item.title}</div>
                         <div className={styles.itemMeta}>{item.year}</div>
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--signal, var(--gold))', marginBottom: '0.35rem', fontFamily: 'var(--font-mono)' }}>
+                      <div
+                        style={{
+                          fontSize: '0.78rem',
+                          color: 'var(--gold)',
+                          marginBottom: '0.35rem',
+                          fontFamily: 'var(--font-mono)',
+                        }}
+                      >
                         {item.creator}
                       </div>
                       <p className={styles.itemDesc}>{item.desc}</p>

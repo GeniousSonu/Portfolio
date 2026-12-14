@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -36,37 +36,37 @@
 
 :root {
   --background: #050505;
-  --foreground: #F9FAFB;
-  --card: #0F1115;
-  --card-foreground: #F9FAFB;
-  --popover: #1A1D23;
-  --popover-foreground: #F9FAFB;
-  --primary: #10B981;
+  --foreground: #f9fafb;
+  --card: #0f1115;
+  --card-foreground: #f9fafb;
+  --popover: #1a1d23;
+  --popover-foreground: #f9fafb;
+  --primary: #10b981;
   --primary-foreground: #050505;
-  --secondary: #1A1D23;
-  --secondary-foreground: #F9FAFB;
-  --muted: #1E2229;
-  --muted-foreground: #8A9BAD;
-  --accent: #22262E;
-  --accent-foreground: #F9FAFB;
-  --destructive: #F87171;
-  --destructive-foreground: #FFFFFF;
-  --border: #2A2F38;
-  --input: #2A2F38;
-  --ring: #10B981;
+  --secondary: #1a1d23;
+  --secondary-foreground: #f9fafb;
+  --muted: #1e2229;
+  --muted-foreground: #8a9bad;
+  --accent: #22262e;
+  --accent-foreground: #f9fafb;
+  --destructive: #f87171;
+  --destructive-foreground: #ffffff;
+  --border: #2a2f38;
+  --input: #2a2f38;
+  --ring: #10b981;
   --radius: 0.625rem;
 
   /* Menu Design Tokens (Section 2) */
   --menu-overlay-bg: rgba(5, 7, 12, 0.98);
   --menu-card-bg: rgba(255, 255, 255, 0.035);
   --menu-card-border: rgba(255, 255, 255, 0.08);
-  --menu-card-border-active: rgba(212, 175, 55, 0.6);
-  --menu-accent: #d4af37;
-  --menu-accent-80: rgba(212, 175, 55, 0.8);
-  --menu-accent-70: rgba(212, 175, 55, 0.7);
-  --menu-accent-60: rgba(212, 175, 55, 0.6);
-  --menu-accent-50: rgba(212, 175, 55, 0.5);
-  --menu-accent-25: rgba(212, 175, 55, 0.25);
+  --menu-card-border-active: color-mix(in srgb, var(--gold) 60%, transparent);
+  --menu-accent: #f59e0b;
+  --menu-accent-80: color-mix(in srgb, var(--gold) 80%, transparent);
+  --menu-accent-70: color-mix(in srgb, var(--gold) 70%, transparent);
+  --menu-accent-60: color-mix(in srgb, var(--gold) 60%, transparent);
+  --menu-accent-50: color-mix(in srgb, var(--gold) 50%, transparent);
+  --menu-accent-25: color-mix(in srgb, var(--gold) 25%, transparent);
   --menu-text-title: #f9fafb;
   --menu-text-muted: #6b7280;
   --menu-card-min-height: 96px;
@@ -75,24 +75,24 @@
 
 .dark {
   --background: #050505;
-  --foreground: #F9FAFB;
-  --card: #0F1115;
-  --card-foreground: #F9FAFB;
-  --popover: #1A1D23;
-  --popover-foreground: #F9FAFB;
-  --primary: #10B981;
+  --foreground: #f9fafb;
+  --card: #0f1115;
+  --card-foreground: #f9fafb;
+  --popover: #1a1d23;
+  --popover-foreground: #f9fafb;
+  --primary: #10b981;
   --primary-foreground: #050505;
-  --secondary: #1A1D23;
-  --secondary-foreground: #F9FAFB;
-  --muted: #1E2229;
-  --muted-foreground: #8A9BAD;
-  --accent: #22262E;
-  --accent-foreground: #F9FAFB;
-  --destructive: #F87171;
-  --destructive-foreground: #FFFFFF;
-  --border: #2A2F38;
-  --input: #2A2F38;
-  --ring: #10B981;
+  --secondary: #1a1d23;
+  --secondary-foreground: #f9fafb;
+  --muted: #1e2229;
+  --muted-foreground: #8a9bad;
+  --accent: #22262e;
+  --accent-foreground: #f9fafb;
+  --destructive: #f87171;
+  --destructive-foreground: #ffffff;
+  --border: #2a2f38;
+  --input: #2a2f38;
+  --ring: #10b981;
 }
 
 @keyframes border-beam {
@@ -104,4 +104,3 @@
 .animate-border-beam {
   animation: border-beam calc(var(--duration, 15) * 1s) infinite linear;
 }
-

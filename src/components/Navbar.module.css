@@ -71,7 +71,7 @@
 .dropdownItem:hover,
 .dropdownItem:focus-visible {
   background: rgba(255, 255, 255, 0.05);
-  border-color: var(--border-brass, rgba(212, 175, 55, 0.3));
+  border-color: var(--border-brass, color-mix(in srgb, var(--gold) 30%, transparent));
   color: var(--text-primary);
 }
 
@@ -100,8 +100,8 @@
 }
 
 .dropdownItemCurrent {
-  background: rgba(212, 175, 55, 0.08) !important;
-  border-color: rgba(212, 175, 55, 0.3) !important;
+  background: color-mix(in srgb, var(--gold) 8%, transparent) !important;
+  border-color: color-mix(in srgb, var(--gold) 30%, transparent) !important;
 }
 
 .dropdownItemCurrent .itemLabel {

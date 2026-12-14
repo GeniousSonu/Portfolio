@@ -5,8 +5,8 @@ import {
   checkSpaceRateLimit,
 } from '@/lib/sharedSpace';
 
-const VERIFY_RATE_LIMIT = 10;        // Max 10 verification requests
-const VERIFY_RATE_WINDOW = 10 * 60;  // per 10 minutes
+const VERIFY_RATE_LIMIT = 10; // Max 10 verification requests
+const VERIFY_RATE_WINDOW = 10 * 60; // per 10 minutes
 
 function getClientIp(req) {
   const forwarded = req.headers.get('x-forwarded-for');
@@ -25,7 +25,11 @@ export async function POST(req) {
 
     // 1. IP rate limiting on verify endpoint
     const rateLimitKey = `space:verify:${clientIp}`;
-    const rateStatus = await checkSpaceRateLimit(rateLimitKey, VERIFY_RATE_LIMIT, VERIFY_RATE_WINDOW);
+    const rateStatus = await checkSpaceRateLimit(
+      rateLimitKey,
+      VERIFY_RATE_LIMIT,
+      VERIFY_RATE_WINDOW
+    );
     if (!rateStatus.allowed) {
       return NextResponse.json(
         { error: 'Too many verification attempts. Please wait a few minutes.' },
@@ -36,13 +40,24 @@ export async function POST(req) {
     const body = await req.json().catch(() => ({}));
     const { turnstileToken } = body;
 
-    // 2. Validate Turnstile token with Cloudflare
-    const check = await verifyTurnstileToken(turnstileToken, clientIp);
-    if (!check.success) {
-      return NextResponse.json(
-        { error: check.error || 'Human verification failed. Please try again.' },
-        { status: 403 }
+    // 2. Validate the Turnstile token when the server can. If TURNSTILE_SECRET_KEY is
+    // not configured in production, follow the contact form's policy
+    // (verifyTurnstileSecurity): don't lock every visitor out, rely on the IP rate
+    // limits, signed session tokens, and content sanitization instead.
+    const turnstileUnconfigured =
+      process.env.NODE_ENV === 'production' && !process.env.TURNSTILE_SECRET_KEY;
+    if (turnstileUnconfigured) {
+      console.warn(
+        '[API Space Verify] TURNSTILE_SECRET_KEY not set; issuing rate-limited session.'
       );
+    } else {
+      const check = await verifyTurnstileToken(turnstileToken, clientIp);
+      if (!check.success) {
+        return NextResponse.json(
+          { error: check.error || 'Human verification failed. Please try again.' },
+          { status: 403 }
+        );
+      }
     }
 
     // 3. Issue cryptographic session token (valid for 2 hours, no IP lock)
@@ -54,6 +69,9 @@ export async function POST(req) {
     });
   } catch (err) {
     console.error('[API Space Verify] Error:', err.message);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Verification is temporarily unavailable. Please try again.' },
+      { status: 500 }
+    );
   }
 }

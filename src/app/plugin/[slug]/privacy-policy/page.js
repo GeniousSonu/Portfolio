@@ -148,7 +148,7 @@ export default async function PluginPrivacyPolicyPage({ params }) {
             </p>
             <div
               style={{
-                background: 'rgba(212, 175, 55, 0.05)',
+                background: 'color-mix(in srgb, var(--gold) 5%, transparent)',
                 borderLeft: '4px solid var(--gold)',
                 padding: '1.25rem',
                 borderRadius: '0 8px 8px 0',

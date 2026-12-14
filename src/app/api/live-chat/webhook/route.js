@@ -282,6 +282,6 @@ export async function POST(req) {
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('[LiveChatWebhook] Unexpected webhook handler error:', err);
-    return NextResponse.json({ ok: false, error: err.message });
+    return NextResponse.json({ ok: false });
   }
 }

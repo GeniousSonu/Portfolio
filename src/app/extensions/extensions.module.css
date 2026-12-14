@@ -15,7 +15,11 @@
   transform: translateX(-50%);
   width: min(720px, 90vw);
   height: 320px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--gold) 5%, transparent) 0%,
+    transparent 70%
+  );
   pointer-events: none;
   z-index: 0;
 }
@@ -37,6 +41,9 @@
 }
 
 .breadcrumbLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--text-muted);
   text-decoration: none;
   transition: color 150ms ease;
@@ -98,7 +105,7 @@
 }
 
 .featuredCard:hover {
-  border-color: rgba(212, 175, 55, 0.35);
+  border-color: color-mix(in srgb, var(--gold) 35%, transparent);
   box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.4);
 }
 
@@ -109,7 +116,7 @@
 }
 
 :global(html[data-theme='light']) .featuredCard:hover {
-  border-color: rgba(212, 175, 55, 0.5);
+  border-color: color-mix(in srgb, var(--gold) 50%, transparent);
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
 }
 

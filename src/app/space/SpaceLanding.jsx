@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
@@ -102,7 +102,7 @@ export default function SpaceLanding() {
         addOrUpdateRoomHistory(data.roomId, data.content || '');
         transitionRouter.push(`/space/${data.roomId}`);
       } else {
-        setJoinError(data.error || "Could not verify room. Please check the code.");
+        setJoinError(data.error || 'Could not verify room. Please check the code.');
       }
     } catch (err) {
       console.error('Join verification failed:', err);
@@ -130,25 +130,31 @@ export default function SpaceLanding() {
             <span>✦ Instant Multi-Device Sync</span>
           </div>
 
-          <h1 className={styles.landingTitle}>
-            AirDrop for text across all your devices.
-          </h1>
+          <h1 className={styles.landingTitle}>AirDrop for text across all your devices.</h1>
 
           <p className={styles.landingSubtitle}>
-            Instant ephemeral scratchpads connecting your laptop, phone, and colleagues.
-            Zero logins, instant QR pairing, and 48-hour auto-clean.
+            Instant ephemeral scratchpads connecting your laptop, phone, and colleagues. Zero
+            logins, instant QR pairing, and 48-hour auto-clean.
           </p>
 
           {/* Error Banner */}
           {errorMsg && (
-            <div className={styles.noticeBanner} role="alert" style={{ width: '100%', maxWidth: '520px' }}>
+            <div
+              className={styles.noticeBanner}
+              role="alert"
+              style={{ width: '100%', maxWidth: '520px' }}
+            >
               <span>⚠️ {errorMsg}</span>
             </div>
           )}
 
           {/* Limit Notice Banner */}
           {limitNotice && (
-            <div className={styles.roomLimitBanner} role="alert" style={{ width: '100%', maxWidth: '520px' }}>
+            <div
+              className={styles.roomLimitBanner}
+              role="alert"
+              style={{ width: '100%', maxWidth: '520px' }}
+            >
               <span>⚠️ {limitNotice}</span>
             </div>
           )}
@@ -166,7 +172,16 @@ export default function SpaceLanding() {
                 </>
               ) : (
                 <>
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <line x1="12" y1="5" x2="12" y2="19" />
                     <line x1="5" y1="12" x2="19" y2="12" />
                   </svg>
@@ -176,7 +191,10 @@ export default function SpaceLanding() {
             </button>
 
             {/* Quick Join Input */}
-            <form onSubmit={handleJoinByCode} style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}>
+            <form
+              onSubmit={handleJoinByCode}
+              style={{ display: 'flex', gap: '0.4rem', alignItems: 'center' }}
+            >
               <input
                 type="text"
                 value={roomCodeInput}
@@ -188,12 +206,12 @@ export default function SpaceLanding() {
                 maxLength={16}
                 disabled={isCheckingCode}
                 style={{
-                  background: 'rgba(255, 255, 255, 0.04)',
+                  background: 'var(--border-dim)',
                   border: joinError ? '1px solid #ef4444' : '1px solid rgba(255, 255, 255, 0.1)',
                   borderRadius: '8px',
                   padding: '0.62rem 0.85rem',
                   fontSize: '0.8rem',
-                  color: '#f8fafc',
+                  color: 'var(--text-primary)',
                   fontFamily: 'var(--font-mono, monospace)',
                   outline: 'none',
                   width: '155px',
@@ -221,7 +239,7 @@ export default function SpaceLanding() {
                 maxWidth: '520px',
                 borderColor: 'rgba(239, 68, 68, 0.3)',
                 background: 'rgba(239, 68, 68, 0.06)',
-                color: '#fca5a5',
+                color: 'var(--red)',
               }}
             >
               <span>{joinError}</span>
@@ -229,7 +247,7 @@ export default function SpaceLanding() {
                 type="button"
                 className={styles.noticeActionBtn}
                 onClick={handleCreateRoom}
-                style={{ borderColor: 'rgba(16, 185, 129, 0.4)', color: '#10b981' }}
+                style={{ borderColor: 'rgba(16, 185, 129, 0.4)', color: 'var(--green)' }}
               >
                 Create a new room instead
               </button>
@@ -245,9 +263,31 @@ export default function SpaceLanding() {
 
         {/* Recent Rooms Section (if visitor has created or visited rooms) */}
         {recentRooms.length > 0 && (
-          <section style={{ marginTop: '2rem', width: '100%', maxWidth: '640px', margin: '2rem auto 0 auto' }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem' }}>
-              <span style={{ fontSize: '0.78rem', fontWeight: 600, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+          <section
+            style={{
+              marginTop: '2rem',
+              width: '100%',
+              maxWidth: '640px',
+              margin: '2rem auto 0 auto',
+            }}
+          >
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: '0.75rem',
+              }}
+            >
+              <span
+                style={{
+                  fontSize: '0.78rem',
+                  fontWeight: 600,
+                  color: 'var(--text-secondary)',
+                  textTransform: 'uppercase',
+                  letterSpacing: '0.06em',
+                }}
+              >
                 Your Active Rooms ({recentRooms.length}/{MAX_ACTIVE_ROOMS})
               </span>
             </div>
@@ -261,7 +301,7 @@ export default function SpaceLanding() {
                     alignItems: 'center',
                     justifyContent: 'space-between',
                     padding: '0.75rem 1rem',
-                    background: '#0b0f19',
+                    background: 'var(--surface-card)',
                     border: '1px solid rgba(255, 255, 255, 0.08)',
                     borderRadius: '8px',
                     cursor: 'pointer',
@@ -273,23 +313,47 @@ export default function SpaceLanding() {
                     if (e.key === 'Enter') transitionRouter.push(`/space/${r.roomId}`);
                   }}
                 >
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.2rem', overflow: 'hidden' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.2rem',
+                      overflow: 'hidden',
+                    }}
+                  >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                      <span style={{ fontFamily: 'var(--font-mono, monospace)', fontWeight: 600, color: '#10b981', fontSize: '0.85rem', textTransform: 'uppercase' }}>
+                      <span
+                        style={{
+                          fontFamily: 'var(--font-mono, monospace)',
+                          fontWeight: 600,
+                          color: 'var(--green)',
+                          fontSize: '0.85rem',
+                          textTransform: 'uppercase',
+                        }}
+                      >
                         {r.roomId}
                       </span>
-                      <span style={{ fontSize: '0.7rem', color: '#64748b' }}>
+                      <span style={{ fontSize: '0.7rem', color: 'var(--text-muted)' }}>
                         • {new Date(r.lastVisitedAt).toLocaleDateString()}
                       </span>
                     </div>
                     {r.preview && (
-                      <span style={{ fontSize: '0.74rem', color: '#94a3b8', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '400px' }}>
+                      <span
+                        style={{
+                          fontSize: '0.74rem',
+                          color: 'var(--text-secondary)',
+                          whiteSpace: 'nowrap',
+                          overflow: 'hidden',
+                          textOverflow: 'ellipsis',
+                          maxWidth: '400px',
+                        }}
+                      >
                         &ldquo;{r.preview}&rdquo;
                       </span>
                     )}
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span style={{ fontSize: '0.74rem', color: '#10b981', fontWeight: 500 }}>
+                    <span style={{ fontSize: '0.74rem', color: 'var(--green)', fontWeight: 500 }}>
                       Open →
                     </span>
                     <button
@@ -314,7 +378,8 @@ export default function SpaceLanding() {
             <div className={styles.featureIcon}>⚡</div>
             <h2 className={styles.featureTitle}>Instant QR Pairing</h2>
             <p className={styles.featureDesc}>
-              Scan the room QR code with your phone camera to instantly share text, code snippets, or links without typing long URLs or authenticating.
+              Scan the room QR code with your phone camera to instantly share text, code snippets,
+              or links without typing long URLs or authenticating.
             </p>
           </div>
 
@@ -322,7 +387,8 @@ export default function SpaceLanding() {
             <div className={styles.featureIcon}>🔒</div>
             <h2 className={styles.featureTitle}>48-Hour Ephemeral Privacy</h2>
             <p className={styles.featureDesc}>
-              Rooms automatically self-destruct after 48 hours of inactivity. No logins, accounts, or persistent personal logs are stored.
+              Rooms automatically self-destruct after 48 hours of inactivity. No logins, accounts,
+              or persistent personal logs are stored.
             </p>
           </div>
 
@@ -330,7 +396,8 @@ export default function SpaceLanding() {
             <div className={styles.featureIcon}>📡</div>
             <h2 className={styles.featureTitle}>Real-time Edge Sync</h2>
             <p className={styles.featureDesc}>
-              Sub-second collaborative typing powered by websockets with live presence count, offline detection, and typing conflict protection.
+              Sub-second collaborative typing powered by websockets with live presence count,
+              offline detection, and typing conflict protection.
             </p>
           </div>
         </section>

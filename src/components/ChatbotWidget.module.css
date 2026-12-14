@@ -12,6 +12,13 @@
   font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif);
 }
 
+/* The wrapper is position:fixed + z-index, i.e. its own stacking context, so the
+   open panel's z-index only counts inside it. Lift the whole widget above the
+   navbar (1000) and the studio dock / chapter rail (100055-100060) while open. */
+.widgetWrapperOpen {
+  z-index: 100070;
+}
+
 :global(body.mobile-nav-active) .widgetWrapper {
   display: none !important;
   visibility: hidden !important;
@@ -258,12 +265,26 @@
 
 /* ─── Chat Window Panel ─── */
 .chatPanel {
+  /* The panel is dark in both site themes; pin the shared tokens it reads to their
+     dark values so light-mode text colours never land on the dark surface. */
+  --text-primary: #eceae4;
+  --text-secondary: #a1a1aa;
+  --text-muted: #94a3b8;
+  --signal: #10b981;
+  --gold: #f59e0b;
+  --red: #f87171;
+  --surface-1: #0a1120;
+  --surface-2: #131f37;
+  --border-color: rgba(255, 255, 255, 0.12);
+
+  color-scheme: dark;
   position: fixed;
   bottom: 5.5rem;
   right: 1.5rem;
   width: 390px;
   height: 550px;
-  max-height: calc(100vh - 110px);
+  /* Leave the floating navbar (top 18px + 52px) visible above the panel. */
+  max-height: calc(100dvh - 5.5rem - 5.5rem);
   background: rgba(10, 13, 20, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.13);
   border-radius: 18px;

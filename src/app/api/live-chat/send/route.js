@@ -255,7 +255,7 @@ export async function POST(req) {
   } catch (err) {
     console.error('[LiveChat] Unexpected error in /api/live-chat/send:', err);
     return NextResponse.json(
-      { error: err.message || 'Internal server error processing live chat message.' },
+      { error: 'Internal server error processing live chat message.' },
       { status: 500 }
     );
   }

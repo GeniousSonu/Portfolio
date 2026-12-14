@@ -156,7 +156,7 @@ export default async function PluginChangelogPage({ params }) {
                 background: 'var(--graphite, #0f1115)',
                 border:
                   idx === 0
-                    ? '1px solid rgba(212, 175, 55, 0.4)'
+                    ? '1px solid color-mix(in srgb, var(--gold) 40%, transparent)'
                     : '1px solid var(--border, #2a2f38)',
                 borderRadius: '16px',
                 padding: '2rem',
@@ -182,7 +182,7 @@ export default async function PluginChangelogPage({ params }) {
                   {idx === 0 && (
                     <span
                       style={{
-                        background: 'rgba(212, 175, 55, 0.2)',
+                        background: 'color-mix(in srgb, var(--gold) 20%, transparent)',
                         color: 'var(--gold-bright)',
                         fontFamily: 'var(--font-mono)',
                         fontSize: '0.72rem',
@@ -220,7 +220,7 @@ export default async function PluginChangelogPage({ params }) {
                   let tagBg = 'rgba(255, 255, 255, 0.08)';
                   let tagColor = 'var(--text-primary)';
                   if (ch.type === 'Feature') {
-                    tagBg = 'rgba(212, 175, 55, 0.15)';
+                    tagBg = 'color-mix(in srgb, var(--gold) 15%, transparent)';
                     tagColor = 'var(--gold-bright)';
                   } else if (ch.type === 'Fix') {
                     tagBg = 'rgba(96, 165, 250, 0.15)';

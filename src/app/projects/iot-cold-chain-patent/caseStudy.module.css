@@ -62,7 +62,7 @@
   font-size: 12px;
   font-weight: 600;
   color: var(--gold-bright);
-  background: rgba(212, 175, 55, 0.1);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
   border: 1px solid var(--border-brass);
   padding: 6px 14px;
   border-radius: var(--radius-sm);

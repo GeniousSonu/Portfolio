@@ -928,7 +928,7 @@ export default function ChatbotWidget() {
   const shortVisitorName = visitorName.split(' ')[0] || visitorName;
 
   return (
-    <div className={styles.widgetWrapper}>
+    <div className={`${styles.widgetWrapper} ${isOpen ? styles.widgetWrapperOpen : ''}`}>
       {/* Floating Trigger Button */}
       {!isOpen && isTriggerVisible && (
         <div className={styles.triggerWrapper}>

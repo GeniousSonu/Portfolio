@@ -148,10 +148,11 @@
 .dotsWrapper {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
 }
 
 .dotBtn {
+  position: relative;
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -160,6 +161,13 @@
   padding: 0;
   cursor: pointer;
   transition: all 0.25s ease;
+}
+
+/* Invisible 24px hit area around the 8px dot (WCAG 2.5.8) */
+.dotBtn::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
 }
 
 .dotBtn.activeDot {

@@ -50,6 +50,9 @@
 }
 
 .breadcrumbLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--text-secondary);
   text-decoration: none;
   transition: color 0.2s ease;

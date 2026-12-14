@@ -127,15 +127,15 @@ export default async function PluginTermsPage({ params }) {
           {/* Legal Notice Callout */}
           <div
             style={{
-              background: 'rgba(234, 179, 8, 0.08)',
-              border: '1px solid rgba(234, 179, 8, 0.25)',
+              background: 'color-mix(in srgb, var(--amber) 8%, transparent)',
+              border: '1px solid color-mix(in srgb, var(--amber) 35%, transparent)',
               borderRadius: '10px',
               padding: '1.25rem 1.5rem',
               marginBottom: '2.5rem',
               color: 'var(--text-primary)',
             }}
           >
-            <div style={{ fontWeight: 600, color: '#facc15', marginBottom: '0.4rem' }}>
+            <div style={{ fontWeight: 600, color: 'var(--amber)', marginBottom: '0.4rem' }}>
               📋 Legal Notice &amp; Identification
             </div>
             <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
@@ -261,8 +261,8 @@ export default async function PluginTermsPage({ params }) {
             </ul>
             <div
               style={{
-                background: 'rgba(212, 175, 55, 0.06)',
-                border: '1px solid rgba(212, 175, 55, 0.25)',
+                background: 'color-mix(in srgb, var(--gold) 6%, transparent)',
+                border: '1px solid color-mix(in srgb, var(--gold) 25%, transparent)',
                 borderRadius: '8px',
                 padding: '1.25rem 1.5rem',
                 marginBottom: '1rem',

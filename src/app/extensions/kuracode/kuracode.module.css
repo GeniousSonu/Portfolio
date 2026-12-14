@@ -24,7 +24,11 @@
   transform: translateX(-50%);
   width: min(800px, 90vw);
   height: 360px;
-  background: radial-gradient(circle, rgba(212, 175, 55, 0.05) 0%, rgba(0, 0, 0, 0) 70%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--gold) 5%, transparent) 0%,
+    rgba(0, 0, 0, 0) 70%
+  );
   pointer-events: none;
   z-index: 0;
 }
@@ -46,6 +50,9 @@
 }
 
 .breadcrumbLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--text-muted, #94a3b8);
   text-decoration: none;
   transition: color 0.15s ease;
@@ -100,6 +107,9 @@
 }
 
 .subnavLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-secondary, #94a3b8);
@@ -115,9 +125,9 @@
 }
 
 .subnavLinkActive {
-  color: var(--gold, #d4af37);
+  color: var(--gold);
   font-weight: 600;
-  background: rgba(212, 175, 55, 0.1);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 /* Page Header Common */
@@ -131,12 +141,12 @@
   gap: 6px;
   padding: 4px 12px;
   border-radius: 9999px;
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
   font-family: var(--font-mono, monospace);
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--gold, #d4af37);
+  color: var(--gold);
   margin-bottom: 14px;
 }
 
@@ -171,11 +181,11 @@
   gap: 8px;
   padding: 5px 14px;
   border-radius: 9999px;
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
   font-family: var(--font-mono, monospace);
   font-size: 0.78rem;
-  color: var(--gold, #d4af37);
+  color: var(--gold);
   font-weight: 600;
   margin-bottom: 20px;
 }
@@ -191,7 +201,7 @@
 }
 
 .titleGradient {
-  background: linear-gradient(135deg, var(--text-primary, #f9fafb) 30%, var(--gold, #d4af37) 100%);
+  background: linear-gradient(135deg, var(--text-primary, #f9fafb) 30%, var(--gold) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -221,7 +231,7 @@
   gap: 8px;
   padding: 12px 24px;
   border-radius: 9999px;
-  background: var(--gold, #d4af37);
+  background: var(--gold);
   color: var(--void) !important;
   font-weight: 700;
   font-size: 0.925rem;
@@ -235,9 +245,9 @@
 }
 
 .primaryBtn:hover {
-  background: var(--gold-bright, #e5c158);
+  background: var(--gold-bright);
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 .secondaryBtn {
@@ -260,7 +270,7 @@
 
 .secondaryBtn:hover {
   background: var(--border-dim);
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 /* Browser Mockup Showcase Frame */
@@ -316,19 +326,19 @@
 }
 
 .card:hover {
-  border-color: rgba(212, 175, 55, 0.25);
+  border-color: color-mix(in srgb, var(--gold) 25%, transparent);
 }
 
 .cardIcon {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.15);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 15%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--gold, #d4af37);
+  color: var(--gold);
   margin-bottom: 16px;
 }
 
@@ -371,10 +381,10 @@
   font-family: var(--font-mono, monospace);
   font-size: 0.8rem;
   font-weight: 700;
-  color: var(--gold, #d4af37);
+  color: var(--gold);
   padding: 2px 8px;
   border-radius: 4px;
-  background: rgba(212, 175, 55, 0.1);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
   align-self: flex-start;
 }
 
@@ -416,13 +426,13 @@
 
 .faqNavPill:hover {
   color: var(--text-primary, #f1f5f9);
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .faqNavPillActive {
-  background: rgba(212, 175, 55, 0.1);
-  border-color: rgba(212, 175, 55, 0.3);
-  color: var(--gold, #d4af37);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 30%, transparent);
+  color: var(--gold);
   font-weight: 600;
 }
 
@@ -472,11 +482,11 @@
 }
 
 .faqAccordion:hover {
-  border-color: rgba(212, 175, 55, 0.25);
+  border-color: color-mix(in srgb, var(--gold) 25%, transparent);
 }
 
 .faqAccordion[open] {
-  border-color: rgba(212, 175, 55, 0.35);
+  border-color: color-mix(in srgb, var(--gold) 35%, transparent);
   background: rgba(12, 18, 30, 0.95);
 }
 
@@ -510,7 +520,7 @@
 
 .faqAccordion[open] .faqChevron {
   transform: rotate(180deg);
-  color: var(--gold, #d4af37);
+  color: var(--gold);
 }
 
 .faqContent {
@@ -524,7 +534,7 @@
 }
 
 .faqContent a {
-  color: var(--gold, #d4af37);
+  color: var(--gold);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -581,7 +591,7 @@
 }
 
 .roadmapCard:hover {
-  border-color: rgba(212, 175, 55, 0.2);
+  border-color: color-mix(in srgb, var(--gold) 20%, transparent);
 }
 
 .roadmapCardHeader {
@@ -615,9 +625,9 @@
 }
 
 .statusAvailable {
-  background: rgba(212, 175, 55, 0.12);
-  color: var(--gold, #d4af37);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  color: var(--gold);
+  border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
 }
 
 .statusProgress {
@@ -659,19 +669,19 @@
 }
 
 .supportCard:hover {
-  border-color: rgba(212, 175, 55, 0.25);
+  border-color: color-mix(in srgb, var(--gold) 25%, transparent);
 }
 
 .supportCardIcon {
   width: 42px;
   height: 42px;
   border-radius: 10px;
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.18);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 18%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--gold, #d4af37);
+  color: var(--gold);
 }
 
 .supportCardTitle {
@@ -693,7 +703,7 @@
   gap: 6px;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--gold, #d4af37);
+  color: var(--gold);
   text-decoration: none;
   transition: gap 0.15s ease;
 }
@@ -743,13 +753,13 @@
 
 .demoTab:hover {
   color: var(--text-primary, #f1f5f9);
-  border-color: rgba(212, 175, 55, 0.3);
+  border-color: color-mix(in srgb, var(--gold) 30%, transparent);
 }
 
 .demoTabActive {
-  background: rgba(212, 175, 55, 0.12);
-  border-color: rgba(212, 175, 55, 0.35);
-  color: var(--gold, #d4af37);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+  color: var(--gold);
 }
 
 .demoSplit {

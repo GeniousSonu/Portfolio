@@ -10,9 +10,7 @@ export async function generateMetadata({ searchParams }) {
   const isSyncLanding = mode === 'sync';
 
   return {
-    title: isSyncLanding
-      ? 'Space — Instant Multi-Device Sync — SK Sahinur Islam'
-      : 'Space — Collaborative Scratchpad — SK Sahinur Islam',
+    title: isSyncLanding ? 'Space — Instant Multi-Device Sync' : 'Space — Collaborative Scratchpad',
     description: isSyncLanding
       ? 'Instant ephemeral sync rooms for text and code across your phone and laptop with zero logins.'
       : 'Shared real-time collaborative scratchpad and instant multi-device sync rooms.',

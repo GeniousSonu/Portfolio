@@ -216,7 +216,10 @@ export async function POST(req) {
     });
   } catch (err) {
     console.error('[API Space POST] Error:', err.message);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Could not save the scratchpad. Please try again.' },
+      { status: 500 }
+    );
   }
 }
 

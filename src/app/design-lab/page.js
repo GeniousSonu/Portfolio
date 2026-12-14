@@ -55,7 +55,7 @@ export default function DesignLabPage() {
             style={{ background: 'var(--gold)', color: '#0B0D0E' }}
           >
             <span className={styles.swatchLabel}>--gold</span>
-            <span className={styles.swatchHex}>#D4AF37</span>
+            <span className={styles.swatchHex}>var(--gold)</span>
           </div>
           <div
             className={styles.swatchCard}

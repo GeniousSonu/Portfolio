@@ -19,7 +19,9 @@
   padding-bottom: max(32px, env(safe-area-inset-bottom));
   opacity: 0;
   visibility: hidden;
-  transition: opacity 160ms cubic-bezier(0.16, 1, 0.3, 1), visibility 160ms;
+  transition:
+    opacity 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 160ms;
   pointer-events: none;
 }
 
@@ -75,7 +77,10 @@
   cursor: pointer;
   color: inherit;
   font-family: inherit;
-  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    transform 120ms ease;
   outline: none;
 }
 
@@ -90,7 +95,7 @@
 }
 
 .searchBtn:focus-visible {
-  outline: 2px solid var(--menu-accent, #d4af37);
+  outline: 2px solid var(--menu-accent);
   outline-offset: 2px;
 }
 
@@ -119,11 +124,11 @@
   line-height: 16px;
   font-weight: 500;
   letter-spacing: +0.06em;
-  color: var(--menu-accent, #d4af37);
+  color: var(--menu-accent);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 6px;
   padding: 2px 6px;
-  background: rgba(212, 175, 55, 0.08);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
   user-select: none;
 }
 
@@ -141,7 +146,9 @@
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
-  transition: background 120ms ease, border-color 120ms ease;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
   outline: none;
 }
 
@@ -155,7 +162,7 @@
 }
 
 .closeBtn:focus-visible {
-  outline: 2px solid var(--menu-accent, #d4af37);
+  outline: 2px solid var(--menu-accent);
   outline-offset: 2px;
 }
 
@@ -212,7 +219,7 @@
 }
 
 .segmentBtn:focus-visible {
-  outline: 2px solid var(--menu-accent, #d4af37);
+  outline: 2px solid var(--menu-accent);
   outline-offset: 2px;
 }
 
@@ -241,7 +248,7 @@
   font-weight: 500;
   letter-spacing: +0.18em;
   text-transform: uppercase;
-  color: var(--menu-accent-80, rgba(212, 175, 55, 0.8));
+  color: var(--menu-accent-80, color-mix(in srgb, var(--gold) 80%, transparent));
 }
 
 .countChip {
@@ -251,14 +258,14 @@
   height: 20px;
   padding: 0 6px;
   border-radius: 9999px;
-  border: 1px solid var(--menu-accent-25, rgba(212, 175, 55, 0.25));
+  border: 1px solid var(--menu-accent-25, color-mix(in srgb, var(--gold) 25%, transparent));
   font-family: var(--font-mono, monospace);
   font-size: 10px;
   line-height: 16px;
   font-weight: 400;
   letter-spacing: +0.08em;
-  color: var(--menu-accent-70, rgba(212, 175, 55, 0.7));
-  background: rgba(212, 175, 55, 0.05);
+  color: var(--menu-accent-70, color-mix(in srgb, var(--gold) 70%, transparent));
+  background: color-mix(in srgb, var(--gold) 5%, transparent);
 }
 
 .hairlineRule {
@@ -295,7 +302,10 @@
   border: 1px solid var(--menu-card-border, rgba(255, 255, 255, 0.08));
   text-decoration: none;
   box-sizing: border-box;
-  transition: transform 120ms ease-out, background 120ms ease-out, border-color 120ms ease-out;
+  transition:
+    transform 120ms ease-out,
+    background 120ms ease-out,
+    border-color 120ms ease-out;
   outline: none;
   cursor: pointer;
   opacity: 0;
@@ -314,11 +324,11 @@
 .card:active {
   transform: scale(0.96);
   background: rgba(255, 255, 255, 0.06);
-  border-color: var(--menu-accent-50, rgba(212, 175, 55, 0.5));
+  border-color: var(--menu-accent-50, color-mix(in srgb, var(--gold) 50%, transparent));
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--menu-accent, #d4af37);
+  outline: 2px solid var(--menu-accent);
   outline-offset: 2px;
 }
 
@@ -332,7 +342,7 @@
   }
 
   .card:hover .externalArrow {
-    color: var(--menu-accent, #d4af37);
+    color: var(--menu-accent);
     transform: translate(2px, -2px);
   }
 }
@@ -353,14 +363,16 @@
 }
 
 .card:active .cardIcon {
-  color: var(--menu-accent, #d4af37);
+  color: var(--menu-accent);
 }
 
 .externalArrow {
   font-size: 14px;
   line-height: 1;
-  color: var(--menu-accent-70, rgba(212, 175, 55, 0.7));
-  transition: transform 180ms ease, color 180ms ease;
+  color: var(--menu-accent-70, color-mix(in srgb, var(--gold) 70%, transparent));
+  transition:
+    transform 180ms ease,
+    color 180ms ease;
   user-select: none;
 }
 
@@ -425,11 +437,11 @@
 }
 
 .statusLink:hover {
-  color: var(--menu-accent, #d4af37);
+  color: var(--menu-accent);
 }
 
 .statusLink:focus-visible {
-  outline: 2px solid var(--menu-accent, #d4af37);
+  outline: 2px solid var(--menu-accent);
   outline-offset: 2px;
 }
 
@@ -463,7 +475,7 @@
 }
 
 .flatRow:focus-visible {
-  outline: 2px solid var(--menu-accent, #d4af37);
+  outline: 2px solid var(--menu-accent);
   outline-offset: 2px;
 }
 
@@ -502,7 +514,9 @@
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    transition: background 120ms ease, border-color 120ms ease !important;
+    transition:
+      background 120ms ease,
+      border-color 120ms ease !important;
   }
 
   .switcherIndicator {

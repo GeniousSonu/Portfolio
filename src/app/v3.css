@@ -272,14 +272,14 @@ html[data-v3='true'][data-theme='dark'] {
   --surface-card: #121b2e;
   --border: rgba(244, 241, 232, 0.14);
   --border-hairline: rgba(244, 241, 232, 0.1);
-  --border-brass: rgba(212, 175, 55, 0.36);
+  --border-brass: rgba(245, 158, 11, 0.36);
   --border-dim: rgba(244, 241, 232, 0.07);
   --text-primary: #f4f1e8;
   --text-secondary: #cfd6e2;
   --text-muted: #a5b0c4;
-  --gold: #d4af37;
-  --gold-dim: rgba(212, 175, 55, 0.5);
-  --gold-bright: #e5c158;
+  --gold: #f59e0b;
+  --gold-dim: rgba(245, 158, 11, 0.5);
+  --gold-bright: #fbbf24;
   --signal: #10b981;
   --green: #10b981;
   --amber: #ffb84d;
@@ -3517,7 +3517,7 @@ html.v3-theme-transition::view-transition-new(root) {
   padding: 0.45rem 0.9rem;
   border-radius: var(--v3-radius-sm);
   border: var(--v3-hairline) solid var(--v3-accent);
-  background: var(--v3-accent-tint, rgba(212, 175, 55, 0.12));
+  background: var(--v3-accent-tint, color-mix(in srgb, var(--gold) 12%, transparent));
   color: var(--v3-accent-ink, var(--v3-text-bright));
   text-decoration: none;
   transition: all 0.2s ease;
@@ -3538,7 +3538,7 @@ html.v3-theme-transition::view-transition-new(root) {
 .v3-role-link-btn--ghost:hover {
   border-color: var(--v3-accent);
   color: var(--v3-accent-ink, var(--v3-text-bright));
-  background: var(--v3-accent-tint, rgba(212, 175, 55, 0.08));
+  background: var(--v3-accent-tint, color-mix(in srgb, var(--gold) 8%, transparent));
 }
 
 /* past track record -------------------------------------------- */
@@ -5910,7 +5910,7 @@ html.v3-theme-transition::view-transition-new(root) {
     gap: 0.75rem;
     padding: 0.25rem 0.4rem 0.65rem;
     scrollbar-width: thin;
-    scrollbar-color: var(--v3-accent, #d4af37) rgba(255, 255, 255, 0.05);
+    scrollbar-color: var(--v3-accent, var(--gold)) rgba(255, 255, 255, 0.05);
   }
 
   .v3-socials-grid::-webkit-scrollbar {
@@ -5923,7 +5923,7 @@ html.v3-theme-transition::view-transition-new(root) {
   }
 
   .v3-socials-grid::-webkit-scrollbar-thumb {
-    background: var(--v3-accent, #d4af37);
+    background: var(--v3-accent, var(--gold));
     border-radius: 9999px;
   }
 
@@ -6452,7 +6452,9 @@ html[data-theme='dark'] .v3-stacked-card {
   }
 
   .v3-stacked-card-inner {
-    grid-template-columns: 1fr;
+    /* minmax(0, 1fr): a long frame CTA ("View Patent Document") must not widen the
+       single column past the phone viewport */
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.85rem;
     align-content: start;
   }
@@ -6987,10 +6989,11 @@ html[data-theme='dark'] .is-tangerine .v3-bullet-val {
 
 .v3-frame-footer-bar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   padding: 12px 6px 4px;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
 }
 
 .v3-frame-footer-title {
@@ -7069,6 +7072,9 @@ html[data-theme='light'] .v3-contact-email-row {
 }
 
 .v3-contact-email-address {
+  /* Long address must wrap inside the card on phones instead of running off-screen */
+  max-width: 100%;
+  overflow-wrap: anywhere;
   font-family: var(--font-sans);
   font-size: clamp(1.4rem, 3.5vw, 2.4rem);
   font-weight: 800;
@@ -7699,4 +7705,26 @@ html[data-theme='light'] .v3-contact-email-address {
   .v3-studio {
     display: none;
   }
+}
+
+/* Project device frames: white bezel suits the day palette; in night mode it was a
+   bright white slab on a dark page. Use the raised night surface and light ink. */
+html[data-theme='dark'] .v3-tilted-frame {
+  background: var(--v3-surface-raised);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.55),
+    0 0 0 1px var(--v3-border);
+}
+
+html[data-theme='dark'] .v3-frame-footer-title {
+  color: var(--v3-text);
+}
+
+html[data-theme='dark'] .v3-frame-cta-btn {
+  background: var(--v3-accent);
+  color: #0b0d0e !important;
+}
+
+html[data-theme='dark'] .v3-frame-cta-btn:hover {
+  background: var(--v3-accent-strong);
 }

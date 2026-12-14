@@ -14,7 +14,11 @@
   width: 100%;
   max-width: 1200px;
   height: 480px;
-  background: radial-gradient(circle 500px at 50% 80px, rgba(212, 175, 55, 0.05), transparent 70%);
+  background: radial-gradient(
+    circle 500px at 50% 80px,
+    color-mix(in srgb, var(--gold) 5%, transparent),
+    transparent 70%
+  );
   pointer-events: none;
   z-index: 0;
 }
@@ -38,7 +42,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.85rem;
-  background: rgba(212, 175, 55, 0.08);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
   border: 1px solid var(--border-brass);
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
@@ -97,7 +101,7 @@
 .searchInput:focus {
   outline: none;
   border-color: var(--border-brass);
-  box-shadow: 0 0 16px rgba(212, 175, 55, 0.12);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--gold) 12%, transparent);
   background: var(--surface-obsidian);
 }
 
@@ -136,7 +140,7 @@
 }
 
 .categoryBtnActive {
-  background: rgba(212, 175, 55, 0.15) !important;
+  background: color-mix(in srgb, var(--gold) 15%, transparent) !important;
   color: var(--gold) !important;
   border-color: var(--border-brass) !important;
 }
@@ -200,8 +204,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(212, 175, 55, 0.15);
-  border: 1px solid rgba(212, 175, 55, 0.35);
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 35%, transparent);
   color: var(--gold);
   font-size: 0.75rem;
   font-weight: 600;
@@ -295,7 +299,7 @@
   border-color: var(--border-brass);
   box-shadow:
     0 12px 28px rgba(0, 0, 0, 0.4),
-    0 0 16px rgba(212, 175, 55, 0.06);
+    0 0 16px color-mix(in srgb, var(--gold) 6%, transparent);
 }
 
 .cardImageWrapper {

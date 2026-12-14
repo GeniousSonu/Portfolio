@@ -24,7 +24,13 @@ import {
   setLoungeDisplayName,
   addOrUpdateRoomHistory,
 } from '@/lib/loungeHistory';
-import { PresenterManager, ViewerManager, VoiceMeshManager, AUDIO_CONSTRAINTS, getMicrophoneStream } from '@/lib/webrtcStar';
+import {
+  PresenterManager,
+  ViewerManager,
+  VoiceMeshManager,
+  AUDIO_CONSTRAINTS,
+  getMicrophoneStream,
+} from '@/lib/webrtcStar';
 import LoungeParticleCanvas from '@/components/LoungeParticleCanvas';
 import LoungeChat from '@/components/LoungeChat';
 import LoungeYouTubePlayer, { extractYouTubeId } from '@/components/LoungeYouTubePlayer';
@@ -300,7 +306,12 @@ export default function LoungeRoomView({ roomId }) {
 
           const color = ORB_COLORS[currentCount % ORB_COLORS.length];
 
-          console.log('[COUNTER_DEBUG] Incrementing participantCount from', currentCount, 'to', currentCount + 1);
+          console.log(
+            '[COUNTER_DEBUG] Incrementing participantCount from',
+            currentCount,
+            'to',
+            currentCount + 1
+          );
           transaction.update(roomRef, {
             participantCount: currentCount + 1,
             updatedAt: serverTimestamp(),
@@ -327,10 +338,14 @@ export default function LoungeRoomView({ roomId }) {
         console.error('[The Lounge] Join transaction error:', err);
         if (err.message === 'NOT_FOUND') {
           setJoinStatus('not_found');
-          setErrorMessage('This lounge session does not exist. It may have been closed or expired.');
+          setErrorMessage(
+            'This lounge session does not exist. It may have been closed or expired.'
+          );
         } else if (err.message === 'ROOM_FULL') {
           setJoinStatus('full');
-          setErrorMessage('The Lounge is at maximum capacity (6/6 participants). Please wait for a slot to open.');
+          setErrorMessage(
+            'The Lounge is at maximum capacity (6/6 participants). Please wait for a slot to open.'
+          );
         } else if (err.message === 'EXPIRED') {
           setJoinStatus('error');
           setErrorMessage('This lounge session has expired.');
@@ -365,7 +380,6 @@ export default function LoungeRoomView({ roomId }) {
       performJoinTransaction(currentUser, displayName);
     }
   }, [currentUser, displayName, joinStatus, duplicateProbeDone, performJoinTransaction]);
-
 
   // 3. 50-Second Heartbeat Loop (Quota-efficient)
   useEffect(() => {
@@ -413,10 +427,7 @@ export default function LoungeRoomView({ roomId }) {
     );
 
     const participantsCol = collection(db, 'rooms', roomId, 'participants');
-    const unsubParticipants = onSnapshot(
-      participantsCol,
-      (snap) => {
-
+    const unsubParticipants = onSnapshot(participantsCol, (snap) => {
       const now = Date.now();
       const list = [];
 
@@ -653,7 +664,9 @@ export default function LoungeRoomView({ roomId }) {
           'WebRTC microphone requires a secure context (HTTPS or localhost). Modern mobile browsers block microphone over plain HTTP on LAN IPs (e.g. 192.168.x.x). Please test using HTTPS or localhost.'
         );
       } else {
-        alert('Microphone permission is required to join voice chat. Please grant microphone access in your browser settings.');
+        alert(
+          'Microphone permission is required to join voice chat. Please grant microphone access in your browser settings.'
+        );
       }
     }
   };
@@ -810,7 +823,15 @@ export default function LoungeRoomView({ roomId }) {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [joinStatus, activeOverlay, isChatOpen, showNameModal, inVoice, handleToggleMic, handleToggleDeafen]);
+  }, [
+    joinStatus,
+    activeOverlay,
+    isChatOpen,
+    showNameModal,
+    inVoice,
+    handleToggleMic,
+    handleToggleDeafen,
+  ]);
 
   // Visibilitychange listener: Automatically auto-mute mic when tab is backgrounded
   // Re-enabling ONLY happens upon return and explicit user unmute action
@@ -887,7 +908,10 @@ export default function LoungeRoomView({ roomId }) {
       handleLeaveVoice();
       if (isJoinedRef.current && currentUser && roomId) {
         isJoinedRef.current = false;
-        console.log('[COUNTER_DEBUG] Unmounting component, decrementing participantCount for UID:', currentUser.uid);
+        console.log(
+          '[COUNTER_DEBUG] Unmounting component, decrementing participantCount for UID:',
+          currentUser.uid
+        );
         const roomRef = doc(db, 'rooms', roomId);
         const participantRef = doc(db, 'rooms', roomId, 'participants', currentUser.uid);
 
@@ -895,7 +919,12 @@ export default function LoungeRoomView({ roomId }) {
           const roomSnap = await tx.get(roomRef);
           if (roomSnap.exists()) {
             const count = roomSnap.data().participantCount || 1;
-            console.log('[COUNTER_DEBUG] Decrementing participantCount from', count, 'to', Math.max(0, count - 1));
+            console.log(
+              '[COUNTER_DEBUG] Decrementing participantCount from',
+              count,
+              'to',
+              Math.max(0, count - 1)
+            );
             tx.update(roomRef, {
               participantCount: Math.max(0, count - 1),
               updatedAt: serverTimestamp(),
@@ -914,8 +943,17 @@ export default function LoungeRoomView({ roomId }) {
   useEffect(() => {
     if (currentUser && roomData?.hostUid === currentUser.uid && Array.isArray(participants)) {
       const activeCount = participants.filter((p) => p.isOnline).length;
-      if (typeof roomData.participantCount === 'number' && roomData.participantCount !== activeCount && isJoinedRef.current) {
-        console.log('[COUNTER_DEBUG] Host reconciling count. Stored:', roomData.participantCount, 'Actual active:', activeCount);
+      if (
+        typeof roomData.participantCount === 'number' &&
+        roomData.participantCount !== activeCount &&
+        isJoinedRef.current
+      ) {
+        console.log(
+          '[COUNTER_DEBUG] Host reconciling count. Stored:',
+          roomData.participantCount,
+          'Actual active:',
+          activeCount
+        );
         const roomRef = doc(db, 'rooms', roomId);
         updateDoc(roomRef, {
           participantCount: activeCount,
@@ -954,7 +992,6 @@ export default function LoungeRoomView({ roomId }) {
       setTimeout(() => setCopiedInvite(false), 2000);
     });
   };
-
 
   // Update Display Name
   const handleSaveName = (e) => {
@@ -1021,14 +1058,20 @@ export default function LoungeRoomView({ roomId }) {
   // Render Duplicate Tab State
   if (joinStatus === 'duplicate_tab') {
     return (
-      <div className={styles.pageContainer}>
+      <div className={`${styles.pageContainer} ${styles.roomDark}`}>
         <LoungeParticleCanvas />
-        <main className={styles.landingMain} data-route="/lounge/[roomId]" style={{ justifyContent: 'center', alignItems: 'center' }}>
+        <main
+          className={styles.landingMain}
+          data-route="/lounge/[roomId]"
+          style={{ justifyContent: 'center', alignItems: 'center' }}
+        >
           <div className={styles.duplicateTabCard}>
             <div className={styles.duplicateTabIcon}>📑</div>
             <h2 className={styles.cardTitle}>You&apos;re Already in this Room</h2>
             <p className={styles.cardDesc}>
-              Another tab in this browser already has an active session in <strong>Stage {roomId}</strong>. Duplicate joins from the same browser profile are blocked to prevent audio loopback and duplicate presence.
+              Another tab in this browser already has an active session in{' '}
+              <strong>Stage {roomId}</strong>. Duplicate joins from the same browser profile are
+              blocked to prevent audio loopback and duplicate presence.
             </p>
             {switchFocusNotice && (
               <div
@@ -1042,7 +1085,8 @@ export default function LoungeRoomView({ roomId }) {
                   fontFamily: 'var(--font-mono, monospace)',
                 }}
               >
-                Focus signal sent! If your browser prevented automatic tab switching, please click your other open tab.
+                Focus signal sent! If your browser prevented automatic tab switching, please click
+                your other open tab.
               </div>
             )}
             <div className={styles.duplicateActions}>
@@ -1076,11 +1120,21 @@ export default function LoungeRoomView({ roomId }) {
   // Render Error / Full State
   if (joinStatus === 'error' || joinStatus === 'not_found' || joinStatus === 'full') {
     return (
-      <div className={styles.pageContainer}>
+      <div className={`${styles.pageContainer} ${styles.roomDark}`}>
         <LoungeParticleCanvas />
-        <main className={styles.landingMain} data-route="/lounge/[roomId]" style={{ justifyContent: 'center', alignItems: 'center' }}>
-          <div className={styles.card} style={{ maxWidth: 520, textAlign: 'center', alignItems: 'center' }}>
-            <div className={styles.cardIcon} style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171' }}>
+        <main
+          className={styles.landingMain}
+          data-route="/lounge/[roomId]"
+          style={{ justifyContent: 'center', alignItems: 'center' }}
+        >
+          <div
+            className={styles.card}
+            style={{ maxWidth: 520, textAlign: 'center', alignItems: 'center' }}
+          >
+            <div
+              className={styles.cardIcon}
+              style={{ background: 'rgba(239, 68, 68, 0.15)', color: '#f87171' }}
+            >
               ✕
             </div>
             <h2 className={styles.cardTitle}>
@@ -1112,7 +1166,6 @@ export default function LoungeRoomView({ roomId }) {
             >
               Return to Lounge Lobby
             </button>
-
           </div>
         </main>
       </div>
@@ -1120,7 +1173,7 @@ export default function LoungeRoomView({ roomId }) {
   }
 
   return (
-    <div className={styles.pageContainer}>
+    <div className={`${styles.pageContainer} ${styles.roomDark}`}>
       <LoungeParticleCanvas />
       <div className={styles.ambientGlowTop} aria-hidden="true" />
       <div className={styles.ambientGlowStage} aria-hidden="true" />
@@ -1130,7 +1183,10 @@ export default function LoungeRoomView({ roomId }) {
         <div className={styles.modalBackdrop} role="dialog" aria-modal="true">
           <div className={styles.modalCard}>
             <h3 className={styles.modalTitle}>Update Callsign</h3>
-            <form onSubmit={handleSaveName} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <form
+              onSubmit={handleSaveName}
+              style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+            >
               <input
                 type="text"
                 className={styles.inputCode}
@@ -1161,8 +1217,18 @@ export default function LoungeRoomView({ roomId }) {
       {showYouTubeModal && (
         <div className={styles.modalBackdrop} role="dialog" aria-modal="true">
           <div className={styles.modalCard} style={{ maxWidth: 480 }}>
-            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.6rem' }}>
-              <h3 className={styles.modalTitle} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+            <div
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginBottom: '0.6rem',
+              }}
+            >
+              <h3
+                className={styles.modalTitle}
+                style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}
+              >
                 <span style={{ color: '#ef4444' }}>▶</span> YouTube Watch Party
               </h3>
               <button
@@ -1174,11 +1240,18 @@ export default function LoungeRoomView({ roomId }) {
                 ✕
               </button>
             </div>
-            <p className={styles.cardDesc} style={{ fontSize: '0.82rem', marginBottom: '1rem', textAlign: 'left' }}>
-              Paste any YouTube video or music link to synchronize and broadcast it across the virtual stage for all participants.
+            <p
+              className={styles.cardDesc}
+              style={{ fontSize: '0.82rem', marginBottom: '1rem', textAlign: 'left' }}
+            >
+              Paste any YouTube video or music link to synchronize and broadcast it across the
+              virtual stage for all participants.
             </p>
 
-            <form onSubmit={handleBroadcastYouTube} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <form
+              onSubmit={handleBroadcastYouTube}
+              style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+            >
               <input
                 type="text"
                 className={styles.inputCode}
@@ -1188,19 +1261,36 @@ export default function LoungeRoomView({ roomId }) {
                   setYouTubeUrlInput(e.target.value);
                   setYouTubeError('');
                 }}
-                style={{ fontSize: '0.85rem', padding: '0.75rem 0.9rem', textAlign: 'left', letterSpacing: 'normal' }}
+                style={{
+                  fontSize: '0.85rem',
+                  padding: '0.75rem 0.9rem',
+                  textAlign: 'left',
+                  letterSpacing: 'normal',
+                }}
                 autoFocus
               />
 
               {youTubeError && (
-                <span style={{ color: '#f87171', fontSize: '0.75rem', fontFamily: 'var(--font-mono, monospace)' }}>
+                <span
+                  style={{
+                    color: '#f87171',
+                    fontSize: '0.75rem',
+                    fontFamily: 'var(--font-mono, monospace)',
+                  }}
+                >
                   ⚠ {youTubeError}
                 </span>
               )}
 
               {/* Quick Presets */}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontFamily: 'var(--font-mono, monospace)' }}>
+                <span
+                  style={{
+                    fontSize: '0.72rem',
+                    color: '#94a3b8',
+                    fontFamily: 'var(--font-mono, monospace)',
+                  }}
+                >
                   QUICK PRESETS:
                 </span>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
@@ -1208,7 +1298,9 @@ export default function LoungeRoomView({ roomId }) {
                     type="button"
                     className={styles.secondaryBtn}
                     style={{ fontSize: '0.72rem', padding: '0.3rem 0.65rem' }}
-                    onClick={() => setYouTubeUrlInput('https://www.youtube.com/watch?v=jfKfPfyJRdk')}
+                    onClick={() =>
+                      setYouTubeUrlInput('https://www.youtube.com/watch?v=jfKfPfyJRdk')
+                    }
                   >
                     🎵 Lofi Synth Ambient
                   </button>
@@ -1216,7 +1308,9 @@ export default function LoungeRoomView({ roomId }) {
                     type="button"
                     className={styles.secondaryBtn}
                     style={{ fontSize: '0.72rem', padding: '0.3rem 0.65rem' }}
-                    onClick={() => setYouTubeUrlInput('https://www.youtube.com/watch?v=5qap5aO4i9A')}
+                    onClick={() =>
+                      setYouTubeUrlInput('https://www.youtube.com/watch?v=5qap5aO4i9A')
+                    }
                   >
                     ☕ Lofi Hip Hop Radio
                   </button>
@@ -1224,7 +1318,9 @@ export default function LoungeRoomView({ roomId }) {
                     type="button"
                     className={styles.secondaryBtn}
                     style={{ fontSize: '0.72rem', padding: '0.3rem 0.65rem' }}
-                    onClick={() => setYouTubeUrlInput('https://www.youtube.com/watch?v=DWcJFNfaw9c')}
+                    onClick={() =>
+                      setYouTubeUrlInput('https://www.youtube.com/watch?v=DWcJFNfaw9c')
+                    }
                   >
                     🌌 Cyberpunk Synthwave
                   </button>
@@ -1292,11 +1388,7 @@ export default function LoungeRoomView({ roomId }) {
               {copiedInvite ? '✓ Link Copied' : 'Invite Link'}
             </button>
 
-            <button
-              type="button"
-              className={styles.leaveBtn}
-              onClick={handleLeaveLounge}
-            >
+            <button type="button" className={styles.leaveBtn} onClick={handleLeaveLounge}>
               Leave Stage
             </button>
           </div>
@@ -1307,13 +1399,21 @@ export default function LoungeRoomView({ roomId }) {
           <div className={styles.shortcutHintBar} role="note" aria-label="Keyboard Shortcuts Tip">
             <div className={styles.shortcutKeysWrap}>
               <span>💡 Tip:</span>
-              <span><kbd className={styles.shortcutKeyBadge}>K</kbd> Chat</span>
+              <span>
+                <kbd className={styles.shortcutKeyBadge}>K</kbd> Chat
+              </span>
               <span>·</span>
-              <span><kbd className={styles.shortcutKeyBadge}>M</kbd> Mute</span>
+              <span>
+                <kbd className={styles.shortcutKeyBadge}>M</kbd> Mute
+              </span>
               <span>·</span>
-              <span><kbd className={styles.shortcutKeyBadge}>D</kbd> Deafen</span>
+              <span>
+                <kbd className={styles.shortcutKeyBadge}>D</kbd> Deafen
+              </span>
               <span>·</span>
-              <span><kbd className={styles.shortcutKeyBadge}>Esc</kbd> Close</span>
+              <span>
+                <kbd className={styles.shortcutKeyBadge}>Esc</kbd> Close
+              </span>
             </div>
             <button
               type="button"
@@ -1329,8 +1429,18 @@ export default function LoungeRoomView({ roomId }) {
         {/* Insecure LAN HTTP Notice */}
         {isInsecureContext && (
           <div className={styles.insecureContextNotice} role="alert">
-            <span>⚠️ <strong>Insecure HTTP Context:</strong> Mobile browsers restrict microphone and screen sharing over plain HTTP on LAN IPs (e.g. 192.168.x.x). Please test over HTTPS or localhost.</span>
-            <button type="button" onClick={() => setIsInsecureContext(false)} aria-label="Dismiss notice">✕</button>
+            <span>
+              ⚠️ <strong>Insecure HTTP Context:</strong> Mobile browsers restrict microphone and
+              screen sharing over plain HTTP on LAN IPs (e.g. 192.168.x.x). Please test over HTTPS
+              or localhost.
+            </span>
+            <button
+              type="button"
+              onClick={() => setIsInsecureContext(false)}
+              aria-label="Dismiss notice"
+            >
+              ✕
+            </button>
           </div>
         )}
 
@@ -1376,8 +1486,8 @@ export default function LoungeRoomView({ roomId }) {
                         ? isPeerConnFailed
                           ? `(Audio connection ${peerConnInfo?.iceState || peerConnInfo?.connState || 'issue'})`
                           : isPeerMicMuted
-                          ? '(Voice Muted)'
-                          : '(Speaking in Voice)'
+                            ? '(Voice Muted)'
+                            : '(Speaking in Voice)'
                         : ''
                     } ${!p.isOnline ? '(Away)' : ''}`}
                   >
@@ -1388,15 +1498,15 @@ export default function LoungeRoomView({ roomId }) {
                           isPeerConnFailed
                             ? styles.orbVoiceBadgeFailed
                             : isPeerMicMuted
-                            ? styles.orbVoiceBadgeMuted
-                            : styles.orbVoiceBadgeActive
+                              ? styles.orbVoiceBadgeMuted
+                              : styles.orbVoiceBadgeActive
                         }`}
                         title={
                           isPeerConnFailed
                             ? `Audio connection issue (${peerConnInfo?.iceState || peerConnInfo?.connState || 'disconnected'})`
                             : isPeerMicMuted
-                            ? 'Mic Muted'
-                            : 'Mic Active'
+                              ? 'Mic Muted'
+                              : 'Mic Active'
                         }
                       >
                         {isPeerConnFailed ? '⚠️' : isPeerMicMuted ? '✕' : '🎙'}
@@ -1417,7 +1527,11 @@ export default function LoungeRoomView({ roomId }) {
                         isLocallyMuted ? styles.orbPeerMuteBtnMuted : ''
                       }`}
                       onClick={() => handleTogglePeerMute(p.uid)}
-                      title={isLocallyMuted ? 'Muted for you (click to unmute)' : 'Mute this participant for you'}
+                      title={
+                        isLocallyMuted
+                          ? 'Muted for you (click to unmute)'
+                          : 'Mute this participant for you'
+                      }
                       aria-label={isLocallyMuted ? 'Unmute for me' : 'Mute for me'}
                     >
                       {isLocallyMuted ? '🔇 Muted' : '🔊 Mute'}
@@ -1453,7 +1567,9 @@ export default function LoungeRoomView({ roomId }) {
                   <div className={styles.streamConnectingState}>
                     <div className={styles.streamConnectingPill}>
                       <span className={styles.streamConnectingSpinner} />
-                    <span>Connecting to {activePresenter?.displayName || 'Peer'}&apos;s stream...</span>
+                      <span>
+                        Connecting to {activePresenter?.displayName || 'Peer'}&apos;s stream...
+                      </span>
                     </div>
                   </div>
                 )}
@@ -1478,7 +1594,14 @@ export default function LoungeRoomView({ roomId }) {
                   <span className={styles.radarRing1} />
                   <span className={styles.radarRing2} />
                   <div className={styles.waitingIcon}>
-                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <svg
+                      width="26"
+                      height="26"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                    >
                       <polygon points="5 3 19 12 5 21 5 3" />
                     </svg>
                   </div>
@@ -1516,11 +1639,7 @@ export default function LoungeRoomView({ roomId }) {
           {autoMutedNotice && inVoice && (
             <div className={styles.autoMutedBanner} role="status">
               <span>🎙️ Microphone was auto-muted while tab was backgrounded.</span>
-              <button
-                type="button"
-                className={styles.autoMutedBannerBtn}
-                onClick={handleToggleMic}
-              >
+              <button type="button" className={styles.autoMutedBannerBtn} onClick={handleToggleMic}>
                 Unmute Now
               </button>
             </div>
@@ -1537,7 +1656,15 @@ export default function LoungeRoomView({ roomId }) {
                 title="Join real-time voice chat with room participants"
                 aria-label="Join Voice"
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
                   <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
                   <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
                   <line x1="12" y1="19" x2="12" y2="22" />
@@ -1568,10 +1695,25 @@ export default function LoungeRoomView({ roomId }) {
                   title={isMicMuted ? 'Unmute microphone' : 'Mute microphone'}
                   aria-label={isMicMuted ? 'Unmute microphone' : 'Mute microphone'}
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
                     {isMicMuted ? (
                       <>
-                        <line x1="2" y1="2" x2="22" y2="22" stroke="currentColor" strokeWidth="2.5" />
+                        <line
+                          x1="2"
+                          y1="2"
+                          x2="22"
+                          y2="22"
+                          stroke="currentColor"
+                          strokeWidth="2.5"
+                        />
                         <path d="M18.89 13.23A7.12 7.12 0 0 0 19 12v-2" />
                         <path d="M5 10v2a7 7 0 0 0 12 5" />
                         <path d="M15 9.34V5a3 3 0 0 0-5.68-1.33" />
@@ -1597,10 +1739,20 @@ export default function LoungeRoomView({ roomId }) {
                   title={isDeafened ? 'Undeafen (resume audio)' : 'Deafen (mute incoming audio)'}
                   aria-label={isDeafened ? 'Undeafen' : 'Deafen'}
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
                     <path d="M3 18v-6a9 9 0 0 1 18 0v6" />
                     <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" />
-                    {isDeafened && <line x1="2" y1="2" x2="22" y2="22" stroke="currentColor" strokeWidth="2.5" />}
+                    {isDeafened && (
+                      <line x1="2" y1="2" x2="22" y2="22" stroke="currentColor" strokeWidth="2.5" />
+                    )}
                   </svg>
                   <span className={styles.dockLabel}>{isDeafened ? 'Deafened' : 'Deafen'}</span>
                 </button>
@@ -1613,7 +1765,15 @@ export default function LoungeRoomView({ roomId }) {
                   title="Disconnect from voice chat"
                   aria-label="Disconnect voice"
                 >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <svg
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    aria-hidden="true"
+                  >
                     <path d="M10.68 13.31a16 16 0 0 0 3.41 2.6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7 2 2 0 0 1 1.72 2v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.42 19.42 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91" />
                     <line x1="23" y1="1" x2="1" y2="23" stroke="currentColor" strokeWidth="2.5" />
                   </svg>
@@ -1633,17 +1793,27 @@ export default function LoungeRoomView({ roomId }) {
                   activePresenter && activePresenter.uid !== currentUser?.uid
                     ? `${activePresenter.displayName} is currently presenting`
                     : isSharingScreen
-                    ? 'Stop screen sharing'
-                    : 'Share your screen with room'
+                      ? 'Stop screen sharing'
+                      : 'Share your screen with room'
                 }
                 aria-label={isSharingScreen ? 'Stop screen sharing' : 'Share screen'}
               >
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                >
                   <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
                   <line x1="8" y1="21" x2="16" y2="21" />
                   <line x1="12" y1="17" x2="12" y2="21" />
                 </svg>
-                <span className={styles.dockLabel}>{isSharingScreen ? 'Stop Share' : 'Share Screen'}</span>
+                <span className={styles.dockLabel}>
+                  {isSharingScreen ? 'Stop Share' : 'Share Screen'}
+                </span>
               </button>
             )}
 
@@ -1652,13 +1822,29 @@ export default function LoungeRoomView({ roomId }) {
               type="button"
               className={`${styles.discordBtn} ${stageMode === 'youtube' ? styles.discordBtnActive : ''}`}
               onClick={() => setShowYouTubeModal(true)}
-              title={stageMode === 'youtube' ? 'YouTube Watch Party Active (Click to change or stop)' : 'YouTube Watch Party'}
-              aria-label={stageMode === 'youtube' ? 'YouTube Watch Party Active' : 'YouTube Watch Party'}
+              title={
+                stageMode === 'youtube'
+                  ? 'YouTube Watch Party Active (Click to change or stop)'
+                  : 'YouTube Watch Party'
+              }
+              aria-label={
+                stageMode === 'youtube' ? 'YouTube Watch Party Active' : 'YouTube Watch Party'
+              }
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
                 <polygon points="5 3 19 12 5 21 5 3" />
               </svg>
-              <span className={styles.dockLabel}>{stageMode === 'youtube' ? 'Watch Party (Live)' : 'Watch Party'}</span>
+              <span className={styles.dockLabel}>
+                {stageMode === 'youtube' ? 'Watch Party (Live)' : 'Watch Party'}
+              </span>
             </button>
 
             {/* Chat Drawer Toggle */}
@@ -1672,12 +1858,23 @@ export default function LoungeRoomView({ roomId }) {
               title="Toggle chat panel"
               aria-label="Toggle chat panel"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
               <span className={styles.dockLabel}>Chat</span>
               {unreadChatCount > 0 && (
-                <span className={styles.discordBadge} aria-label={`${unreadChatCount} unread messages`}>
+                <span
+                  className={styles.discordBadge}
+                  aria-label={`${unreadChatCount} unread messages`}
+                >
                   {unreadChatCount}
                 </span>
               )}
@@ -1691,7 +1888,15 @@ export default function LoungeRoomView({ roomId }) {
               title={copiedInvite ? 'Invite link copied' : 'Copy invite link'}
               aria-label={copiedInvite ? 'Invite link copied' : 'Copy invite link'}
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                aria-hidden="true"
+              >
                 <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
               </svg>
@@ -1711,7 +1916,6 @@ export default function LoungeRoomView({ roomId }) {
         onClose={() => setIsChatOpen(false)}
         onNewMessage={handleNewMessage}
       />
-
     </div>
   );
 }

@@ -19,7 +19,7 @@
   height: 600px;
   background: radial-gradient(
     circle at 50% 0%,
-    rgba(212, 175, 55, 0.08) 0%,
+    color-mix(in srgb, var(--gold) 8%, transparent) 0%,
     rgba(10, 102, 194, 0.03) 50%,
     transparent 75%
   );
@@ -50,6 +50,9 @@
 }
 
 .breadcrumbLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--text-secondary, #d1d5db);
   text-decoration: none;
   transition: color 0.2s ease;
@@ -82,8 +85,8 @@
   align-items: center;
   gap: 0.4rem;
   padding: 0.3rem 0.75rem;
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
   border-radius: 9999px;
   color: var(--gold);
   font-family: var(--font-mono, monospace);
@@ -104,7 +107,7 @@
 }
 
 .titleGradient {
-  background: linear-gradient(135deg, #f9fafb 40%, var(--gold-bright, #e5c158) 100%);
+  background: linear-gradient(135deg, #f9fafb 40%, var(--gold-bright) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -123,9 +126,9 @@
   gap: 0.5rem;
   font-size: 0.85rem;
   font-family: var(--font-mono, monospace);
-  color: var(--gold-bright, #e5c158);
-  background: rgba(212, 175, 55, 0.08);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  color: var(--gold-bright);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
   border-radius: 6px;
   padding: 0.35rem 0.75rem;
   margin-bottom: 1.25rem;
@@ -155,10 +158,10 @@
 
 .pluginCard:hover {
   transform: translateY(-3px);
-  border-color: rgba(212, 175, 55, 0.4);
+  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
   box-shadow:
     0 12px 30px rgba(0, 0, 0, 0.35),
-    0 0 15px rgba(212, 175, 55, 0.1);
+    0 0 15px color-mix(in srgb, var(--gold) 10%, transparent);
 }
 
 .cardHeader {
@@ -172,13 +175,13 @@
   width: 48px;
   height: 48px;
   border-radius: 10px;
-  background: rgba(212, 175, 55, 0.12);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: color-mix(in srgb, var(--gold) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  color: var(--gold-bright, #e5c158);
+  color: var(--gold-bright);
 }
 
 .cardTitle {
@@ -239,7 +242,7 @@
   justify-content: center;
   gap: 0.5rem;
   padding: 0.65rem 1.25rem;
-  background: var(--gold, #d4af37);
+  background: var(--gold);
   color: #050505;
   font-family: var(--font-mono, monospace);
   font-size: 0.82rem;
@@ -254,12 +257,12 @@
 }
 
 .btnPrimary:hover {
-  background: var(--gold-bright, #e5c158);
+  background: var(--gold-bright);
   transform: translateY(-1px);
 }
 
 .btnPrimary:focus-visible {
-  outline: 2px solid var(--gold-bright, #e5c158);
+  outline: 2px solid var(--gold-bright);
   outline-offset: 2px;
 }
 
@@ -283,11 +286,11 @@
 .btnSecondary:hover {
   background: var(--surface, #22262e);
   border-color: var(--border);
-  color: var(--gold-bright, #e5c158);
+  color: var(--gold-bright);
 }
 
 .btnSecondary:focus-visible {
-  outline: 2px solid var(--gold-bright, #e5c158);
+  outline: 2px solid var(--gold-bright);
   outline-offset: 2px;
 }
 
@@ -330,14 +333,14 @@
 
 .navPill:hover,
 .navPill:focus-visible {
-  color: var(--gold-bright, #e5c158);
-  background: rgba(212, 175, 55, 0.08);
+  color: var(--gold-bright);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
   outline: none;
 }
 
 .navPillActive {
   color: #050505;
-  background: var(--gold, #d4af37);
+  background: var(--gold);
   font-weight: 600;
 }
 
@@ -403,7 +406,7 @@
   left: 0;
   right: 0;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--gold-bright, #e5c158), transparent);
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
 }
 
 .scoreBanner {
@@ -425,7 +428,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 1.25rem;
   font-weight: 700;
-  color: var(--gold-bright, #e5c158);
+  color: var(--gold-bright);
 }
 
 .kpiRow {
@@ -497,8 +500,8 @@
 }
 
 .solutionCard {
-  background: rgba(212, 175, 55, 0.04);
-  border: 1px solid rgba(212, 175, 55, 0.25);
+  background: color-mix(in srgb, var(--gold) 4%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 25%, transparent);
   border-radius: 14px;
   padding: 2rem;
 }
@@ -521,8 +524,8 @@
 }
 
 .badgeSolution {
-  background: rgba(212, 175, 55, 0.15);
-  color: var(--gold-bright, #e5c158);
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  color: var(--gold-bright);
 }
 
 .cardBulletList {
@@ -574,7 +577,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 1.8rem;
   font-weight: 800;
-  color: var(--gold-bright, #e5c158);
+  color: var(--gold-bright);
   margin-bottom: 0.75rem;
   opacity: 0.85;
 }
@@ -614,7 +617,7 @@
 }
 
 .featureCard:hover {
-  border-color: rgba(212, 175, 55, 0.4);
+  border-color: color-mix(in srgb, var(--gold) 40%, transparent);
   transform: translateY(-2px);
 }
 
@@ -622,12 +625,12 @@
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  background: rgba(212, 175, 55, 0.1);
-  border: 1px solid rgba(212, 175, 55, 0.2);
+  background: color-mix(in srgb, var(--gold) 10%, transparent);
+  border: 1px solid color-mix(in srgb, var(--gold) 20%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--gold-bright, #e5c158);
+  color: var(--gold-bright);
   margin-bottom: 1rem;
 }
 
@@ -716,7 +719,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 1.05rem;
   font-weight: 600;
-  color: var(--gold-bright, #e5c158);
+  color: var(--gold-bright);
 }
 
 /* Screenshots Gallery */
@@ -827,15 +830,15 @@
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: rgba(212, 175, 55, 0.15);
-  border: 2px solid var(--gold, #d4af37);
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
+  border: 2px solid var(--gold);
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono, monospace);
   font-weight: 700;
   font-size: 1.5rem;
-  color: var(--gold-bright, #e5c158);
+  color: var(--gold-bright);
   flex-shrink: 0;
 }
 
@@ -866,7 +869,7 @@
 .authorLink {
   font-family: var(--font-mono, monospace);
   font-size: 0.78rem;
-  color: var(--gold-bright, #e5c158);
+  color: var(--gold-bright);
   text-decoration: none;
   display: inline-flex;
   align-items: center;

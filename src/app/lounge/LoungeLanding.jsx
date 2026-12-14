@@ -92,7 +92,6 @@ export default function LoungeLanding() {
   const [permissionError, setPermissionError] = useState(false);
   const [copiedRules, setCopiedRules] = useState(false);
 
-
   // Initialize App Check, tab-isolated anonymous auth, and load preferences on mount
   useEffect(() => {
     initAppCheck();
@@ -126,7 +125,9 @@ export default function LoungeLanding() {
 
     const limitStatus = checkRoomLimitStatus();
     if (limitStatus.limitReached) {
-      setLimitNotice(`You have reached the maximum limit of ${MAX_ACTIVE_ROOMS} active lounge rooms. Remove an existing room below to create a new one.`);
+      setLimitNotice(
+        `You have reached the maximum limit of ${MAX_ACTIVE_ROOMS} active lounge rooms. Remove an existing room below to create a new one.`
+      );
       return;
     }
 
@@ -250,7 +251,9 @@ export default function LoungeLanding() {
 
       if (isPerm) {
         setPermissionError(true);
-        setJoinError('Firestore security rules required. Please publish rules in Firebase Console.');
+        setJoinError(
+          'Firestore security rules required. Please publish rules in Firebase Console.'
+        );
       } else {
         setJoinError(err.message || 'Failed to connect to lounge.');
       }
@@ -281,7 +284,10 @@ export default function LoungeLanding() {
             <p className={styles.modalDesc}>
               Choose a handle to represent your glowing avatar and messages in The Lounge.
             </p>
-            <form onSubmit={handleNameModalSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+            <form
+              onSubmit={handleNameModalSubmit}
+              style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}
+            >
               <input
                 type="text"
                 className={styles.inputCode}
@@ -310,8 +316,8 @@ export default function LoungeLanding() {
             Step into <span className={styles.titleGradient}>The Lounge</span>
           </h1>
           <p className={styles.subtitle}>
-            A synchronized virtual hangout featuring WebRTC peer-to-peer screen sharing, synchronized
-            YouTube listening sessions, and real-time spatial participant orbs.
+            A synchronized virtual hangout featuring WebRTC peer-to-peer screen sharing,
+            synchronized YouTube listening sessions, and real-time spatial participant orbs.
           </p>
         </header>
 
@@ -323,7 +329,10 @@ export default function LoungeLanding() {
               <div>
                 <h3 className={styles.rulesHelperTitle}>Firestore Security Rules Setup Required</h3>
                 <p className={styles.rulesHelperDesc}>
-                  Your Firebase Cloud project (<code>{FIREBASE_PROJECT_ID}</code>) is currently blocking database writes because the default rules in the Firebase Console are locked. Paste the security rules into the Firebase Console rules editor and click <strong>Publish</strong>.
+                  Your Firebase Cloud project (<code>{FIREBASE_PROJECT_ID}</code>) is currently
+                  blocking database writes because the default rules in the Firebase Console are
+                  locked. Paste the security rules into the Firebase Console rules editor and click{' '}
+                  <strong>Publish</strong>.
                 </p>
               </div>
             </div>
@@ -337,11 +346,7 @@ export default function LoungeLanding() {
               >
                 Open Firebase Console Rules ↗
               </a>
-              <button
-                type="button"
-                className={styles.rulesCopyBtn}
-                onClick={handleCopyRules}
-              >
+              <button type="button" className={styles.rulesCopyBtn} onClick={handleCopyRules}>
                 {copiedRules ? 'Copied to Clipboard! ✓' : '📋 Copy Rules to Clipboard'}
               </button>
               <button
@@ -364,7 +369,10 @@ export default function LoungeLanding() {
         )}
 
         {limitNotice && (
-          <div className={styles.errorBanner} style={{ maxWidth: 960, margin: '0 auto 1.5rem', width: '100%' }}>
+          <div
+            className={styles.errorBanner}
+            style={{ maxWidth: 960, margin: '0 auto 1.5rem', width: '100%' }}
+          >
             ⚠ {limitNotice}
           </div>
         )}
@@ -374,14 +382,22 @@ export default function LoungeLanding() {
           <div className={styles.card}>
             <div className={styles.cardIconTitle}>
               <div className={styles.cardIcon}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
                   <polygon points="5 3 19 12 5 21 5 3" />
                 </svg>
               </div>
               <h2 className={styles.cardTitle}>Create a Lounge</h2>
             </div>
             <p className={styles.cardDesc}>
-              Initialize an isolated virtual room. As host, stream your screen or coordinate synchronized YouTube playback with up to 5 friends.
+              Initialize an isolated virtual room. As host, stream your screen or coordinate
+              synchronized YouTube playback with up to 5 friends.
             </p>
             {errorMsg && !permissionError && <div className={styles.errorBanner}>✕ {errorMsg}</div>}
 
@@ -399,7 +415,14 @@ export default function LoungeLanding() {
           <div className={styles.card}>
             <div className={styles.cardIconTitle}>
               <div className={styles.cardIcon}>
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                >
                   <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
                   <polyline points="10 17 15 12 10 7" />
                   <line x1="15" y1="12" x2="3" y2="12" />
@@ -436,9 +459,14 @@ export default function LoungeLanding() {
         {recentRooms.length > 0 && (
           <div className={styles.historySection}>
             <div className={styles.historyTitle}>
-              <span>Recent Lounge Sessions ({recentRooms.length} / {MAX_ACTIVE_ROOMS})</span>
+              <span>
+                Recent Lounge Sessions ({recentRooms.length} / {MAX_ACTIVE_ROOMS})
+              </span>
               {displayName && (
-                <span style={{ color: '#34d399', cursor: 'pointer' }} onClick={() => setShowNameModal(true)}>
+                <span
+                  style={{ color: 'var(--green)', cursor: 'pointer' }}
+                  onClick={() => setShowNameModal(true)}
+                >
                   Callsign: {displayName} ✎
                 </span>
               )}
@@ -451,9 +479,13 @@ export default function LoungeLanding() {
                   className={styles.historyPill}
                   style={{ cursor: 'pointer' }}
                 >
-                  <span style={{ color: '#34d399' }}>●</span>
+                  <span style={{ color: 'var(--green)' }}>●</span>
                   <span>{room.roomId}</span>
-                  {room.preview && <span style={{ color: '#64748b', fontSize: '0.72rem' }}>({room.preview})</span>}
+                  {room.preview && (
+                    <span style={{ color: 'var(--text-muted)', fontSize: '0.72rem' }}>
+                      ({room.preview})
+                    </span>
+                  )}
                   <button
                     type="button"
                     className={styles.deleteHistoryBtn}

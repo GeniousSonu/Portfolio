@@ -31,7 +31,7 @@
 }
 
 .filterBtnActive {
-  background: rgba(212, 175, 55, 0.15);
+  background: color-mix(in srgb, var(--gold) 15%, transparent);
   color: var(--gold);
   border-color: var(--border-brass);
   font-weight: 600;
@@ -62,7 +62,7 @@
 .searchInput:focus {
   outline: none;
   border-color: var(--border-brass);
-  box-shadow: 0 0 12px rgba(212, 175, 55, 0.12);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--gold) 12%, transparent);
 }
 
 .wikiGrid {
@@ -89,7 +89,7 @@
   border-color: var(--border-brass);
   box-shadow:
     0 10px 24px rgba(0, 0, 0, 0.4),
-    0 0 14px rgba(212, 175, 55, 0.05);
+    0 0 14px color-mix(in srgb, var(--gold) 5%, transparent);
 }
 
 .cardTop {

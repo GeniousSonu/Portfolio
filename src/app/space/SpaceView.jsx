@@ -1,4 +1,4 @@
-"use client";
+'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
@@ -20,8 +20,9 @@ import styles from './space.module.css';
 
 const MAX_CHARS = 5000;
 const DEBOUNCE_DELAY_MS = 500;
-const TURNSTILE_SITE_KEY =
-  process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '1x00000000000000000000AA';
+// No public site key configured: skip the widget (Cloudflare's test key would show a
+// "For testing only" banner to visitors) and let the server decide via requestSession().
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || '';
 
 export default function SpaceView({ roomId = null }) {
   const router = useRouter();
@@ -63,6 +64,7 @@ export default function SpaceView({ roomId = null }) {
   const [sessionToken, setSessionToken] = useState(null);
   const [isVerified, setIsVerified] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
+  const [verifyError, setVerifyError] = useState('');
 
   // Responsive device viewport state (mobile: <= 640px)
   const [isMobile, setIsMobile] = useState(false);
@@ -132,10 +134,7 @@ export default function SpaceView({ roomId = null }) {
   useEffect(() => {
     if (!showRoomsDropdown || isMobile) return;
     const handleOutsideClick = (e) => {
-      if (
-        roomsBtnRef.current?.contains(e.target) ||
-        dropdownMenuRef.current?.contains(e.target)
-      ) {
+      if (roomsBtnRef.current?.contains(e.target) || dropdownMenuRef.current?.contains(e.target)) {
         return;
       }
       closeOverlay('space-rooms');
@@ -163,48 +162,64 @@ export default function SpaceView({ roomId = null }) {
     }
   }, [roomId]);
 
+  // Exchange a Turnstile token (or none, if the widget could not load) for a session.
+  // Failures are shown with a retry instead of silently leaving the editor locked.
+  const requestSession = useCallback(async (turnstileToken) => {
+    setIsVerifying(true);
+    setVerifyError('');
+    try {
+      const res = await fetch('/api/space/verify', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ turnstileToken }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && data.sessionToken) {
+        safeStorage.setItem('sks_space_session_token', data.sessionToken, 'session');
+        setSessionToken(data.sessionToken);
+        setIsVerified(true);
+      } else {
+        setVerifyError(data.error || 'Verification failed. Please try again.');
+      }
+    } catch {
+      setVerifyError('Network error while verifying. Check your connection and try again.');
+    } finally {
+      setIsVerifying(false);
+    }
+  }, []);
+
+  const retryVerification = () => {
+    if (window.turnstile && turnstileWidgetId.current) {
+      window.turnstile.reset(turnstileWidgetId.current);
+      setVerifyError('');
+    } else {
+      requestSession();
+    }
+  };
+
   // Initialize Turnstile widget when unverified on global scratchpad
   useEffect(() => {
     if (roomId || isVerified) return;
+    if (!TURNSTILE_SITE_KEY) {
+      requestSession();
+      return;
+    }
 
     const renderWidget = () => {
-      if (
-        window.turnstile &&
-        turnstileContainerRef.current &&
-        !turnstileWidgetId.current
-      ) {
+      if (window.turnstile && turnstileContainerRef.current && !turnstileWidgetId.current) {
         try {
-          turnstileWidgetId.current = window.turnstile.render(
-            turnstileContainerRef.current,
-            {
-              sitekey: TURNSTILE_SITE_KEY,
-              callback: async (token) => {
-                setIsVerifying(true);
-                try {
-                  const res = await fetch('/api/space/verify', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ turnstileToken: token }),
-                  });
-                  const data = await res.json();
-                  if (res.ok && data.sessionToken) {
-                    safeStorage.setItem('sks_space_session_token', data.sessionToken, 'session');
-                    setSessionToken(data.sessionToken);
-                    setIsVerified(true);
-                  }
-                } catch (e) {
-                  console.warn('[Space Turnstile] Notice:', e.message);
-                } finally {
-                  setIsVerifying(false);
-                }
-              },
-              'expired-callback': () => {},
-              'error-callback': () => {},
-              theme: 'dark',
-              size: 'flexible',
-            }
-          );
-        } catch (e) {}
+          turnstileWidgetId.current = window.turnstile.render(turnstileContainerRef.current, {
+            sitekey: TURNSTILE_SITE_KEY,
+            callback: (token) => requestSession(token),
+            'expired-callback': () => setVerifyError('Verification expired. Please try again.'),
+            // Widget failed (blocked, misconfigured): let the server decide without a token.
+            'error-callback': () => requestSession(),
+            theme: 'auto',
+            size: 'flexible',
+          });
+        } catch {
+          requestSession();
+        }
       }
     };
 
@@ -219,6 +234,8 @@ export default function SpaceView({ roomId = null }) {
         script.async = true;
         script.defer = true;
         script.onload = renderWidget;
+        // Script blocked by a content blocker: fall back to a token-less request.
+        script.onerror = () => requestSession();
         document.head.appendChild(script);
       }
     }
@@ -228,10 +245,10 @@ export default function SpaceView({ roomId = null }) {
         try {
           window.turnstile.remove(turnstileWidgetId.current);
           turnstileWidgetId.current = null;
-        } catch (e) {}
+        } catch {}
       }
     };
-  }, [roomId, isVerified]);
+  }, [roomId, isVerified, requestSession]);
 
   // Room URL & Copy Handler
   useEffect(() => {
@@ -667,12 +684,22 @@ export default function SpaceView({ roomId = null }) {
       <main className={styles.container} data-route={currentRoute}>
         <div className={styles.inner}>
           <div className={styles.expiredCard}>
-            <div className={styles.expiredIcon} aria-hidden="true">🔍</div>
+            <div className={styles.expiredIcon} aria-hidden="true">
+              🔍
+            </div>
             <h2 className={styles.expiredTitle}>This room doesn&rsquo;t exist</h2>
             <p className={styles.expiredDesc}>
-              We couldn&rsquo;t find an active sync room with code &ldquo;{roomId}&rdquo;. It may have expired or was typed incorrectly.
+              We couldn&rsquo;t find an active sync room with code &ldquo;{roomId}&rdquo;. It may
+              have expired or was typed incorrectly.
             </p>
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <div
+              style={{
+                display: 'flex',
+                gap: '0.75rem',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+              }}
+            >
               <button
                 type="button"
                 className={styles.primaryCreateBtn}
@@ -701,12 +728,22 @@ export default function SpaceView({ roomId = null }) {
       <main className={styles.container} data-route={currentRoute}>
         <div className={styles.inner}>
           <div className={styles.expiredCard}>
-            <div className={styles.expiredIcon} aria-hidden="true">⏳</div>
+            <div className={styles.expiredIcon} aria-hidden="true">
+              ⏳
+            </div>
             <h2 className={styles.expiredTitle}>Sync Room Expired</h2>
             <p className={styles.expiredDesc}>
-              This sync room expired after 48 hours of inactivity to keep your shared data ephemeral and secure.
+              This sync room expired after 48 hours of inactivity to keep your shared data ephemeral
+              and secure.
             </p>
-            <div style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap', justifyContent: 'center' }}>
+            <div
+              style={{
+                display: 'flex',
+                gap: '0.75rem',
+                flexWrap: 'wrap',
+                justifyContent: 'center',
+              }}
+            >
               <button
                 type="button"
                 className={styles.primaryCreateBtn}
@@ -743,7 +780,16 @@ export default function SpaceView({ roomId = null }) {
               onClick={() => transitionRouter.push('/space')}
               aria-label="Back to Global Scratchpad"
             >
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width="12"
+                height="12"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <line x1="19" y1="12" x2="5" y2="12" />
                 <polyline points="12 19 5 12 12 5" />
               </svg>
@@ -766,21 +812,19 @@ export default function SpaceView({ roomId = null }) {
                   <span className={styles.roomTtl}>• 48h auto-expire</span>
                 </div>
               ) : (
-                <p className={styles.subtitle}>
-                  Public Collaborative Scratchpad
-                </p>
+                <p className={styles.subtitle}>Public Collaborative Scratchpad</p>
               )}
             </div>
 
             {/* Live Presence Indicator — quiet, small, and pinned in header top */}
             <div className={styles.presenceBadge}>
               <span
-                className={`${styles.presenceDot} ${
-                  !isConnected ? styles.presenceDotOffline : ''
-                }`}
+                className={`${styles.presenceDot} ${!isConnected ? styles.presenceDotOffline : ''}`}
                 aria-hidden="true"
               />
-              <span>{viewerCount} {viewerCount === 1 ? 'VIEWER' : 'VIEWERS'}</span>
+              <span>
+                {viewerCount} {viewerCount === 1 ? 'VIEWER' : 'VIEWERS'}
+              </span>
             </div>
           </div>
 
@@ -801,7 +845,16 @@ export default function SpaceView({ roomId = null }) {
                 aria-label="Toggle recent sync rooms"
                 aria-expanded={showRoomsDropdown}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
                   <rect x="3" y="3" width="7" height="7" />
                   <rect x="14" y="3" width="7" height="7" />
                   <rect x="14" y="14" width="7" height="7" />
@@ -824,13 +877,13 @@ export default function SpaceView({ roomId = null }) {
                 >
                   <div className={styles.roomsDropdownHeader}>
                     <span className={styles.roomsDropdownTitle}>Your Sync Rooms</span>
-                    <span>{recentRooms.length}/{MAX_ACTIVE_ROOMS}</span>
+                    <span>
+                      {recentRooms.length}/{MAX_ACTIVE_ROOMS}
+                    </span>
                   </div>
 
                   {roomLimitAlert && (
-                    <div className={styles.roomLimitAlertBox}>
-                      {roomLimitAlert}
-                    </div>
+                    <div className={styles.roomLimitAlertBox}>{roomLimitAlert}</div>
                   )}
 
                   <div className={styles.roomsList} data-lenis-prevent="true">
@@ -855,8 +908,12 @@ export default function SpaceView({ roomId = null }) {
                             <div className={styles.roomItemInfo}>
                               <div className={styles.roomItemHeader}>
                                 <span className={styles.roomItemCode}>{r.roomId}</span>
-                                {isActive && <span className={styles.roomItemActiveDot} title="Current Room" />}
-                                <span className={styles.roomItemTime}>{formatTimeAgo(r.lastVisitedAt)}</span>
+                                {isActive && (
+                                  <span className={styles.roomItemActiveDot} title="Current Room" />
+                                )}
+                                <span className={styles.roomItemTime}>
+                                  {formatTimeAgo(r.lastVisitedAt)}
+                                </span>
                               </div>
                               {r.preview && (
                                 <span className={styles.roomItemSnippet}>
@@ -886,11 +943,24 @@ export default function SpaceView({ roomId = null }) {
                       onClick={handleCreateRoomFromView}
                       disabled={isCreatingRoom || recentRooms.length >= MAX_ACTIVE_ROOMS}
                     >
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                      <svg
+                        width="11"
+                        height="11"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
                         <line x1="12" y1="5" x2="12" y2="19" />
                         <line x1="5" y1="12" x2="19" y2="12" />
                       </svg>
-                      {isCreatingRoom ? 'Creating...' : recentRooms.length >= MAX_ACTIVE_ROOMS ? 'Room Limit (5/5) Reached' : '+ New Sync Room'}
+                      {isCreatingRoom
+                        ? 'Creating...'
+                        : recentRooms.length >= MAX_ACTIVE_ROOMS
+                          ? 'Room Limit (5/5) Reached'
+                          : '+ New Sync Room'}
                     </button>
 
                     {isRoomMode && (
@@ -898,7 +968,7 @@ export default function SpaceView({ roomId = null }) {
                         type="button"
                         className={styles.roomsFooterActionBtn}
                         onClick={() => handleSwitchRoom(null)}
-                        style={{ color: '#94a3b8' }}
+                        style={{ color: 'var(--text-secondary)' }}
                       >
                         Global Scratchpad
                       </button>
@@ -919,12 +989,35 @@ export default function SpaceView({ roomId = null }) {
                 >
                   {copiedLink ? (
                     <>
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2.5"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <polyline points="20 6 9 17 4 12" />
+                      </svg>
                       <span>Copied!</span>
                     </>
                   ) : (
                     <>
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      >
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
                       <span>Share Link</span>
                     </>
                   )}
@@ -935,7 +1028,21 @@ export default function SpaceView({ roomId = null }) {
                   onClick={() => openOverlay('space-qr')}
                   aria-label="Show QR code for phone scanning"
                 >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="3" y="3" width="7" height="7" />
+                    <rect x="14" y="3" width="7" height="7" />
+                    <rect x="14" y="14" width="7" height="7" />
+                    <rect x="3" y="14" width="7" height="7" />
+                  </svg>
                   <span>QR Code</span>
                 </button>
               </div>
@@ -947,7 +1054,16 @@ export default function SpaceView({ roomId = null }) {
                   onClick={handleCreateRoomFromView}
                   disabled={isCreatingRoom}
                 >
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <line x1="12" y1="5" x2="12" y2="19" />
                     <line x1="5" y1="12" x2="19" y2="12" />
                   </svg>
@@ -987,7 +1103,9 @@ export default function SpaceView({ roomId = null }) {
               <div className={styles.sheetHeader}>
                 <div className={styles.sheetTitleGroup}>
                   <span className={styles.sheetTitle}>Your Sync Rooms</span>
-                  <span className={styles.sheetBadge}>{recentRooms.length}/{MAX_ACTIVE_ROOMS}</span>
+                  <span className={styles.sheetBadge}>
+                    {recentRooms.length}/{MAX_ACTIVE_ROOMS}
+                  </span>
                 </div>
                 <button
                   type="button"
@@ -999,11 +1117,7 @@ export default function SpaceView({ roomId = null }) {
                 </button>
               </div>
 
-              {roomLimitAlert && (
-                <div className={styles.roomLimitAlertBox}>
-                  {roomLimitAlert}
-                </div>
-              )}
+              {roomLimitAlert && <div className={styles.roomLimitAlertBox}>{roomLimitAlert}</div>}
 
               <div className={styles.sheetList} data-lenis-prevent="true">
                 {recentRooms.length === 0 ? (
@@ -1027,8 +1141,12 @@ export default function SpaceView({ roomId = null }) {
                         <div className={styles.roomItemInfo}>
                           <div className={styles.roomItemHeader}>
                             <span className={styles.roomItemCode}>{r.roomId}</span>
-                            {isActive && <span className={styles.roomItemActiveDot} title="Current Room" />}
-                            <span className={styles.roomItemTime}>{formatTimeAgo(r.lastVisitedAt)}</span>
+                            {isActive && (
+                              <span className={styles.roomItemActiveDot} title="Current Room" />
+                            )}
+                            <span className={styles.roomItemTime}>
+                              {formatTimeAgo(r.lastVisitedAt)}
+                            </span>
                           </div>
                           {r.preview && (
                             <span className={styles.roomItemSnippet}>
@@ -1058,11 +1176,24 @@ export default function SpaceView({ roomId = null }) {
                   onClick={handleCreateRoomFromView}
                   disabled={isCreatingRoom || recentRooms.length >= MAX_ACTIVE_ROOMS}
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.5"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
                     <line x1="12" y1="5" x2="12" y2="19" />
                     <line x1="5" y1="12" x2="19" y2="12" />
                   </svg>
-                  {isCreatingRoom ? 'Creating Room...' : recentRooms.length >= MAX_ACTIVE_ROOMS ? 'Room Limit (5/5) Reached' : '+ New Sync Room'}
+                  {isCreatingRoom
+                    ? 'Creating Room...'
+                    : recentRooms.length >= MAX_ACTIVE_ROOMS
+                      ? 'Room Limit (5/5) Reached'
+                      : '+ New Sync Room'}
                 </button>
 
                 {isRoomMode && (
@@ -1107,7 +1238,10 @@ export default function SpaceView({ roomId = null }) {
                 Enter an existing 8-character room code to join its collaborative scratchpad.
               </p>
 
-              <form onSubmit={handleJoinCodeSubmit} style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+              <form
+                onSubmit={handleJoinCodeSubmit}
+                style={{ width: '100%', display: 'flex', flexDirection: 'column', gap: '0.75rem' }}
+              >
                 <input
                   type="text"
                   value={joinCodeInput}
@@ -1124,7 +1258,7 @@ export default function SpaceView({ roomId = null }) {
                 />
 
                 {joinCodeError && (
-                  <div style={{ fontSize: '0.76rem', color: '#fca5a5', textAlign: 'center' }}>
+                  <div style={{ fontSize: '0.76rem', color: 'var(--red)', textAlign: 'center' }}>
                     {joinCodeError}
                   </div>
                 )}
@@ -1170,7 +1304,12 @@ export default function SpaceView({ roomId = null }) {
               </p>
               <div className={styles.qrCodeWrapper}>
                 <QRCodeSVG
-                  value={roomUrl || (typeof window !== 'undefined' ? `${window.location.origin}/space/${roomId}` : '')}
+                  value={
+                    roomUrl ||
+                    (typeof window !== 'undefined'
+                      ? `${window.location.origin}/space/${roomId}`
+                      : '')
+                  }
                   size={180}
                   level="M"
                   includeMargin={false}
@@ -1178,7 +1317,10 @@ export default function SpaceView({ roomId = null }) {
               </div>
               <div className={styles.qrUrlBox}>
                 <span className={styles.qrUrlText}>
-                  {roomUrl || (typeof window !== 'undefined' ? `${window.location.origin}/space/${roomId}` : '')}
+                  {roomUrl ||
+                    (typeof window !== 'undefined'
+                      ? `${window.location.origin}/space/${roomId}`
+                      : '')}
                 </span>
                 <button
                   type="button"
@@ -1205,18 +1347,10 @@ export default function SpaceView({ roomId = null }) {
           <div className={styles.noticeBanner} role="alert">
             <span>Someone else made edits while you were typing.</span>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
-              <button
-                type="button"
-                className={styles.noticeActionBtn}
-                onClick={handleApplyRemote}
-              >
+              <button type="button" className={styles.noticeActionBtn} onClick={handleApplyRemote}>
                 Load latest
               </button>
-              <button
-                type="button"
-                className={styles.noticeActionBtn}
-                onClick={handleKeepMine}
-              >
+              <button type="button" className={styles.noticeActionBtn} onClick={handleKeepMine}>
                 Keep mine
               </button>
             </div>
@@ -1226,10 +1360,17 @@ export default function SpaceView({ roomId = null }) {
         {/* ─── Turnstile Gate (ONLY for Global Scratchpad) ─── */}
         {!isRoomMode && !isVerified && (
           <div className={styles.turnstileGate}>
-            <p className={styles.gateText}>
-              {isVerifying ? 'Verifying session...' : 'Verify once to join the live collaborative scratchpad'}
+            <p className={styles.gateText} role="status" aria-live="polite">
+              {isVerifying
+                ? 'Verifying session...'
+                : verifyError || 'Verify once to join the live collaborative scratchpad'}
             </p>
             <div ref={turnstileContainerRef} aria-label="Human verification challenge" />
+            {verifyError && !isVerifying && (
+              <button type="button" className={styles.gateRetryBtn} onClick={retryVerification}>
+                Try again
+              </button>
+            )}
           </div>
         )}
 
@@ -1300,10 +1441,10 @@ export default function SpaceView({ roomId = null }) {
               loading
                 ? 'Loading document...'
                 : !isRoomMode && !isVerified
-                ? 'Verify above to type in the global scratchpad...'
-                : isRoomMode
-                ? `Start typing... updates sync live across all devices in room "${roomId}".`
-                : 'Start typing... updates sync live for everyone on this page.'
+                  ? 'Verify above to type in the global scratchpad...'
+                  : isRoomMode
+                    ? `Start typing... updates sync live across all devices in room "${roomId}".`
+                    : 'Start typing... updates sync live for everyone on this page.'
             }
             disabled={!isRoomMode && !isVerified}
             maxLength={MAX_CHARS}
@@ -1318,11 +1459,7 @@ export default function SpaceView({ roomId = null }) {
                 {savingStatus}
               </span>
             </div>
-            <div
-              className={`${styles.counter} ${
-                content.length > 4500 ? styles.counterWarn : ''
-              }`}
-            >
+            <div className={`${styles.counter} ${content.length > 4500 ? styles.counterWarn : ''}`}>
               {content.length.toLocaleString()} / {MAX_CHARS.toLocaleString()}
             </div>
           </div>

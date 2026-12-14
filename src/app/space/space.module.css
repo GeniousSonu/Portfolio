@@ -4,8 +4,8 @@
 .container {
   min-height: calc(100vh - 80px);
   padding: 7rem 1.5rem 5rem;
-  background: #05070c;
-  color: #e2e8f0;
+  background: var(--void);
+  color: var(--text-primary);
   font-family: var(--body);
   box-sizing: border-box;
 }
@@ -55,14 +55,14 @@
 .title {
   font-size: 1.25rem;
   font-weight: 500;
-  color: #f8fafc;
+  color: var(--text-primary);
   margin: 0;
   letter-spacing: -0.01em;
 }
 
 .subtitle {
   font-size: 0.74rem;
-  color: #64748b;
+  color: var(--text-muted);
   margin: 0;
 }
 
@@ -85,11 +85,11 @@
   gap: 0.4rem;
   font-size: 0.7rem;
   font-weight: 500;
-  color: #94a3b8;
+  color: var(--text-secondary);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--border-dim);
+  border: 1px solid var(--border);
   padding: 0.25rem 0.55rem;
   border-radius: 9999px;
   white-space: nowrap;
@@ -99,7 +99,7 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--green);
 }
 
 .presenceDotOffline {
@@ -108,8 +108,8 @@
 
 /* ─── Workspace Card ─── */
 .card {
-  background: #0b0f19;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 11px;
   padding: 1.25rem 1.5rem;
   display: flex;
@@ -120,7 +120,7 @@
 }
 
 .card:focus-within {
-  border-color: #10b981;
+  border-color: var(--green);
 }
 
 /* ─── Card Top Bar ─── */
@@ -129,13 +129,13 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 0.65rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border);
 }
 
 .cardLabel {
   font-size: 0.7rem;
   font-weight: 500;
-  color: #64748b;
+  color: var(--text-muted);
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
@@ -152,13 +152,17 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
   animation: fadeIn 0.15s ease;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .inlineConfirmBtn {
@@ -167,7 +171,7 @@
   padding: 0;
   font-size: 0.78rem;
   font-weight: 500;
-  color: #10b981;
+  color: var(--green);
   cursor: pointer;
   text-decoration: underline;
   text-underline-offset: 2px;
@@ -184,21 +188,23 @@
   border: none;
   padding: 0;
   font-size: 0.78rem;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
   font-family: inherit;
   transition: color 0.15s ease;
 }
 
 .inlineCancelBtn:hover {
-  color: #94a3b8;
+  color: var(--text-secondary);
 }
 
 .clearIconBtn {
+  min-width: 32px;
+  min-height: 32px;
   background: none;
   border: none;
   padding: 0.2rem;
-  color: #64748b;
+  color: var(--text-muted);
   font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
@@ -210,7 +216,7 @@
 }
 
 .clearIconBtn:hover {
-  color: #10b981;
+  color: var(--green);
 }
 
 /* ─── Collaborative Textarea ─── */
@@ -221,7 +227,7 @@
   border: none;
   padding: 0;
   margin: 0;
-  color: #f1f5f9;
+  color: var(--text-primary);
   font-family: var(--body);
   font-size: 0.95rem;
   line-height: 1.7;
@@ -233,7 +239,7 @@
 }
 
 .textarea::placeholder {
-  color: #334155;
+  color: var(--text-muted);
   font-weight: 400;
 }
 
@@ -248,9 +254,9 @@
   align-items: center;
   justify-content: space-between;
   padding-top: 0.65rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border);
   font-size: 0.74rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .statusIndicator {
@@ -260,7 +266,7 @@
 }
 
 .savingText {
-  color: #10b981;
+  color: var(--green);
 }
 
 .counter {
@@ -269,17 +275,17 @@
 }
 
 .counterWarn {
-  color: #10b981;
+  color: var(--green);
 }
 
 /* ─── Conflict / Setup Notice Banner ─── */
 .noticeBanner {
-  background: #080c14;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 0.75rem 1rem;
   font-size: 0.8rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -291,7 +297,7 @@
   border: 1px solid rgba(16, 185, 129, 0.3);
   padding: 0.25rem 0.6rem;
   border-radius: 6px;
-  color: #10b981;
+  color: var(--green);
   font-size: 0.74rem;
   font-weight: 500;
   cursor: pointer;
@@ -301,7 +307,7 @@
 
 .noticeActionBtn:hover {
   background: rgba(16, 185, 129, 0.1);
-  border-color: #10b981;
+  border-color: var(--green);
 }
 
 /* ─── Turnstile Gating Container ─── */
@@ -311,8 +317,8 @@
   align-items: center;
   justify-content: center;
   padding: 2rem 1rem;
-  background: #080c14;
-  border: 1px dashed rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px dashed var(--border);
   border-radius: 8px;
   gap: 0.75rem;
   text-align: center;
@@ -320,8 +326,29 @@
 
 .gateText {
   font-size: 0.84rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
   margin: 0;
+}
+
+.gateRetryBtn {
+  min-height: 40px;
+  padding: 0.5rem 1.1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+  color: var(--green);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.gateRetryBtn:hover {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.gateRetryBtn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
 }
 
 /* ─── Mobile Viewport Responsiveness ─── */
@@ -354,7 +381,7 @@
   border-radius: 6px;
   font-family: var(--font-mono, monospace);
   font-size: 0.76rem;
-  color: #10b981;
+  color: var(--green);
 }
 
 .roomCode {
@@ -365,7 +392,7 @@
 
 .roomTtl {
   font-size: 0.7rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .roomActions {
@@ -378,13 +405,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.38rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--border-dim);
+  border: 1px solid var(--border);
   padding: 0.45rem 0.8rem;
   min-height: 44px;
   box-sizing: border-box;
   border-radius: 8px;
-  color: #e2e8f0;
+  color: var(--text-primary);
   font-size: 0.78rem;
   font-weight: 500;
   cursor: pointer;
@@ -394,8 +421,8 @@
 
 .actionPillBtn:hover {
   background: rgba(16, 185, 129, 0.12);
-  border-color: #10b981;
-  color: #10b981;
+  border-color: var(--green);
+  color: var(--green);
 }
 
 /* Primary New Sync Room Action Button */
@@ -405,7 +432,7 @@
   gap: 0.45rem;
   background: rgba(16, 185, 129, 0.12);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #10b981;
+  color: var(--green);
   padding: 0.45rem 0.9rem;
   min-height: 44px;
   box-sizing: border-box;
@@ -420,7 +447,7 @@
 
 .primaryNewRoomBtn:hover:not(:disabled) {
   background: rgba(16, 185, 129, 0.22);
-  border-color: #10b981;
+  border-color: var(--green);
 }
 
 .primaryNewRoomBtn:disabled {
@@ -433,9 +460,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #cbd5e1;
+  background: var(--border-dim);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
   padding: 0.45rem 0.9rem;
   min-height: 44px;
   box-sizing: border-box;
@@ -449,16 +476,16 @@
 }
 
 .secondaryJoinBtn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.25);
-  color: #f8fafc;
+  background: var(--border-dim);
+  border-color: var(--border);
+  color: var(--text-primary);
 }
 
 /* ─── QR Code Modal ─── */
 .modalBackdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 7, 12, 0.85);
+  background: var(--surface-card);
   backdrop-filter: blur(8px);
   z-index: 100060;
   display: flex;
@@ -469,8 +496,8 @@
 }
 
 .qrModalCard {
-  background: #0b0f19;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 14px;
   padding: 1.75rem;
   max-width: 360px;
@@ -490,7 +517,7 @@
   right: 0.75rem;
   background: none;
   border: none;
-  color: #94a3b8;
+  color: var(--text-secondary);
   font-size: 1.35rem;
   cursor: pointer;
   min-width: 44px;
@@ -504,19 +531,19 @@
 }
 
 .qrModalClose:hover {
-  color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  background: var(--border-dim);
 }
 
 .joinCodeInput {
   width: 100%;
   min-height: 48px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--border-dim);
+  border: 1px solid var(--border);
   border-radius: 8px;
   padding: 0.75rem 1rem;
   font-size: 16px; /* Prevents auto-zoom in iOS Safari */
-  color: #f8fafc;
+  color: var(--text-primary);
   font-family: var(--font-mono, monospace);
   outline: none;
   text-align: center;
@@ -527,27 +554,27 @@
 }
 
 .joinCodeInput:focus {
-  border-color: #10b981;
+  border-color: var(--green);
 }
 
 .joinCodeInputError {
-  border-color: #ef4444 !important;
+  border-color: var(--red) !important;
 }
 
 .qrModalClose:hover {
-  color: #fff;
+  color: var(--text-primary);
 }
 
 .qrModalTitle {
   font-size: 1.05rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .qrModalSubtitle {
   font-size: 0.78rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
   margin: -0.5rem 0 0.25rem 0;
   line-height: 1.4;
 }
@@ -565,13 +592,13 @@
   align-items: center;
   gap: 0.5rem;
   width: 100%;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--border-dim);
+  border: 1px solid var(--border);
   border-radius: 6px;
   padding: 0.4rem 0.6rem;
   font-family: var(--font-mono, monospace);
   font-size: 0.74rem;
-  color: #cbd5e1;
+  color: var(--text-primary);
   overflow: hidden;
 }
 
@@ -585,8 +612,8 @@
 
 /* ─── Expired / Missing Room State ─── */
 .expiredCard {
-  background: #0b0f19;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 3rem 1.5rem;
   display: flex;
@@ -605,13 +632,13 @@
 .expiredTitle {
   font-size: 1.2rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .expiredDesc {
   font-size: 0.82rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
   margin: 0;
   line-height: 1.5;
 }
@@ -620,7 +647,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: #10b981;
+  background: var(--green);
   color: #05070c;
   border: none;
   min-height: 48px;
@@ -663,7 +690,7 @@
   gap: 0.45rem;
   font-size: 0.74rem;
   font-weight: 600;
-  color: #10b981;
+  color: var(--green);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   background: rgba(16, 185, 129, 0.08);
@@ -675,7 +702,7 @@
 .landingTitle {
   font-size: clamp(1.85rem, 5vw, 2.75rem);
   font-weight: 700;
-  color: #f8fafc;
+  color: var(--text-primary);
   letter-spacing: -0.02em;
   line-height: 1.15;
   margin: 0;
@@ -683,7 +710,7 @@
 
 .landingSubtitle {
   font-size: clamp(0.9rem, 2vw, 1.05rem);
-  color: #94a3b8;
+  color: var(--text-secondary);
   line-height: 1.55;
   margin: 0;
 }
@@ -698,7 +725,7 @@
 }
 
 .legacyLink {
-  color: #94a3b8;
+  color: var(--text-secondary);
   font-size: 0.82rem;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -706,7 +733,7 @@
 }
 
 .legacyLink:hover {
-  color: #f8fafc;
+  color: var(--text-primary);
 }
 
 .featuresGrid {
@@ -717,8 +744,8 @@
 }
 
 .featureCard {
-  background: #0b0f19;
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 10px;
   padding: 1.25rem;
   display: flex;
@@ -734,13 +761,13 @@
 .featureTitle {
   font-size: 0.9rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text-primary);
   margin: 0;
 }
 
 .featureDesc {
   font-size: 0.76rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
   margin: 0;
   line-height: 1.45;
 }
@@ -751,10 +778,10 @@
   align-items: center;
   gap: 0.35rem;
   background: none;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
   padding: 0.3rem 0.65rem;
   border-radius: 6px;
-  color: #94a3b8;
+  color: var(--text-secondary);
   font-size: 0.74rem;
   font-weight: 500;
   cursor: pointer;
@@ -764,9 +791,9 @@
 }
 
 .backNavBtn:hover {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #f8fafc;
+  background: var(--border-dim);
+  border-color: var(--border);
+  color: var(--text-primary);
 }
 
 /* ─── Room Dropdown / Switcher ─── */
@@ -779,13 +806,13 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--border-dim);
+  border: 1px solid var(--border);
   padding: 0.45rem 0.8rem;
   min-height: 44px;
   box-sizing: border-box;
   border-radius: 8px;
-  color: #e2e8f0;
+  color: var(--text-primary);
   font-size: 0.78rem;
   font-weight: 500;
   cursor: pointer;
@@ -798,7 +825,7 @@
 .roomsToggleBtnActive {
   background: rgba(16, 185, 129, 0.1);
   border-color: rgba(16, 185, 129, 0.35);
-  color: #10b981;
+  color: var(--green);
 }
 
 .roomsBadgeCount {
@@ -806,7 +833,7 @@
   align-items: center;
   justify-content: center;
   background: rgba(16, 185, 129, 0.2);
-  color: #10b981;
+  color: var(--green);
   border-radius: 9999px;
   padding: 0.1rem 0.45rem;
   font-size: 0.7rem;
@@ -819,8 +846,8 @@
   position: fixed;
   width: 300px;
   max-width: calc(100vw - 24px);
-  background: #0b0f19;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
   padding: 0.65rem;
@@ -837,14 +864,14 @@
   align-items: center;
   justify-content: space-between;
   padding: 0.25rem 0.4rem 0.45rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border);
   font-size: 0.72rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
 }
 
 .roomsDropdownTitle {
   font-weight: 600;
-  color: #cbd5e1;
+  color: var(--text-primary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -866,7 +893,7 @@
   min-height: 44px;
   box-sizing: border-box;
   border-radius: 7px;
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--border-dim);
   border: 1px solid transparent;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -875,8 +902,8 @@
 }
 
 .roomListItem:hover {
-  background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 255, 255, 0.08);
+  background: var(--border-dim);
+  border-color: var(--border);
 }
 
 .roomListItemActive {
@@ -902,7 +929,7 @@
   font-family: var(--font-mono, monospace);
   font-size: 0.78rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text-primary);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
@@ -911,17 +938,17 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #10b981;
+  background: var(--green);
 }
 
 .roomItemTime {
   font-size: 0.68rem;
-  color: #64748b;
+  color: var(--text-muted);
 }
 
 .roomItemSnippet {
   font-size: 0.7rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -930,7 +957,7 @@
 .roomItemDeleteBtn {
   background: none;
   border: none;
-  color: #64748b;
+  color: var(--text-muted);
   cursor: pointer;
   padding: 0;
   min-width: 44px;
@@ -947,13 +974,13 @@
 }
 
 .roomItemDeleteBtn:hover {
-  color: #ef4444;
+  color: var(--red);
   background: rgba(239, 68, 68, 0.12);
 }
 
 .roomsDropdownFooter {
   padding-top: 0.45rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
@@ -961,8 +988,8 @@
 
 .roomsFooterActionBtn {
   background: none;
-  border: 1px dashed rgba(255, 255, 255, 0.1);
-  color: #10b981;
+  border: 1px dashed var(--border);
+  color: var(--green);
   font-size: 0.74rem;
   font-weight: 500;
   padding: 0.45rem 0.5rem;
@@ -980,19 +1007,19 @@
 
 .roomsFooterActionBtn:hover {
   background: rgba(16, 185, 129, 0.08);
-  border-color: #10b981;
+  border-color: var(--green);
 }
 
 .roomsFooterActionBtn:disabled {
   opacity: 0.5;
   cursor: not-allowed;
-  border-color: rgba(255, 255, 255, 0.08);
-  color: #64748b;
+  border-color: var(--border);
+  color: var(--text-muted);
 }
 
 .emptyRoomsNote {
   font-size: 0.76rem;
-  color: #64748b;
+  color: var(--text-muted);
   text-align: center;
   padding: 1rem 0.5rem;
 }
@@ -1001,7 +1028,7 @@
 .sheetBackdrop {
   position: fixed;
   inset: 0;
-  background: rgba(5, 7, 12, 0.82);
+  background: var(--surface-card);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   z-index: 100060;
@@ -1012,8 +1039,12 @@
 }
 
 @keyframes sheetFadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .sheetContainer {
@@ -1021,8 +1052,8 @@
   width: 100%;
   max-width: 520px;
   max-height: 84dvh;
-  background: #0b0f19;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-bottom: none;
   border-radius: 20px 20px 0 0;
   box-shadow: 0 -12px 48px rgba(0, 0, 0, 0.85);
@@ -1035,8 +1066,12 @@
 }
 
 @keyframes sheetSlideUp {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
 }
 
 .sheetHandleBar {
@@ -1058,7 +1093,7 @@
   align-items: center;
   justify-content: space-between;
   padding-bottom: 0.65rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid var(--border);
 }
 
 .sheetTitleGroup {
@@ -1070,14 +1105,14 @@
 .sheetTitle {
   font-size: 0.92rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text-primary);
   letter-spacing: 0.02em;
 }
 
 .sheetBadge {
   font-size: 0.72rem;
   font-weight: 600;
-  color: #10b981;
+  color: var(--green);
   background: rgba(16, 185, 129, 0.14);
   padding: 0.15rem 0.5rem;
   border-radius: 9999px;
@@ -1091,7 +1126,7 @@
   justify-content: center;
   background: none;
   border: none;
-  color: #94a3b8;
+  color: var(--text-secondary);
   font-size: 1.45rem;
   cursor: pointer;
   border-radius: 8px;
@@ -1100,8 +1135,8 @@
 }
 
 .sheetCloseBtn:hover {
-  color: #f8fafc;
-  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  background: var(--border-dim);
 }
 
 .sheetList {
@@ -1120,7 +1155,7 @@
   flex-direction: column;
   gap: 0.5rem;
   padding-top: 0.65rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 1px solid var(--border);
 }
 
 .sheetActionPrimaryBtn {
@@ -1132,7 +1167,7 @@
   gap: 0.45rem;
   background: rgba(16, 185, 129, 0.14);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #10b981;
+  color: var(--green);
   font-size: 0.85rem;
   font-weight: 600;
   border-radius: 8px;
@@ -1143,7 +1178,7 @@
 
 .sheetActionPrimaryBtn:hover:not(:disabled) {
   background: rgba(16, 185, 129, 0.22);
-  border-color: #10b981;
+  border-color: var(--green);
 }
 
 .sheetActionPrimaryBtn:disabled {
@@ -1158,8 +1193,8 @@
   align-items: center;
   justify-content: center;
   background: none;
-  border: 1px dashed rgba(255, 255, 255, 0.14);
-  color: #94a3b8;
+  border: 1px dashed var(--border);
+  color: var(--text-secondary);
   font-size: 0.82rem;
   border-radius: 8px;
   cursor: pointer;
@@ -1168,8 +1203,8 @@
 }
 
 .sheetActionSecondaryBtn:hover {
-  color: #f8fafc;
-  border-color: rgba(255, 255, 255, 0.25);
+  color: var(--text-primary);
+  border-color: var(--border);
 }
 
 .roomLimitAlertBox {
@@ -1198,8 +1233,8 @@
 
 /* ─── Quiet Room Loading State ─── */
 .roomLoadingSkeleton {
-  background: #0b0f19;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 4rem 2rem;
   display: flex;
@@ -1208,7 +1243,7 @@
   justify-content: center;
   text-align: center;
   gap: 0.85rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
   font-size: 0.84rem;
 }
 
@@ -1226,5 +1261,3 @@
     transform: rotate(360deg);
   }
 }
-
-

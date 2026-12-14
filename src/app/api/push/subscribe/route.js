@@ -6,8 +6,8 @@ import {
   savePushSubscription,
 } from '@/lib/webPush';
 
-const SUBSCRIBE_RATE_LIMIT = 5;      // Max 5 push registrations per 10 minutes per IP
-const SUBSCRIBE_RATE_WINDOW = 600;   // 10 minutes (600 seconds)
+const SUBSCRIBE_RATE_LIMIT = 5; // Max 5 push registrations per 10 minutes per IP
+const SUBSCRIBE_RATE_WINDOW = 600; // 10 minutes (600 seconds)
 
 function getClientIp(req) {
   const forwarded = req.headers.get('x-forwarded-for');
@@ -120,7 +120,7 @@ export async function POST(req) {
   } catch (err) {
     console.error('[PushSubscribe] Error:', err);
     return NextResponse.json(
-      { error: err.message || 'Internal server error processing push subscription' },
+      { error: 'Internal server error processing push subscription' },
       { status: 500 }
     );
   }

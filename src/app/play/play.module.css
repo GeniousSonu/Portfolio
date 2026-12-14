@@ -48,7 +48,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--signal, var(--gold));
+  color: var(--gold);
 }
 
 .cardStatus {
@@ -115,15 +115,16 @@
 }
 
 .waveBtnActive {
-  background: var(--signal, var(--gold));
+  background: var(--gold);
   color: var(--void);
-  border-color: var(--signal, var(--gold));
+  border-color: var(--gold);
   font-weight: 600;
 }
 
 .slider {
   width: 100%;
-  accent-color: var(--signal, var(--gold));
+  height: 24px;
+  accent-color: var(--gold);
 }
 
 /* Chess & Stats Grid */
@@ -182,8 +183,8 @@
 
 .externalBtn:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: var(--signal, var(--gold));
-  color: var(--signal, var(--gold));
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .fullWidthCard {

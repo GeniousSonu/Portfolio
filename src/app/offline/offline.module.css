@@ -116,8 +116,8 @@
 
 .cachedLink:hover {
   background: rgba(255, 255, 255, 0.08);
-  border-color: var(--signal, var(--gold));
-  color: var(--signal, var(--gold));
+  border-color: var(--gold);
+  color: var(--gold);
 }
 
 .footerHelp {

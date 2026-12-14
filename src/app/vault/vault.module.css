@@ -42,7 +42,7 @@
   font-size: 0.75rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--signal, var(--gold));
+  color: var(--gold);
 }
 
 .categoryCount {
@@ -65,11 +65,13 @@
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .vaultItem:hover {
-  border-color: var(--signal, var(--gold));
+  border-color: var(--gold);
   transform: translateY(-2px);
 }
 
