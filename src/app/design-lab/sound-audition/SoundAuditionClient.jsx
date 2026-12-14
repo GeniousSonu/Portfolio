@@ -157,10 +157,19 @@ export default function SoundAuditionClient() {
             lineHeight: '1.6',
           }}
         >
-          Audition the 6 shortlisted lofi tracks in both Light and Dark themes. Test how interactive tactile clicks and haptics sound over the background bed.
+          Audition the 6 shortlisted lofi tracks in both Light and Dark themes. Test how interactive
+          tactile clicks and haptics sound over the background bed.
         </p>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', alignItems: 'center', marginTop: '24px' }}>
+        <div
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: '16px',
+            alignItems: 'center',
+            marginTop: '24px',
+          }}
+        >
           <button
             type="button"
             onClick={toggleTheme}
@@ -200,7 +209,9 @@ export default function SoundAuditionClient() {
             }}
           >
             {musicPlaying ? <StopIcon /> : <PlayIcon />}
-            <span>{musicPlaying ? 'Stop Ambient Synthesis Bed' : 'Play Ambient Synthesis Bed'}</span>
+            <span>
+              {musicPlaying ? 'Stop Ambient Synthesis Bed' : 'Play Ambient Synthesis Bed'}
+            </span>
           </button>
         </div>
       </header>
@@ -215,7 +226,14 @@ export default function SoundAuditionClient() {
           marginBottom: '40px',
         }}
       >
-        <h2 style={{ fontSize: '1.2rem', fontWeight: '700', color: 'var(--sn-text-primary)', marginBottom: '16px' }}>
+        <h2
+          style={{
+            fontSize: '1.2rem',
+            fontWeight: '700',
+            color: 'var(--sn-text-primary)',
+            marginBottom: '16px',
+          }}
+        >
           Tactile SFX &amp; Haptic Sandbox
         </h2>
         <p style={{ fontSize: '0.9rem', color: 'var(--sn-text-secondary)', marginBottom: '16px' }}>
@@ -311,11 +329,24 @@ export default function SoundAuditionClient() {
 
       {/* Shortlist Table */}
       <section>
-        <h2 style={{ fontSize: '1.4rem', fontWeight: '700', color: 'var(--sn-text-primary)', marginBottom: '20px' }}>
+        <h2
+          style={{
+            fontSize: '1.4rem',
+            fontWeight: '700',
+            color: 'var(--sn-text-primary)',
+            marginBottom: '20px',
+          }}
+        >
           Shortlisted Candidates (Awaiting Owner Pick)
         </h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: '20px' }}>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(290px, 100%), 1fr))',
+            gap: '20px',
+          }}
+        >
           {SHORTLIST.map((track) => {
             const isSelected = activeTrack === track.id;
             return (
@@ -325,7 +356,9 @@ export default function SoundAuditionClient() {
                   padding: '24px',
                   borderRadius: '16px',
                   background: isSelected ? 'var(--sn-surface-2)' : 'var(--sn-surface-1)',
-                  border: isSelected ? '2px solid var(--sn-accent-gold)' : '1px solid var(--sn-card-border)',
+                  border: isSelected
+                    ? '2px solid var(--sn-accent-gold)'
+                    : '1px solid var(--sn-card-border)',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -333,7 +366,14 @@ export default function SoundAuditionClient() {
                 }}
               >
                 <div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '8px' }}>
+                  <div
+                    style={{
+                      display: 'flex',
+                      justifyContent: 'space-between',
+                      alignItems: 'flex-start',
+                      marginBottom: '8px',
+                    }}
+                  >
                     <span
                       style={{
                         fontSize: '0.8rem',
@@ -359,20 +399,52 @@ export default function SoundAuditionClient() {
                     </span>
                   </div>
 
-                  <h3 style={{ fontSize: '1.3rem', fontWeight: '700', color: 'var(--sn-text-primary)', marginBottom: '4px' }}>
+                  <h3
+                    style={{
+                      fontSize: '1.3rem',
+                      fontWeight: '700',
+                      color: 'var(--sn-text-primary)',
+                      marginBottom: '4px',
+                    }}
+                  >
                     {track.title}
                   </h3>
-                  <div style={{ fontSize: '0.9rem', color: 'var(--sn-text-secondary)', marginBottom: '14px' }}>
+                  <div
+                    style={{
+                      fontSize: '0.9rem',
+                      color: 'var(--sn-text-secondary)',
+                      marginBottom: '14px',
+                    }}
+                  >
                     By {track.artist} • {track.duration}
                   </div>
 
-                  <p style={{ fontSize: '0.92rem', color: 'var(--sn-text-primary)', lineHeight: '1.5', marginBottom: '16px' }}>
+                  <p
+                    style={{
+                      fontSize: '0.92rem',
+                      color: 'var(--sn-text-primary)',
+                      lineHeight: '1.5',
+                      marginBottom: '16px',
+                    }}
+                  >
                     {track.mood}
                   </p>
                 </div>
 
-                <div style={{ borderTop: '1px solid var(--sn-card-border)', paddingTop: '16px', marginTop: '12px' }}>
-                  <div style={{ fontSize: '0.8rem', color: 'var(--sn-text-secondary)', marginBottom: '12px' }}>
+                <div
+                  style={{
+                    borderTop: '1px solid var(--sn-card-border)',
+                    paddingTop: '16px',
+                    marginTop: '12px',
+                  }}
+                >
+                  <div
+                    style={{
+                      fontSize: '0.8rem',
+                      color: 'var(--sn-text-secondary)',
+                      marginBottom: '12px',
+                    }}
+                  >
                     License:{' '}
                     <a
                       href={track.licenseUrl}

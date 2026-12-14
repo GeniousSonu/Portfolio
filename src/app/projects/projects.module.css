@@ -79,7 +79,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr));
   gap: 1.75rem;
   position: relative;
   z-index: 1;
@@ -184,7 +184,7 @@
 
 .metricsRow {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(90px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(90px, 100%), 1fr));
   gap: 1rem;
   padding: 1rem;
   background: var(--surface-card);

@@ -103,7 +103,12 @@ export default function SoundFeelControl() {
       </button>
 
       {isOpen && (
-        <div className="sn-sound-popover" role="dialog" aria-label="Sound and Haptic Settings">
+        <div
+          className="sn-sound-popover"
+          role="dialog"
+          aria-label="Sound and Haptic Settings"
+          data-lenis-prevent="true"
+        >
           <div className="sn-sound-popover-header">
             <div className="sn-sound-title-row">
               <span className="sn-sound-title">Sound & Feel</span>

@@ -176,7 +176,7 @@
 /* ─── Key Metrics Grid ─── */
 .metricsBar {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
   gap: 1rem;
   margin-bottom: 2rem;
 }
@@ -293,7 +293,7 @@
 /* ─── Services Grid ─── */
 .servicesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
   gap: 1.25rem;
 }
 
@@ -412,7 +412,7 @@
 /* ─── Case Studies Grid ─── */
 .caseGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 1.25rem;
   margin-top: 1rem;
 }
@@ -494,7 +494,7 @@
 /* ─── Technology Pillars Grid ─── */
 .pillarsGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
   gap: 1rem;
 }
 

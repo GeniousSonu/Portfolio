@@ -3128,7 +3128,7 @@ html.v3-theme-transition::view-transition-new(root) {
 
 .v3-behind-build-strip {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
   gap: 1.1rem;
 }
 
@@ -7269,6 +7269,10 @@ html[data-theme='light'] .v3-contact-email-address {
   top: calc(100% + 10px);
   right: 0;
   width: 280px;
+  /* short screens (phone landscape): scroll inside instead of running off the bottom */
+  max-height: calc(100dvh - 90px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--sn-surface-1);
   border: 1px solid var(--sn-card-border);
   border-radius: 14px;
@@ -7727,4 +7731,19 @@ html[data-theme='dark'] .v3-frame-cta-btn {
 
 html[data-theme='dark'] .v3-frame-cta-btn:hover {
   background: var(--v3-accent-strong);
+}
+
+/* Phones: the speaker button sits mid-navbar, so the 280px sound popover anchored to
+   it ran off the left edge (by 8-48px at 390-320px). Anchor it to the navbar's full
+   width instead, and let tall content scroll inside the viewport. */
+@media (max-width: 600px) {
+  .sn-sound-control-wrapper {
+    position: static;
+  }
+
+  .sn-sound-popover {
+    left: 0;
+    right: 0;
+    width: auto;
+  }
 }

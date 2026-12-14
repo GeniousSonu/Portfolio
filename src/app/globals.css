@@ -531,7 +531,8 @@ select,
   top: 18px;
   left: 50%;
   transform: translateX(-50%);
-  width: clamp(340px, 94%, 1060px);
+  /* no fixed minimum: a 340px floor overflowed 320px phones on every page */
+  width: min(94%, 1060px);
   max-width: 1060px;
   height: 52px;
   padding: 6px 12px;

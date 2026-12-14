@@ -120,7 +120,7 @@ export default async function PluginSupportPage({ params }) {
           aria-label="Support Channels"
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(320px, 100%), 1fr))',
             gap: '1.5rem',
             marginBottom: '3.5rem',
           }}
