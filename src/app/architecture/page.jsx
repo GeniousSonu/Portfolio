@@ -2,14 +2,16 @@ import React from 'react';
 import styles from './architecture.module.css';
 
 export const metadata = {
-  title: 'System Architecture & Data Flows — SK Sahinur Islam',
+  alternates: { canonical: '/architecture' },
+  title: 'System Architecture & Data Flows',
   description:
     'Technical topology, request flow diagrams, and architectural rationale behind the infrastructure powering genioussonu.me.',
   openGraph: {
+    images: [{ url: '/hero/og-solar-node.png', width: 1200, height: 630 }],
     title: 'System Architecture — SK Sahinur Islam',
     description:
       'Technical topology, serverless relays, and engineering decisions powering this portfolio.',
-    url: 'https://genioussonu.me/architecture',
+    url: 'https://www.genioussonu.me/architecture',
   },
 };
 

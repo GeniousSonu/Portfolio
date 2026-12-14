@@ -60,6 +60,7 @@
 
   --v3-focus: #2440c8;
   --v3-thread: #2440c8;
+  --v3-thread-ink: #ffffff;
 
   --v3-shadow-color: rgba(22, 19, 15, 0.16);
 
@@ -118,6 +119,7 @@
 
   --v3-focus: #ffb84d;
   --v3-thread: #f59e0b;
+  --v3-thread-ink: #0b0d0e;
   --v3-cobalt: #22347c;
 
   --v3-shadow-color: rgba(0, 0, 0, 0.6);
@@ -3084,7 +3086,7 @@ html.v3-theme-transition::view-transition-new(root) {
   border: var(--v3-rule) solid var(--v3-border-strong);
   border-radius: var(--v3-radius-pill);
   background: var(--v3-thread);
-  color: #0b0d0e;
+  color: var(--v3-thread-ink);
   font-family: var(--v3-font-mono);
   font-size: 0.68rem;
   font-weight: 700;
@@ -6814,7 +6816,7 @@ html[data-theme='dark'] .is-tangerine .v3-bullet-val {
 }
 
 .v3-bullet-label {
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.9);
 }
 
 .v3-showcase-skill-pills {
@@ -7533,6 +7535,7 @@ html[data-theme='light'] .v3-contact-email-address {
 
 .sn-optin-btn {
   padding: 6px 14px;
+  white-space: nowrap;
   border-radius: 100px;
   font-size: 0.78rem;
   font-weight: 700;
@@ -7662,11 +7665,38 @@ html[data-theme='light'] .v3-contact-email-address {
 }
 
 @media (max-width: 600px) {
+  /* Compact toast under the header; bottom stays auto so it never stretches
+     over the hero, and the cookie banner keeps the bottom edge. */
   .sn-sound-optin-banner {
-    left: 16px;
-    right: 16px;
-    bottom: 80px;
-    /* Stay clear of mobile bottom nav */
+    left: 12px;
+    right: 12px;
+    gap: 10px;
+    padding: 10px 12px;
     border-radius: 16px;
+  }
+
+  .sn-optin-desc {
+    display: none;
+  }
+}
+
+/* Mobile hero leads with the person, not chrome. The celestial orb duplicates
+   the navbar theme toggle and the studio dock duplicates the navbar sound
+   control; on small screens both only crowd or cover the hero copy. */
+@media (max-width: 767px) {
+  .sn-orb-slot,
+  .sn-bengali-accent {
+    display: none;
+  }
+
+  .sn-status-badge {
+    font-size: 0.7rem;
+    gap: 0.45rem;
+  }
+}
+
+@media (max-width: 899px) {
+  .v3-studio {
+    display: none;
   }
 }

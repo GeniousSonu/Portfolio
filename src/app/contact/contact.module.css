@@ -93,8 +93,15 @@
 }
 
 @keyframes pulseDot {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
 }
 
 .title {
@@ -142,18 +149,24 @@
   background: rgba(13, 16, 23, 0.78);
   border: 1px solid rgba(42, 47, 56, 0.85);
   border-radius: 16px;
-  box-shadow: 0 12px 36px -10px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  box-shadow:
+    0 12px 36px -10px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.03);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .terminalCard:focus-within {
   border-color: rgba(16, 185, 129, 0.45);
-  box-shadow: 0 16px 44px -10px rgba(0, 0, 0, 0.75), 0 0 24px -4px rgba(16, 185, 129, 0.15);
+  box-shadow:
+    0 16px 44px -10px rgba(0, 0, 0, 0.75),
+    0 0 24px -4px rgba(16, 185, 129, 0.15);
 }
 
 /* Terminal Header Chrome */
@@ -172,15 +185,26 @@
   gap: 7px;
 }
 
-.dotRed, .dotYellow, .dotGreen {
+.dotRed,
+.dotYellow,
+.dotGreen {
   width: 11px;
   height: 11px;
   border-radius: 50%;
 }
 
-.dotRed { background: #f87171; opacity: 0.85; }
-.dotYellow { background: #fbbf24; opacity: 0.85; }
-.dotGreen { background: #34d399; opacity: 0.85; }
+.dotRed {
+  background: #f87171;
+  opacity: 0.85;
+}
+.dotYellow {
+  background: #fbbf24;
+  opacity: 0.85;
+}
+.dotGreen {
+  background: #34d399;
+  opacity: 0.85;
+}
 
 .terminalTitle {
   font-family: var(--font-mono, monospace);
@@ -252,7 +276,8 @@
   align-items: center;
 }
 
-.inputField, .textareaField {
+.inputField,
+.textareaField {
   width: 100%;
   background: rgba(9, 12, 18, 0.9);
   border: 1px solid rgba(42, 47, 56, 0.9);
@@ -266,15 +291,19 @@
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
-.inputField::placeholder, .textareaField::placeholder {
+.inputField::placeholder,
+.textareaField::placeholder {
   color: #475569;
   font-size: 0.85rem;
 }
 
-.inputField:focus, .textareaField:focus {
+.inputField:focus,
+.textareaField:focus {
   border-color: #10b981;
   background: rgba(12, 16, 24, 0.98);
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18), inset 0 2px 4px rgba(0, 0, 0, 0.4);
+  box-shadow:
+    0 0 0 3px rgba(16, 185, 129, 0.18),
+    inset 0 2px 4px rgba(0, 0, 0, 0.4);
 }
 
 .textareaField {
@@ -328,12 +357,17 @@
   cursor: pointer;
   overflow: hidden;
   box-shadow: 0 6px 20px -4px rgba(16, 185, 129, 0.45);
-  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    background 0.2s ease;
 }
 
 .submitBtn:hover:not(:disabled) {
   background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
-  box-shadow: 0 8px 28px -4px rgba(16, 185, 129, 0.65), 0 0 16px rgba(52, 211, 153, 0.3);
+  box-shadow:
+    0 8px 28px -4px rgba(16, 185, 129, 0.65),
+    0 0 16px rgba(52, 211, 153, 0.3);
   transform: translateY(-1px);
 }
 
@@ -399,8 +433,14 @@
 }
 
 @keyframes successBounce {
-  0% { transform: scale(0.5); opacity: 0; }
-  100% { transform: scale(1); opacity: 1; }
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
 }
 
 .successHeading {
@@ -438,7 +478,10 @@
   font-size: 0.82rem;
   font-weight: 500;
   text-decoration: none;
-  transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.15s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
   box-shadow: 0 4px 14px rgba(0, 136, 204, 0.35);
 }
 
@@ -513,7 +556,7 @@
 }
 
 .logTime {
-  color: #475569;
+  color: var(--text-muted);
   flex-shrink: 0;
 }
 
@@ -522,12 +565,24 @@
   flex-shrink: 0;
 }
 
-.logTagSystem { color: #60a5fa; }
-.logTagInput { color: #fbbf24; }
-.logTagTelemetry { color: #a78bfa; }
-.logTagTransmit { color: #f59e0b; }
-.logTagOk { color: #34d399; }
-.logTagError { color: #f87171; }
+.logTagSystem {
+  color: #60a5fa;
+}
+.logTagInput {
+  color: #fbbf24;
+}
+.logTagTelemetry {
+  color: #a78bfa;
+}
+.logTagTransmit {
+  color: #f59e0b;
+}
+.logTagOk {
+  color: #34d399;
+}
+.logTagError {
+  color: #f87171;
+}
 
 .logMsg {
   color: #cbd5e1;
@@ -544,8 +599,13 @@
 }
 
 @keyframes logBlink {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0; }
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 
 /* System HUD & Connection Info Panel */
@@ -636,9 +696,15 @@
   gap: 0.35rem;
 }
 
-.latencyGood { color: #34d399; }
-.latencyMedium { color: #fbbf24; }
-.latencySlow { color: #f87171; }
+.latencyGood {
+  color: #34d399;
+}
+.latencyMedium {
+  color: #fbbf24;
+}
+.latencySlow {
+  color: #f87171;
+}
 
 /* JSON Direct Channels Block */
 .jsonEndpointsBlock {
@@ -652,8 +718,12 @@
   line-height: 1.6;
 }
 
-.jsonKey { color: #60a5fa; }
-.jsonString { color: #34d399; }
+.jsonKey {
+  color: #60a5fa;
+}
+.jsonString {
+  color: #34d399;
+}
 .jsonValLink {
   color: #34d399;
   text-decoration: none;
@@ -703,20 +773,24 @@
 
 :global(html[data-theme='light']) .terminalCard,
 :global(:root[data-theme='light']) .terminalCard {
-  background: #FFFFFF;
+  background: #ffffff;
   border: 1px solid rgba(22, 19, 15, 0.12);
-  box-shadow: 0 16px 44px -10px rgba(22, 19, 15, 0.08), 0 2px 6px rgba(22, 19, 15, 0.04);
+  box-shadow:
+    0 16px 44px -10px rgba(22, 19, 15, 0.08),
+    0 2px 6px rgba(22, 19, 15, 0.04);
 }
 
 :global(html[data-theme='light']) .terminalCard:focus-within,
 :global(:root[data-theme='light']) .terminalCard:focus-within {
   border-color: #059669;
-  box-shadow: 0 20px 48px -10px rgba(22, 19, 15, 0.12), 0 0 0 3px rgba(5, 150, 105, 0.12);
+  box-shadow:
+    0 20px 48px -10px rgba(22, 19, 15, 0.12),
+    0 0 0 3px rgba(5, 150, 105, 0.12);
 }
 
 :global(html[data-theme='light']) .terminalHeader,
 :global(:root[data-theme='light']) .terminalHeader {
-  background: #F8F6F1;
+  background: #f8f6f1;
   border-bottom: 1px solid rgba(22, 19, 15, 0.08);
 }
 
@@ -736,7 +810,7 @@
 
 :global(html[data-theme='light']) .formLabel,
 :global(:root[data-theme='light']) .formLabel {
-  color: #1E293B;
+  color: #1e293b;
   font-weight: 600;
 }
 
@@ -748,7 +822,7 @@
 
 :global(html[data-theme='light']) .paramRequirement,
 :global(:root[data-theme='light']) .paramRequirement {
-  color: #64748B;
+  color: #64748b;
   font-weight: 500;
 }
 
@@ -756,9 +830,9 @@
 :global(html[data-theme='light']) .textareaField,
 :global(:root[data-theme='light']) .inputField,
 :global(:root[data-theme='light']) .textareaField {
-  background: #FAF8F5;
+  background: #faf8f5;
   border: 1px solid rgba(22, 19, 15, 0.18);
-  color: #0F172A;
+  color: #0f172a;
   box-shadow: inset 0 1px 3px rgba(22, 19, 15, 0.06);
 }
 
@@ -766,7 +840,7 @@
 :global(html[data-theme='light']) .textareaField::placeholder,
 :global(:root[data-theme='light']) .inputField::placeholder,
 :global(:root[data-theme='light']) .textareaField::placeholder {
-  color: #64748B;
+  color: #64748b;
   opacity: 0.95;
 }
 
@@ -775,14 +849,16 @@
 :global(:root[data-theme='light']) .inputField:focus,
 :global(:root[data-theme='light']) .textareaField:focus {
   border-color: #059669;
-  background: #FFFFFF;
-  color: #0F172A;
-  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15), inset 0 1px 2px rgba(22, 19, 15, 0.04);
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow:
+    0 0 0 3px rgba(5, 150, 105, 0.15),
+    inset 0 1px 2px rgba(22, 19, 15, 0.04);
 }
 
 :global(html[data-theme='light']) .charCount,
 :global(:root[data-theme='light']) .charCount {
-  color: #64748B;
+  color: #64748b;
 }
 
 :global(html[data-theme='light']) .submitBtn,
@@ -801,7 +877,7 @@
 
 :global(html[data-theme='light']) .logConsoleWindow,
 :global(:root[data-theme='light']) .logConsoleWindow {
-  background: #FFFFFF;
+  background: #ffffff;
   border: 1px solid rgba(22, 19, 15, 0.12);
   box-shadow: 0 16px 40px -10px rgba(22, 19, 15, 0.08);
 }
@@ -813,20 +889,38 @@
 
 :global(html[data-theme='light']) .logTime,
 :global(:root[data-theme='light']) .logTime {
-  color: #64748B;
+  color: #64748b;
 }
 
 :global(html[data-theme='light']) .logMsg,
 :global(:root[data-theme='light']) .logMsg {
-  color: #1E293B;
+  color: #1e293b;
 }
 
-:global(html[data-theme='light']) .logTagSystem, :global(:root[data-theme='light']) .logTagSystem { color: #1d4ed8; }
-:global(html[data-theme='light']) .logTagInput, :global(:root[data-theme='light']) .logTagInput { color: #b45309; }
-:global(html[data-theme='light']) .logTagTelemetry, :global(:root[data-theme='light']) .logTagTelemetry { color: #6d28d9; }
-:global(html[data-theme='light']) .logTagTransmit, :global(:root[data-theme='light']) .logTagTransmit { color: #c2410c; }
-:global(html[data-theme='light']) .logTagOk, :global(:root[data-theme='light']) .logTagOk { color: #047857; }
-:global(html[data-theme='light']) .logTagError, :global(:root[data-theme='light']) .logTagError { color: #b91c1c; }
+:global(html[data-theme='light']) .logTagSystem,
+:global(:root[data-theme='light']) .logTagSystem {
+  color: #1d4ed8;
+}
+:global(html[data-theme='light']) .logTagInput,
+:global(:root[data-theme='light']) .logTagInput {
+  color: #b45309;
+}
+:global(html[data-theme='light']) .logTagTelemetry,
+:global(:root[data-theme='light']) .logTagTelemetry {
+  color: #6d28d9;
+}
+:global(html[data-theme='light']) .logTagTransmit,
+:global(:root[data-theme='light']) .logTagTransmit {
+  color: #c2410c;
+}
+:global(html[data-theme='light']) .logTagOk,
+:global(:root[data-theme='light']) .logTagOk {
+  color: #047857;
+}
+:global(html[data-theme='light']) .logTagError,
+:global(:root[data-theme='light']) .logTagError {
+  color: #b91c1c;
+}
 
 :global(html[data-theme='light']) .logCursor,
 :global(:root[data-theme='light']) .logCursor {
@@ -835,7 +929,7 @@
 
 :global(html[data-theme='light']) .hudCard,
 :global(:root[data-theme='light']) .hudCard {
-  background: #FFFFFF;
+  background: #ffffff;
   border: 1px solid rgba(22, 19, 15, 0.12);
   box-shadow: 0 12px 32px -10px rgba(22, 19, 15, 0.06);
 }
@@ -853,7 +947,7 @@
 
 :global(html[data-theme='light']) .hudRefreshBtn,
 :global(:root[data-theme='light']) .hudRefreshBtn {
-  color: #64748B;
+  color: #64748b;
 }
 
 :global(html[data-theme='light']) .hudRefreshBtn:hover,
@@ -863,42 +957,58 @@
 
 :global(html[data-theme='light']) .metricItem,
 :global(:root[data-theme='light']) .metricItem {
-  background: #F8F6F1;
+  background: #f8f6f1;
   border: 1px solid rgba(22, 19, 15, 0.08);
 }
 
 :global(html[data-theme='light']) .metricLabel,
 :global(:root[data-theme='light']) .metricLabel {
-  color: #64748B;
+  color: #64748b;
 }
 
 :global(html[data-theme='light']) .metricValue,
 :global(:root[data-theme='light']) .metricValue {
-  color: #0F172A;
+  color: #0f172a;
   font-weight: 700;
 }
 
-:global(html[data-theme='light']) .latencyGood, :global(:root[data-theme='light']) .latencyGood { color: #047857; }
-:global(html[data-theme='light']) .latencyMedium, :global(:root[data-theme='light']) .latencyMedium { color: #b45309; }
-:global(html[data-theme='light']) .latencySlow, :global(:root[data-theme='light']) .latencySlow { color: #b91c1c; }
+:global(html[data-theme='light']) .latencyGood,
+:global(:root[data-theme='light']) .latencyGood {
+  color: #047857;
+}
+:global(html[data-theme='light']) .latencyMedium,
+:global(:root[data-theme='light']) .latencyMedium {
+  color: #b45309;
+}
+:global(html[data-theme='light']) .latencySlow,
+:global(:root[data-theme='light']) .latencySlow {
+  color: #b91c1c;
+}
 
 :global(html[data-theme='light']) .jsonEndpointsBlock,
 :global(:root[data-theme='light']) .jsonEndpointsBlock {
-  background: #F8F6F1;
+  background: #f8f6f1;
   border: 1px solid rgba(22, 19, 15, 0.08);
   color: #334155;
 }
 
-:global(html[data-theme='light']) .jsonKey, :global(:root[data-theme='light']) .jsonKey { color: #1d4ed8; }
-:global(html[data-theme='light']) .jsonString, :global(:root[data-theme='light']) .jsonString { color: #047857; }
-:global(html[data-theme='light']) .jsonValLink, :global(:root[data-theme='light']) .jsonValLink {
+:global(html[data-theme='light']) .jsonKey,
+:global(:root[data-theme='light']) .jsonKey {
+  color: #1d4ed8;
+}
+:global(html[data-theme='light']) .jsonString,
+:global(:root[data-theme='light']) .jsonString {
+  color: #047857;
+}
+:global(html[data-theme='light']) .jsonValLink,
+:global(:root[data-theme='light']) .jsonValLink {
   color: #047857;
   font-weight: 600;
 }
 
 :global(html[data-theme='light']) .successHeading,
 :global(:root[data-theme='light']) .successHeading {
-  color: #0F172A;
+  color: #0f172a;
 }
 
 :global(html[data-theme='light']) .successDetail,
@@ -908,14 +1018,14 @@
 
 :global(html[data-theme='light']) .resetFormBtn,
 :global(:root[data-theme='light']) .resetFormBtn {
-  background: #F8F6F1;
+  background: #f8f6f1;
   border: 1px solid rgba(22, 19, 15, 0.16);
-  color: #0F172A;
+  color: #0f172a;
 }
 
 :global(html[data-theme='light']) .resetFormBtn:hover,
 :global(:root[data-theme='light']) .resetFormBtn:hover {
-  background: #FFFFFF;
+  background: #ffffff;
   border-color: #047857;
   color: #047857;
 }

@@ -493,7 +493,7 @@ async function callOpenRouterModel({ apiKey, systemPrompt, messages, timeoutMs =
         headers: {
           'Content-Type': 'application/json',
           Authorization: `Bearer ${apiKey}`,
-          'HTTP-Referer': 'https://genioussonu.me',
+          'HTTP-Referer': 'https://www.genioussonu.me',
           'X-Title': 'SK Sahinur Islam Portfolio (genious.exe)',
         },
         body: JSON.stringify(body),

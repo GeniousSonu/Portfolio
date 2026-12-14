@@ -9,7 +9,7 @@ export const metadata = {
   description:
     'Save code from anywhere on the web in one click, keep source URLs and headings, automatically strip line numbers and prompts, and organize snippets locally.',
   alternates: {
-    canonical: 'https://genioussonu.me/extensions/kuracode',
+    canonical: 'https://www.genioussonu.me/extensions/kuracode',
   },
 };
 
@@ -49,19 +49,34 @@ export default function KuraCodeLandingPage() {
 
         <p className={styles.heroSubtitle}>
           Save snippets from technical documentation, blogs, and repositories in one shortcut.
-          KuraCode automatically strips line numbers and shell prompts while preserving exact indentation, section headings, and source URLs.
+          KuraCode automatically strips line numbers and shell prompts while preserving exact
+          indentation, section headings, and source URLs.
         </p>
 
         <div className={styles.heroActions}>
           <Link href="/extensions/kuracode/demo" className={styles.primaryBtn}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+            >
               <polygon points="5 3 19 12 5 21 5 3" />
             </svg>
             <span>Try Interactive Demo</span>
           </Link>
 
           <Link href="/extensions/kuracode/install" className={styles.secondaryBtn}>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
@@ -77,7 +92,9 @@ export default function KuraCodeLandingPage() {
           <div className={styles.frameDot} />
           <div className={styles.frameDot} />
           <div className={styles.frameDot} />
-          <span className={styles.frameTitle}>KuraCode Extension Interface &amp; In-Browser Capture</span>
+          <span className={styles.frameTitle}>
+            KuraCode Extension Interface &amp; In-Browser Capture
+          </span>
         </div>
         <picture>
           <source srcSet="/assets/kuracode/kuracode-hero.avif" type="image/avif" />
@@ -117,7 +134,11 @@ export default function KuraCodeLandingPage() {
             <span className={styles.stepNumber}>STEP 2</span>
             <h3 className={styles.stepTitle}>Trigger Capture</h3>
             <p className={styles.stepDesc}>
-              Press <kbd className="font-mono text-xs text-gold px-1.5 py-0.5 rounded bg-surface-2 border border-border-subtle">Alt+Shift+S</kbd> or right-click and choose Save to KuraCode.
+              Press{' '}
+              <kbd className="font-mono text-xs text-gold px-1.5 py-0.5 rounded bg-surface-2 border border-border-subtle">
+                Alt+Shift+S
+              </kbd>{' '}
+              or right-click and choose Save to KuraCode.
             </p>
           </div>
 
@@ -125,7 +146,8 @@ export default function KuraCodeLandingPage() {
             <span className={styles.stepNumber}>STEP 3</span>
             <h3 className={styles.stepTitle}>Clean &amp; Indexed</h3>
             <p className={styles.stepDesc}>
-              Line numbers and shell prompts are stripped automatically. Stored locally with full-text search.
+              Line numbers and shell prompts are stripped automatically. Stored locally with
+              full-text search.
             </p>
           </div>
         </div>
@@ -138,7 +160,8 @@ export default function KuraCodeLandingPage() {
             Core Architectural Capabilities
           </h2>
           <p className="text-sm text-text-muted max-w-xl">
-            Engineered as a lightweight, local-first utility focused on developer productivity and data ownership.
+            Engineered as a lightweight, local-first utility focused on developer productivity and
+            data ownership.
           </p>
         </div>
 
@@ -146,21 +169,36 @@ export default function KuraCodeLandingPage() {
           {/* Card 1 */}
           <div className={styles.card}>
             <div className={styles.cardIcon}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
                 <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
               </svg>
             </div>
             <h3 className={styles.cardTitle}>Context-Aware Provenance</h3>
             <p className={styles.cardDesc}>
-              Every snippet automatically records the source webpage URL, page title, nearest section heading, and capture date so you can retrace origins instantly.
+              Every snippet automatically records the source webpage URL, page title, nearest
+              section heading, and capture date so you can retrace origins instantly.
             </p>
           </div>
 
           {/* Card 2 */}
           <div className={styles.card}>
             <div className={styles.cardIcon}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <polyline points="4 7 4 4 20 4 20 7" />
                 <line x1="9" y1="20" x2="15" y2="20" />
                 <line x1="12" y1="4" x2="12" y2="20" />
@@ -168,14 +206,22 @@ export default function KuraCodeLandingPage() {
             </div>
             <h3 className={styles.cardTitle}>Automated Code Sanitization</h3>
             <p className={styles.cardDesc}>
-              Strips leading line counters (01:, 12 |), terminal prompts ($, &gt;), and accidental copy button text while preserving nested code indentation.
+              Strips leading line counters (01:, 12 |), terminal prompts ($, &gt;), and accidental
+              copy button text while preserving nested code indentation.
             </p>
           </div>
 
           {/* Card 3 */}
           <div className={styles.card}>
             <div className={styles.cardIcon}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <rect x="2" y="3" width="20" height="14" rx="2" />
                 <line x1="8" y1="21" x2="16" y2="21" />
                 <line x1="12" y1="17" x2="12" y2="21" />
@@ -183,20 +229,29 @@ export default function KuraCodeLandingPage() {
             </div>
             <h3 className={styles.cardTitle}>Local-First Offline Storage</h3>
             <p className={styles.cardDesc}>
-              All snippet contents and search indices live in your browser IndexedDB. Zero mandatory sign-up, zero server synchronization, and zero telemetry beacons.
+              All snippet contents and search indices live in your browser IndexedDB. Zero mandatory
+              sign-up, zero server synchronization, and zero telemetry beacons.
             </p>
           </div>
 
           {/* Card 4 */}
           <div className={styles.card}>
             <div className={styles.cardIcon}>
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
               </svg>
             </div>
             <h3 className={styles.cardTitle}>Client-Side Secret Detection</h3>
             <p className={styles.cardDesc}>
-              Heuristic patterns flag accidental API keys, tokens, or passwords before you save or copy snippets, reducing credential leak risks.
+              Heuristic patterns flag accidental API keys, tokens, or passwords before you save or
+              copy snippets, reducing credential leak risks.
             </p>
           </div>
         </div>
@@ -209,7 +264,8 @@ export default function KuraCodeLandingPage() {
             Want to see how the cleaner handles your code?
           </h2>
           <p className="text-sm text-text-muted">
-            Test the live sanitization engine directly in your browser without installing the extension.
+            Test the live sanitization engine directly in your browser without installing the
+            extension.
           </p>
         </div>
         <div className="flex items-center gap-3 flex-wrap">

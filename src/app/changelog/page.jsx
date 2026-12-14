@@ -8,12 +8,16 @@ import styles from './changelog.module.css';
 export const revalidate = 30; // ISR 30s cache revalidation
 
 export const metadata = {
+  alternates: { canonical: '/changelog' },
   title: 'Changelog — Feature Releases & System Updates',
-  description: 'Chronological timeline of system enhancements, architectural releases, and feature milestones on genioussonu.me.',
+  description:
+    'Chronological timeline of system enhancements, architectural releases, and feature milestones on genioussonu.me.',
   openGraph: {
+    images: [{ url: '/hero/og-solar-node.png', width: 1200, height: 630 }],
     title: 'Changelog — SK Sahinur Islam',
-    description: 'Chronological timeline of feature releases, architectural upgrades, and engineering updates.',
-    url: 'https://genioussonu.me/changelog',
+    description:
+      'Chronological timeline of feature releases, architectural upgrades, and engineering updates.',
+    url: 'https://www.genioussonu.me/changelog',
   },
 };
 
@@ -40,7 +44,8 @@ export default async function ChangelogPage() {
           </div>
           <h1 className={styles.title}>Public Changelog</h1>
           <p className={styles.subtitle}>
-            A chronological timeline of feature launches, real-time infrastructure improvements, and system architectural updates.
+            A chronological timeline of feature launches, real-time infrastructure improvements, and
+            system architectural updates.
           </p>
         </header>
 
@@ -90,18 +95,33 @@ export default async function ChangelogPage() {
         ) : (
           <div className={styles.emptyState}>
             <div className={styles.emptyIcon} aria-hidden="true">
-              <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <svg
+                width="40"
+                height="40"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
                 <circle cx="12" cy="12" r="10" />
                 <polyline points="12 6 12 12 16 14" />
               </svg>
             </div>
-            <h3 className={styles.emptyTitle}>Changelog Entries Publishing Soon</h3>
+            <h2 className={styles.emptyTitle}>No site-wide releases logged yet</h2>
             <p className={styles.emptyText}>
-              Entries are configured in Sanity Studio. Once published, release notes and feature summaries will appear here in chronological order.
+              Product release notes are published with each product. Follow the latest shipped
+              versions here:
             </p>
-            <Link href="/studio" className={styles.studioLink}>
-              Open Sanity Studio →
-            </Link>
+            <div className={styles.emptyLinks}>
+              <Link href="/plugin/genioussonu-site-checkup/changelog" className={styles.studioLink}>
+                Site Checkup plugin releases →
+              </Link>
+              <Link href="/extensions/kuracode/changelog" className={styles.studioLink}>
+                KuraCode extension releases →
+              </Link>
+            </div>
           </div>
         )}
       </main>

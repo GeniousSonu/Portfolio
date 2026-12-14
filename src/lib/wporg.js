@@ -5,6 +5,21 @@
  * Falls back gracefully to static configuration if the API is unreachable or returns 404.
  */
 
+/**
+ * WordPress.org reports dates as "2026-10-21 12:38pm GMT", which `new Date()`
+ * cannot parse ("Invalid Date"). Read the ISO date prefix explicitly.
+ */
+export function formatWpOrgDate(value) {
+  const m = typeof value === 'string' && value.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!m) return null;
+  return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
 export async function getWordPressOrgPluginData(slug = 'genioussonu-site-checkup') {
   try {
     const url = `https://api.wordpress.org/plugins/info/1.2/?action=plugin_information&request%5Bslug%5D=${encodeURIComponent(
@@ -29,20 +44,7 @@ export async function getWordPressOrgPluginData(slug = 'genioussonu-site-checkup
       return null;
     }
 
-    // Format last updated date nicely
-    let formattedDate = null;
-    if (data.last_updated) {
-      try {
-        const d = new Date(data.last_updated);
-        formattedDate = d.toLocaleDateString('en-US', {
-          month: 'long',
-          day: 'numeric',
-          year: 'numeric',
-        });
-      } catch {
-        formattedDate = data.last_updated;
-      }
-    }
+    const formattedDate = formatWpOrgDate(data.last_updated);
 
     return {
       name: data.name,
@@ -65,6 +67,9 @@ export async function getWordPressOrgPluginData(slug = 'genioussonu-site-checkup
       wordpressOrgUrl: `https://wordpress.org/plugins/${data.slug}/`,
       changelogHtml: data.sections?.changelog || null,
       descriptionHtml: data.sections?.description || null,
+      screenshots: Object.values(data.screenshots || {})
+        .filter((s) => typeof s?.src === 'string' && s.src.startsWith('https://ps.w.org/'))
+        .map((s) => ({ src: s.src, caption: s.caption || '' })),
       raw: data,
     };
   } catch (err) {

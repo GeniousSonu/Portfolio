@@ -6,7 +6,7 @@ import { buildMetadata } from '@/lib/seo';
 import styles from './about.module.css';
 
 export const metadata = buildMetadata({
-  title: 'About — SK Sahinur Islam',
+  title: 'About',
   description:
     'Background, patent work in IoT cold-chain preservation, and engineering background of SK Sahinur Islam (Genious Sonu), Senior Web Application Developer.',
   path: '/about',

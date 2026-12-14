@@ -55,8 +55,15 @@
 }
 
 @keyframes pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.85); }
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(0.85);
+  }
 }
 
 .title {
@@ -111,13 +118,18 @@
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-md);
   padding: 1.5rem;
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .stackCard:hover {
   transform: translateY(-2px);
   border-color: var(--border-brass);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.4), 0 0 14px rgba(212, 175, 55, 0.05);
+  box-shadow:
+    0 10px 24px rgba(0, 0, 0, 0.4),
+    0 0 14px rgba(212, 175, 55, 0.05);
 }
 
 .stackHeader {
@@ -130,13 +142,13 @@
 .stackName {
   font-size: 1.1rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .stackRole {
   font-family: var(--font-mono, monospace);
   font-size: 0.7rem;
-  color: #38bdf8;
+  color: var(--blue);
   background: rgba(56, 189, 248, 0.1);
   border: 1px solid rgba(56, 189, 248, 0.2);
   padding: 0.15rem 0.45rem;
@@ -146,13 +158,13 @@
 .stackDesc {
   font-size: 0.88rem;
   line-height: 1.55;
-  color: #94a3b8;
+  color: var(--text-secondary);
 }
 
 /* Flow Diagrams */
 .flowContainer {
-  background: rgba(10, 14, 22, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 2rem;
   backdrop-filter: blur(16px);
@@ -163,13 +175,13 @@
 .flowTitle {
   font-size: 1.15rem;
   font-weight: 600;
-  color: #f8fafc;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
 .flowDesc {
   font-size: 0.9rem;
-  color: #94a3b8;
+  color: var(--text-secondary);
   margin-bottom: 1.75rem;
 }
 
@@ -189,8 +201,8 @@
 
 .stepCard {
   flex: 1;
-  background: rgba(18, 24, 38, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1.15rem;
   display: flex;
@@ -202,7 +214,7 @@
 .stepIndex {
   font-family: var(--font-mono, monospace);
   font-size: 0.68rem;
-  color: #10b981;
+  color: var(--green);
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
@@ -210,20 +222,20 @@
 .stepLabel {
   font-size: 0.95rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary);
 }
 
 .stepDetail {
   font-size: 0.82rem;
   line-height: 1.45;
-  color: #94a3b8;
+  color: var(--text-secondary);
 }
 
 .flowArrow {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #10b981;
+  color: var(--green);
   font-weight: bold;
   padding: 0.25rem 0;
 }
@@ -236,8 +248,8 @@
 
 /* Engineering Decisions Narrative */
 .narrativeCard {
-  background: rgba(13, 18, 28, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 16px;
   padding: 2.25rem;
   margin-bottom: 1.5rem;
@@ -246,7 +258,7 @@
 .narrativeTitle {
   font-size: 1.25rem;
   font-weight: 600;
-  color: #ffffff;
+  color: var(--text-primary);
   margin-bottom: 0.85rem;
   letter-spacing: -0.01em;
 }
@@ -254,7 +266,7 @@
 .narrativeBody {
   font-size: 0.95rem;
   line-height: 1.7;
-  color: #cbd5e1;
+  color: var(--text-secondary);
 }
 
 .narrativeBody p {
@@ -266,7 +278,7 @@
 }
 
 .highlight {
-  color: #10b981;
+  color: var(--green);
   font-weight: 500;
 }
 

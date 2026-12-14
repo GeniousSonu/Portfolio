@@ -8,7 +8,7 @@
  * - Zero fake ratings, reviews, or awards.
  */
 
-export const BASE_URL = 'https://genioussonu.me';
+export const BASE_URL = 'https://www.genioussonu.me';
 
 export function getPersonEntity() {
   return {

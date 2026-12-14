@@ -5,9 +5,10 @@ import { KURACODE_DOCS } from '@/data/kuracode/docs';
 
 export const metadata = {
   title: 'KuraCode Documentation & Guides',
-  description: 'Official guides for capturing, organizing, cleaning, and exporting code snippets with KuraCode.',
+  description:
+    'Official guides for capturing, organizing, cleaning, and exporting code snippets with KuraCode.',
   alternates: {
-    canonical: 'https://genioussonu.me/extensions/kuracode/docs',
+    canonical: 'https://www.genioussonu.me/extensions/kuracode/docs',
   },
 };
 
@@ -16,15 +17,15 @@ export default function DocsIndexPage() {
     <div className="max-w-4xl mx-auto py-8">
       {/* Breadcrumbs */}
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>KuraCode</Link>
+        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>
+          KuraCode
+        </Link>
         <span className={styles.breadcrumbSeparator}>/</span>
         <span className={styles.breadcrumbCurrent}>Documentation</span>
       </nav>
 
       <div className="mb-10">
-        <h1 className="text-3xl font-extrabold text-text-primary mb-3">
-          KuraCode Documentation
-        </h1>
+        <h1 className="text-3xl font-extrabold text-text-primary mb-3">KuraCode Documentation</h1>
         <p className="text-base text-text-muted">
           Master the keyboard-first workflows, capture settings, and local database management.
         </p>
@@ -41,9 +42,7 @@ export default function DocsIndexPage() {
               <h2 className="text-lg font-bold text-text-primary group-hover:text-gold transition-colors mb-2">
                 {doc.title}
               </h2>
-              <p className="text-sm text-text-muted leading-relaxed">
-                {doc.shortDesc}
-              </p>
+              <p className="text-sm text-text-muted leading-relaxed">{doc.shortDesc}</p>
             </div>
             <div className="mt-4 flex items-center text-xs font-mono text-emerald-400 font-semibold gap-1">
               <span>Read guide</span>
@@ -55,4 +54,3 @@ export default function DocsIndexPage() {
     </div>
   );
 }
-

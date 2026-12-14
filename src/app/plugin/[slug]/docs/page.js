@@ -25,6 +25,7 @@ export async function generateMetadata({ params }) {
       canonical: canonicalUrl,
     },
     openGraph: {
+      images: [{ url: '/hero/og-solar-node.png', width: 1200, height: 630 }],
       title,
       description,
       url: canonicalUrl,
@@ -60,10 +61,7 @@ export default async function PluginDocsIndexPage({ params }) {
             plugins
           </Link>
           <span className={styles.breadcrumbSeparator}>/</span>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}`}
-            className={styles.breadcrumbLink}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}`} className={styles.breadcrumbLink}>
             {PLUGIN_CONFIG.slug}
           </Link>
           <span className={styles.breadcrumbSeparator}>/</span>
@@ -111,8 +109,8 @@ export default async function PluginDocsIndexPage({ params }) {
             <div className={styles.sectionBlock}>
               <h2 className={styles.sectionHeading}>About the Architecture</h2>
               <p className={styles.paragraph}>
-                GeniousSonu Site Checkup delivers professional WordPress security auditing through an
-                actionable, agency SOP-driven dashboard. Rather than competing with or replacing
+                GeniousSonu Site Checkup delivers professional WordPress security auditing through
+                an actionable, agency SOP-driven dashboard. Rather than competing with or replacing
                 mature firewalls and backup tools, it audits your environment, detects
                 vulnerabilities, and applies verified, reversible hardening fixes with zero bloat.
               </p>
@@ -121,9 +119,9 @@ export default async function PluginDocsIndexPage({ params }) {
                 <div className={styles.calloutTitle}>Strict Guideline 7 Compliance</div>
                 <p>
                   Outbound queries to third-party vulnerability databases (Patchstack, GitHub, OSV,
-                  NVD, WPScan) and alert webhooks require an explicit administrator opt-in checkbox in
-                  Settings. The plugin performs full local auditing with zero outbound network calls by
-                  default.
+                  NVD, WPScan) and alert webhooks require an explicit administrator opt-in checkbox
+                  in Settings. The plugin performs full local auditing with zero outbound network
+                  calls by default.
                 </p>
               </div>
             </div>
@@ -196,10 +194,7 @@ export default async function PluginDocsIndexPage({ params }) {
             </div>
 
             <div className={styles.paginationFooter}>
-              <Link
-                href={`/plugin/${PLUGIN_CONFIG.slug}`}
-                className={styles.paginationBtn}
-              >
+              <Link href={`/plugin/${PLUGIN_CONFIG.slug}`} className={styles.paginationBtn}>
                 ← Plugin Overview
               </Link>
               <Link

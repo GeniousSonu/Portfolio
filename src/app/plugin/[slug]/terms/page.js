@@ -24,6 +24,7 @@ export async function generateMetadata({ params }) {
       canonical: canonicalUrl,
     },
     openGraph: {
+      images: [{ url: '/hero/og-solar-node.png', width: 1200, height: 630 }],
       title,
       description,
       url: canonicalUrl,
@@ -57,10 +58,7 @@ export default async function PluginTermsPage({ params }) {
             plugins
           </Link>
           <span className={styles.breadcrumbSeparator}>/</span>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}`}
-            className={styles.breadcrumbLink}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}`} className={styles.breadcrumbLink}>
             {PLUGIN_CONFIG.slug}
           </Link>
           <span className={styles.breadcrumbSeparator}>/</span>
@@ -69,34 +67,19 @@ export default async function PluginTermsPage({ params }) {
 
         {/* Plugin Navigation Bar */}
         <nav className={styles.pluginNav} aria-label="Plugin Navigation">
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}`}
-            className={styles.navPill}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}`} className={styles.navPill}>
             Overview
           </Link>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}/docs`}
-            className={styles.navPill}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}/docs`} className={styles.navPill}>
             Documentation
           </Link>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}/changelog`}
-            className={styles.navPill}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}/changelog`} className={styles.navPill}>
             Changelog
           </Link>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}/support`}
-            className={styles.navPill}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}/support`} className={styles.navPill}>
             Support
           </Link>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}/privacy-policy`}
-            className={styles.navPill}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}/privacy-policy`} className={styles.navPill}>
             Privacy Policy
           </Link>
           <Link
@@ -125,7 +108,8 @@ export default async function PluginTermsPage({ params }) {
             {PLUGIN_CONFIG.name} <span className={styles.titleGradient}>Terms of Use</span>
           </h1>
           <p className={styles.subtitle}>
-            Clear, transparent terms governing the use of {PLUGIN_CONFIG.name}. Licensed under GPLv2 or later.
+            Clear, transparent terms governing the use of {PLUGIN_CONFIG.name}. Licensed under GPLv2
+            or later.
           </p>
         </header>
 
@@ -155,8 +139,7 @@ export default async function PluginTermsPage({ params }) {
               📋 Legal Notice &amp; Identification
             </div>
             <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-secondary)' }}>
-              These terms are established by the plugin author,{' '}
-              <strong>SK Sahinur Islam</strong>{' '}
+              These terms are established by the plugin author, <strong>SK Sahinur Islam</strong>{' '}
               (&ldquo;Developer&rdquo;, &ldquo;we&rdquo;, or &ldquo;our&rdquo;), publisher of{' '}
               <strong>{PLUGIN_CONFIG.name}</strong> (&ldquo;the Plugin&rdquo;) accessible via{' '}
               <a
@@ -165,23 +148,32 @@ export default async function PluginTermsPage({ params }) {
               >
                 genioussonu.me
               </a>
-              . By downloading, installing, activating, or using the Plugin, you agree to these terms.
+              . By downloading, installing, activating, or using the Plugin, you agree to these
+              terms.
             </p>
           </div>
 
           {/* Section 1: GPL License */}
           <section style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', marginBottom: '0.75rem', fontWeight: 700 }}>
+            <h2
+              style={{
+                fontSize: '1.35rem',
+                color: 'var(--text-primary)',
+                marginBottom: '0.75rem',
+                fontWeight: 700,
+              }}
+            >
               1. Open Source License (GPLv2 or Later)
             </h2>
             <p style={{ marginBottom: '1rem' }}>
               <strong>{PLUGIN_CONFIG.name}</strong> is free software released under the terms of the{' '}
-              <strong>GNU General Public License version 2</strong> (or, at your option, any later version) as published by
-              the Free Software Foundation.
+              <strong>GNU General Public License version 2</strong> (or, at your option, any later
+              version) as published by the Free Software Foundation.
             </p>
             <p style={{ marginBottom: '1rem' }}>
-              You are free to run, study, share, and modify the software under the terms of the GPLv2 license. A copy of
-              the license is included in the plugin source repository or can be reviewed online at{' '}
+              You are free to run, study, share, and modify the software under the terms of the
+              GPLv2 license. A copy of the license is included in the plugin source repository or
+              can be reviewed online at{' '}
               <a
                 href={PLUGIN_CONFIG.licenseUrl}
                 target="_blank"
@@ -196,7 +188,14 @@ export default async function PluginTermsPage({ params }) {
 
           {/* Section 2: AS-IS and No Warranty */}
           <section style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', marginBottom: '0.75rem', fontWeight: 700 }}>
+            <h2
+              style={{
+                fontSize: '1.35rem',
+                color: 'var(--text-primary)',
+                marginBottom: '0.75rem',
+                fontWeight: 700,
+              }}
+            >
               2. &ldquo;AS-IS&rdquo; Disclaimer and Absence of Warranty
             </h2>
             <div
@@ -217,32 +216,46 @@ export default async function PluginTermsPage({ params }) {
                   lineHeight: '1.6',
                 }}
               >
-                THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING
-                BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND
-                NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR
-                OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
-                CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+                THE SOFTWARE IS PROVIDED &ldquo;AS IS&rdquo;, WITHOUT WARRANTY OF ANY KIND, EXPRESS
+                OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+                FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHOR OR
+                COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN
+                AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION
+                WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
               </p>
             </div>
             <p>
-              You explicitly acknowledge that WordPress installations feature complex combinations of hosting environments,
-              PHP configurations, themes, server software (Apache, Nginx, LiteSpeed), and other plugins that may interact
-              unpredictably.
+              You explicitly acknowledge that WordPress installations feature complex combinations
+              of hosting environments, PHP configurations, themes, server software (Apache, Nginx,
+              LiteSpeed), and other plugins that may interact unpredictably.
             </p>
           </section>
 
           {/* Section 3: Backup & Staging Responsibility */}
           <section style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', marginBottom: '0.75rem', fontWeight: 700 }}>
+            <h2
+              style={{
+                fontSize: '1.35rem',
+                color: 'var(--text-primary)',
+                marginBottom: '0.75rem',
+                fontWeight: 700,
+              }}
+            >
               3. User Responsibility: Backups and Staging Verification
             </h2>
             <p style={{ marginBottom: '1rem' }}>
-              Certain tasks within <strong>{PLUGIN_CONFIG.name}</strong> perform file and server configuration modifications
-              when you explicitly initiate a fix. These include, but are not limited to:
+              Certain tasks within <strong>{PLUGIN_CONFIG.name}</strong> perform file and server
+              configuration modifications when you explicitly initiate a fix. These include, but are
+              not limited to:
             </p>
             <ul style={{ paddingLeft: '1.5rem', marginBottom: '1rem' }}>
-              <li>Writing server rules into <code>.htaccess</code> files.</li>
-              <li>Defining constants in <code>wp-config.php</code> (e.g., <code>DISALLOW_FILE_EDIT</code>).</li>
+              <li>
+                Writing server rules into <code>.htaccess</code> files.
+              </li>
+              <li>
+                Defining constants in <code>wp-config.php</code> (e.g.,{' '}
+                <code>DISALLOW_FILE_EDIT</code>).
+              </li>
               <li>Modifying filesystem permissions on core files and directories.</li>
               <li>Cleaning transient transients or database records.</li>
             </ul>
@@ -257,41 +270,61 @@ export default async function PluginTermsPage({ params }) {
             >
               <strong style={{ color: 'var(--gold-bright)' }}>Mandatory Prerequisite:</strong>
               <p style={{ margin: '0.5rem 0 0', fontSize: '0.95rem' }}>
-                You are solely responsible for taking and verifying a full off-site backup (database and all files) of your
-                WordPress site <strong>before</strong> executing any automated or manual hardening fix. We strongly
-                recommend performing all fix operations on a staging or development clone before applying changes to a live
+                You are solely responsible for taking and verifying a full off-site backup (database
+                and all files) of your WordPress site <strong>before</strong> executing any
+                automated or manual hardening fix. We strongly recommend performing all fix
+                operations on a staging or development clone before applying changes to a live
                 production environment.
               </p>
             </div>
             <p>
-              The Developer assumes no liability for site downtime, locked administration sessions, data loss, or server
-              misconfigurations resulting from applied hardening rules.
+              The Developer assumes no liability for site downtime, locked administration sessions,
+              data loss, or server misconfigurations resulting from applied hardening rules.
             </p>
           </section>
 
           {/* Section 4: No Guarantee of Security Outcomes */}
           <section style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', marginBottom: '0.75rem', fontWeight: 700 }}>
+            <h2
+              style={{
+                fontSize: '1.35rem',
+                color: 'var(--text-primary)',
+                marginBottom: '0.75rem',
+                fontWeight: 700,
+              }}
+            >
               4. No Guarantee of Security Outcomes
             </h2>
             <p style={{ marginBottom: '1rem' }}>
-              <strong>{PLUGIN_CONFIG.name}</strong> is an agency Standard Operating Procedure (SOP) checklist, audit,
-              hardening, and vulnerability assessment utility. <strong>It is NOT a firewall replacement, an incident response service, or an absolute guarantee of site invulnerability.</strong>
+              <strong>{PLUGIN_CONFIG.name}</strong> is an agency Standard Operating Procedure (SOP)
+              checklist, audit, hardening, and vulnerability assessment utility.{' '}
+              <strong>
+                It is NOT a firewall replacement, an incident response service, or an absolute
+                guarantee of site invulnerability.
+              </strong>
             </p>
             <p style={{ marginBottom: '1rem' }}>
-              Cybersecurity is an evolving discipline. Zero-day exploits, compromised third-party extensions, stolen administrative
-              credentials, social engineering, and vulnerabilities outside the scope of WordPress cannot be prevented
-              solely by configuration hardening.
+              Cybersecurity is an evolving discipline. Zero-day exploits, compromised third-party
+              extensions, stolen administrative credentials, social engineering, and vulnerabilities
+              outside the scope of WordPress cannot be prevented solely by configuration hardening.
             </p>
             <p>
-              Achieving a 100% score on the plugin checklist significantly hardens your defensive posture against common
-              attack vectors, but does not provide an infallible guarantee against intrusion.
+              Achieving a 100% score on the plugin checklist significantly hardens your defensive
+              posture against common attack vectors, but does not provide an infallible guarantee
+              against intrusion.
             </p>
           </section>
 
           {/* Section 5: Support Scope Statement */}
           <section style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', marginBottom: '0.75rem', fontWeight: 700 }}>
+            <h2
+              style={{
+                fontSize: '1.35rem',
+                color: 'var(--text-primary)',
+                marginBottom: '0.75rem',
+                fontWeight: 700,
+              }}
+            >
               5. Support Scope Statement
             </h2>
             <p style={{ marginBottom: '1rem' }}>
@@ -313,7 +346,9 @@ export default async function PluginTermsPage({ params }) {
                   padding: '1.25rem',
                 }}
               >
-                <div style={{ color: 'var(--gold-bright)', fontWeight: 600, marginBottom: '0.5rem' }}>
+                <div
+                  style={{ color: 'var(--gold-bright)', fontWeight: 600, marginBottom: '0.5rem' }}
+                >
                   ✓ Included in Support
                 </div>
                 <ul style={{ paddingLeft: '1.25rem', margin: 0, fontSize: '0.9rem' }}>
@@ -365,13 +400,21 @@ export default async function PluginTermsPage({ params }) {
 
           {/* Section 6: Third-Party Services */}
           <section style={{ marginBottom: '2.5rem' }}>
-            <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', marginBottom: '0.75rem', fontWeight: 700 }}>
+            <h2
+              style={{
+                fontSize: '1.35rem',
+                color: 'var(--text-primary)',
+                marginBottom: '0.75rem',
+                fontWeight: 700,
+              }}
+            >
               6. Third-Party Feeds and External APIs
             </h2>
             <p>
-              The Plugin offers optional integrations with external feeds (e.g. Patchstack, GitHub Security Advisories,
-              NVD, OSV, CISA KEV, WPScan). These feeds are operated by independent third parties with their own terms and
-              availability policies. The Developer makes no guarantees regarding the uptime, uninterrupted continuity, or
+              The Plugin offers optional integrations with external feeds (e.g. Patchstack, GitHub
+              Security Advisories, NVD, OSV, CISA KEV, WPScan). These feeds are operated by
+              independent third parties with their own terms and availability policies. The
+              Developer makes no guarantees regarding the uptime, uninterrupted continuity, or
               accuracy of third-party feeds. Please review our{' '}
               <Link
                 href={`/plugin/${PLUGIN_CONFIG.slug}/privacy-policy`}
@@ -385,12 +428,20 @@ export default async function PluginTermsPage({ params }) {
 
           {/* Section 7: Updates to Terms */}
           <section style={{ marginBottom: '1.5rem' }}>
-            <h2 style={{ fontSize: '1.35rem', color: 'var(--text-primary)', marginBottom: '0.75rem', fontWeight: 700 }}>
+            <h2
+              style={{
+                fontSize: '1.35rem',
+                color: 'var(--text-primary)',
+                marginBottom: '0.75rem',
+                fontWeight: 700,
+              }}
+            >
               7. Governing Law and Modifications
             </h2>
             <p style={{ marginBottom: '1rem' }}>
-              We reserve the right to modify these Terms of Use at any time. Any changes will be published directly to this
-              page with an updated revision date. Your continued use of the Plugin constitutes agreement to any revised terms.
+              We reserve the right to modify these Terms of Use at any time. Any changes will be
+              published directly to this page with an updated revision date. Your continued use of
+              the Plugin constitutes agreement to any revised terms.
             </p>
             <p style={{ margin: 0 }}>
               Questions concerning these terms may be directed to{' '}

@@ -1,27 +1,29 @@
-import React from 'react'
-import { client } from '@/sanity/client'
-import { POSTS_QUERY } from '@/sanity/queries'
-import BlogListClient from './BlogListClient'
-import styles from './blog.module.css'
+import React from 'react';
+import { client } from '@/sanity/client';
+import { POSTS_QUERY } from '@/sanity/queries';
+import BlogListClient from './BlogListClient';
+import styles from './blog.module.css';
 
-export const revalidate = 30 // ISR cache revalidation every 30 seconds
+export const revalidate = 30; // ISR cache revalidation every 30 seconds
 
 export const metadata = {
-  title: 'Engineering Blog & Articles — SK Sahinur Islam (Genious Sonu)',
-  description: 'Deep dives on backend architecture, system design, DevOps, Node.js, Next.js, and IoT innovations by SK Sahinur Islam (Genious Sonu).',
+  title: 'Engineering Blog & Articles',
+  description:
+    'Deep dives on backend architecture, system design, DevOps, Node.js, Next.js, and IoT innovations by SK Sahinur Islam (Genious Sonu).',
   alternates: {
-    canonical: 'https://genioussonu.me/blog',
+    canonical: 'https://www.genioussonu.me/blog',
   },
   openGraph: {
     title: 'Engineering Blog & Articles — SK Sahinur Islam (Genious Sonu)',
-    description: 'Deep dives on backend architecture, system design, DevOps, Node.js, Next.js, and IoT innovations by SK Sahinur Islam (Genious Sonu).',
-    url: 'https://genioussonu.me/blog',
+    description:
+      'Deep dives on backend architecture, system design, DevOps, Node.js, Next.js, and IoT innovations by SK Sahinur Islam (Genious Sonu).',
+    url: 'https://www.genioussonu.me/blog',
     siteName: 'SK Sahinur Islam (Genious Sonu) Portfolio',
     images: [
       {
-        url: '/icon-512.png',
-        width: 512,
-        height: 512,
+        url: '/hero/og-solar-node.png',
+        width: 1200,
+        height: 630,
         alt: 'Engineering Insights by SK Sahinur Islam (Genious Sonu)',
       },
     ],
@@ -31,16 +33,16 @@ export const metadata = {
     title: 'Engineering Blog & Articles — SK Sahinur Islam (Genious Sonu)',
     description: 'Deep dives on backend architecture, system design, DevOps, and IoT innovations.',
     creator: '@GeniousSonu',
-    images: ['/icon-512.png'],
+    images: ['/hero/og-solar-node.png'],
   },
-}
+};
 
 export default async function BlogPage() {
-  let posts = []
+  let posts = [];
   try {
-    posts = await client.fetch(POSTS_QUERY)
+    posts = await client.fetch(POSTS_QUERY);
   } catch (error) {
-    console.error('Error fetching Sanity blog posts:', error)
+    console.error('Error fetching Sanity blog posts:', error);
   }
 
   return (
@@ -57,7 +59,8 @@ export default async function BlogPage() {
           </div>
           <h1 className={styles.title}>Engineering Insights</h1>
           <p className={styles.subtitle}>
-            Thoughts on backend systems, full-stack architecture, DevOps automation, IoT protocols, and developer experience.
+            Thoughts on backend systems, full-stack architecture, DevOps automation, IoT protocols,
+            and developer experience.
           </p>
         </header>
 
@@ -65,5 +68,5 @@ export default async function BlogPage() {
         <BlogListClient initialPosts={posts || []} />
       </div>
     </main>
-  )
+  );
 }

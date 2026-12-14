@@ -245,7 +245,7 @@
   font-family: var(--font-mono);
   font-size: 10.5px;
   color: var(--text-muted);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--border-dim);
   padding: 4px 8px;
   border-radius: 4px;
   align-self: flex-start;
@@ -366,7 +366,7 @@
   font-family: var(--font-sans);
   font-size: 14px;
   font-weight: 600;
-  color: #0B0D0E;
+  color: var(--void);
   background: var(--gold);
   padding: 12px 24px;
   border-radius: var(--radius-sm);

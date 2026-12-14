@@ -56,7 +56,7 @@
 }
 
 .breadcrumbSeparator {
-  color: var(--border, #2a2f38);
+  color: var(--text-muted);
   user-select: none;
 }
 
@@ -82,7 +82,7 @@
 /* Sidebar */
 .sidebar {
   background: var(--graphite, #0f1115);
-  border: 1px solid var(--border, #2a2f38);
+  border: 1px solid var(--border, var(--border));
   border-radius: 14px;
   padding: 1.5rem;
   position: sticky;
@@ -98,7 +98,7 @@
   color: var(--text-muted, #8a9bad);
   margin-bottom: 1rem;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--border-dim, #1e2229);
+  border-bottom: 1px solid var(--border-dim, var(--border));
 }
 
 .sidebarNav {
@@ -136,7 +136,7 @@
 /* Main Documentation Article */
 .article {
   background: var(--graphite, #0f1115);
-  border: 1px solid var(--border, #2a2f38);
+  border: 1px solid var(--border, var(--border));
   border-radius: 16px;
   padding: 2.5rem 3rem;
   line-height: 1.7;
@@ -151,7 +151,7 @@
 .articleHeader {
   margin-bottom: 2.5rem;
   padding-bottom: 1.5rem;
-  border-bottom: 1px solid var(--border-dim, #1e2229);
+  border-bottom: 1px solid var(--border-dim, var(--border));
 }
 
 .docBadge {
@@ -215,7 +215,7 @@
 
 .calloutWarning {
   background: rgba(245, 158, 11, 0.06);
-  border-left: 4px solid #f59e0b;
+  border-left: 4px solid var(--amber);
 }
 
 .calloutTitle {
@@ -227,7 +227,7 @@
 /* Code Snippet Box */
 .codeBlock {
   background: #090b0e;
-  border: 1px solid var(--border-dim, #1e2229);
+  border: 1px solid var(--border-dim, var(--border));
   border-radius: 8px;
   padding: 1rem 1.25rem;
   font-family: var(--font-mono, monospace);
@@ -241,7 +241,7 @@
 .taskTableWrapper {
   overflow-x: auto;
   margin: 1.5rem 0;
-  border: 1px solid var(--border-dim, #1e2229);
+  border: 1px solid var(--border-dim, var(--border));
   border-radius: 10px;
 }
 
@@ -259,12 +259,12 @@
   font-size: 0.78rem;
   font-weight: 600;
   padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border, #2a2f38);
+  border-bottom: 1px solid var(--border, var(--border));
 }
 
 .taskTable td {
   padding: 0.85rem 1rem;
-  border-bottom: 1px solid var(--border-dim, #1e2229);
+  border-bottom: 1px solid var(--border-dim, var(--border));
   color: var(--text-secondary, #d1d5db);
   vertical-align: top;
 }
@@ -288,17 +288,17 @@
 
 .levelB {
   background: rgba(96, 165, 250, 0.2);
-  color: #60a5fa;
+  color: var(--blue);
 }
 
 .levelC {
   background: rgba(251, 191, 36, 0.2);
-  color: #fbbf24;
+  color: var(--amber);
 }
 
 .levelD {
   background: rgba(167, 139, 250, 0.2);
-  color: #a78bfa;
+  color: var(--purple);
 }
 
 /* Pagination Footer */
@@ -310,7 +310,7 @@
   gap: 1rem;
   margin-top: 3rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--border-dim, #1e2229);
+  border-top: 1px solid var(--border-dim, var(--border));
 }
 
 .paginationBtn {
@@ -323,7 +323,7 @@
   text-decoration: none;
   padding: 0.5rem 1rem;
   background: var(--surface, #22262e);
-  border: 1px solid var(--border, #2a2f38);
+  border: 1px solid var(--border, var(--border));
   border-radius: 8px;
   transition: all 0.2s ease;
 }

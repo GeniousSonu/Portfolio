@@ -7,7 +7,7 @@ export const metadata = {
   title: 'KuraCode Changelog — Release Notes & Updates',
   description: 'Version history, updates, bug fixes, and feature additions for KuraCode.',
   alternates: {
-    canonical: 'https://genioussonu.me/extensions/kuracode/changelog',
+    canonical: 'https://www.genioussonu.me/extensions/kuracode/changelog',
   },
 };
 
@@ -16,7 +16,9 @@ export default function ChangelogPage() {
     <div className="max-w-4xl mx-auto py-8">
       {/* Breadcrumbs */}
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>KuraCode</Link>
+        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>
+          KuraCode
+        </Link>
         <span className={styles.breadcrumbSeparator}>/</span>
         <span className={styles.breadcrumbCurrent}>Changelog</span>
       </nav>
@@ -69,4 +71,3 @@ export default function ChangelogPage() {
     </div>
   );
 }
-

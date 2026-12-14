@@ -3,7 +3,7 @@
 .storePage {
   min-height: 100vh;
   background-color: var(--void, #05070c);
-  color: #fff;
+  color: var(--text-primary);
   position: relative;
   overflow-x: hidden;
   padding-top: 5rem;
@@ -16,7 +16,12 @@
   transform: translateX(-50%);
   width: 1000px;
   height: 550px;
-  background: radial-gradient(circle, rgba(230, 57, 70, 0.08) 0%, rgba(212, 163, 115, 0.04) 50%, transparent 70%);
+  background: radial-gradient(
+    circle,
+    rgba(230, 57, 70, 0.08) 0%,
+    rgba(212, 163, 115, 0.04) 50%,
+    transparent 70%
+  );
   pointer-events: none;
   z-index: 0;
 }
@@ -41,8 +46,8 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.85rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--border-dim);
+  border: 1px solid var(--border);
   border-radius: 9999px;
   font-size: 0.8rem;
   font-family: var(--font-mono, monospace);
@@ -56,7 +61,7 @@
   letter-spacing: -0.03em;
   line-height: 1.15;
   margin-bottom: 1rem;
-  background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+  background: linear-gradient(180deg, var(--text-primary) 0%, var(--text-secondary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -91,7 +96,7 @@
 .disclosureText {
   font-size: 0.825rem;
   line-height: 1.55;
-  color: #e2e8f0;
+  color: var(--text-primary);
   margin: 0;
 }
 
@@ -128,7 +133,7 @@
   width: 100%;
   padding: 0.8rem 1rem 0.8rem 2.8rem;
   background: rgba(22, 28, 44, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid var(--border);
   border-radius: 12px;
   color: #fff;
   font-size: 0.9rem;
@@ -139,7 +144,7 @@
 }
 
 .searchInput:focus {
-  border-color: var(--red, #e63946);
+  border-color: var(--red, var(--red));
   box-shadow: 0 0 20px rgba(230, 57, 70, 0.25);
   background: rgba(22, 28, 44, 0.85);
 }
@@ -155,23 +160,23 @@
   padding: 0.45rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: var(--border-dim);
+  border: 1px solid var(--border);
   color: var(--text-secondary, #94a3b8);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 
 .categoryBtn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.2);
+  background: var(--border-dim);
+  color: var(--text-primary);
+  border-color: var(--border);
 }
 
 .categoryBtnActive {
   background: var(--red, #e63946) !important;
-  color: #fff !important;
-  border-color: var(--red, #e63946) !important;
+  color: var(--void) !important;
+  border-color: var(--red, var(--red)) !important;
   box-shadow: 0 0 15px rgba(230, 57, 70, 0.4);
 }
 
@@ -185,8 +190,8 @@
 .card {
   display: flex;
   flex-direction: column;
-  background: rgba(18, 22, 34, 0.65);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: var(--surface-card);
+  border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
   backdrop-filter: blur(16px);
@@ -199,16 +204,18 @@
 .card:hover {
   transform: translateY(-5px);
   border-color: rgba(230, 57, 70, 0.4);
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(230, 57, 70, 0.15);
+  box-shadow:
+    0 20px 40px rgba(0, 0, 0, 0.5),
+    0 0 20px rgba(230, 57, 70, 0.15);
 }
 
 .imageWrapper {
   position: relative;
   width: 100%;
   height: 220px;
-  background: rgba(5, 7, 12, 0.6);
+  background: var(--surface-card);
   overflow: hidden;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid var(--border);
 }
 
 .productImage {
@@ -240,9 +247,9 @@
   position: absolute;
   bottom: 12px;
   left: 12px;
-  background: rgba(5, 7, 12, 0.85);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
   font-size: 0.72rem;
   font-family: var(--font-mono, monospace);
   padding: 0.25rem 0.55rem;
@@ -260,7 +267,7 @@
 .productName {
   font-size: 1.2rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
   line-height: 1.35;
 }
@@ -283,7 +290,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid var(--border);
   padding-top: 1rem;
 }
 
@@ -311,9 +318,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #fff;
+  background: var(--border-dim);
+  border: 1px solid var(--border);
+  color: var(--text-primary);
   padding: 0.55rem 1rem;
   border-radius: 8px;
   font-size: 0.85rem;
@@ -325,7 +332,7 @@
 
 .buyBtn:hover {
   background: var(--red, #e63946);
-  border-color: var(--red, #e63946);
+  border-color: var(--red, var(--red));
   box-shadow: 0 4px 14px rgba(230, 57, 70, 0.35);
   transform: translateY(-2px);
 }
@@ -334,9 +341,9 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  background: rgba(255, 255, 255, 0.03);
-  border: 1px dashed rgba(255, 255, 255, 0.16);
-  color: var(--text-muted, #8A9BAD);
+  background: var(--border-dim);
+  border: 1px dashed var(--border);
+  color: var(--text-muted, #8a9bad);
   padding: 0.55rem 0.9rem;
   border-radius: 8px;
   font-size: 0.78rem;
@@ -351,9 +358,9 @@
   display: block;
   font-family: var(--font-mono, monospace);
   font-size: 0.76rem;
-  color: var(--gold, #10B981);
+  color: var(--gold, #10b981);
   background: rgba(16, 185, 129, 0.06);
-  border-left: 2px solid var(--gold, #10B981);
+  border-left: 2px solid var(--gold, var(--green));
   padding: 0.35rem 0.6rem;
   border-radius: 0 4px 4px 0;
   margin-bottom: 0.75rem;
@@ -367,14 +374,14 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(5, 7, 12, 0.95));
+  background: var(--surface-card);
   color: var(--text-muted, #94a3b8);
   gap: 0.6rem;
   position: relative;
 }
 
 .techIconSvg {
-  color: var(--gold, #10B981);
+  color: var(--gold, #10b981);
   filter: drop-shadow(0 0 12px rgba(16, 185, 129, 0.35));
 }
 
@@ -394,8 +401,8 @@
 .emptyState {
   text-align: center;
   padding: 4rem 2rem;
-  background: rgba(18, 22, 34, 0.4);
-  border: 1px dashed rgba(255, 255, 255, 0.15);
+  background: var(--surface-card);
+  border: 1px dashed var(--border);
   border-radius: 20px;
   max-width: 600px;
   margin: 2rem auto;
@@ -417,7 +424,7 @@
 .emptyTitle {
   font-size: 1.4rem;
   font-weight: 700;
-  color: #fff;
+  color: var(--text-primary);
   margin-bottom: 0.5rem;
 }
 
@@ -440,7 +447,9 @@
   font-weight: 600;
   text-decoration: none;
   box-shadow: 0 4px 15px rgba(230, 57, 70, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .homeBtn:hover {

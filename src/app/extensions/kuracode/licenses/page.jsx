@@ -5,9 +5,10 @@ import { KURACODE_LICENSES } from '@/data/kuracode/licenses';
 
 export const metadata = {
   title: 'KuraCode Open Source Licenses & Notices',
-  description: 'Legal notices, copyright attributions, and third-party software licenses used in KuraCode.',
+  description:
+    'Legal notices, copyright attributions, and third-party software licenses used in KuraCode.',
   alternates: {
-    canonical: 'https://genioussonu.me/extensions/kuracode/licenses',
+    canonical: 'https://www.genioussonu.me/extensions/kuracode/licenses',
   },
 };
 
@@ -16,7 +17,9 @@ export default function LicensesPage() {
     <div className="max-w-4xl mx-auto py-8">
       {/* Breadcrumbs */}
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>KuraCode</Link>
+        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>
+          KuraCode
+        </Link>
         <span className={styles.breadcrumbSeparator}>/</span>
         <span className={styles.breadcrumbCurrent}>Licenses</span>
       </nav>
@@ -42,9 +45,7 @@ export default function LicensesPage() {
             <div className="text-xs text-text-muted font-mono mb-3">
               Version: {pkg.version} • Author: {pkg.author}
             </div>
-            <p className="text-sm text-text-secondary mb-4 leading-relaxed">
-              {pkg.description}
-            </p>
+            <p className="text-sm text-text-secondary mb-4 leading-relaxed">{pkg.description}</p>
             <a
               href={pkg.url}
               target="_blank"
@@ -60,4 +61,3 @@ export default function LicensesPage() {
     </div>
   );
 }
-

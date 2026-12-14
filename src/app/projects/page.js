@@ -4,7 +4,8 @@ import ProjectFilterClient from './ProjectFilterClient';
 import styles from './projects.module.css';
 
 export const metadata = {
-  title: 'Engineering Projects & Case Studies | SK Sahinur Islam',
+  alternates: { canonical: '/projects' },
+  title: 'Engineering Projects & Case Studies',
   description:
     'Selected works in IoT systems, distributed architectures, developer platforms, and high-fidelity product design.',
 };
@@ -25,7 +26,8 @@ export default async function ProjectsPage() {
           </div>
           <h1 className={styles.title}>Projects &amp; Inventions</h1>
           <p className={styles.lead}>
-            A record of production web applications, IoT hardware systems, open-source utilities, and client platforms.
+            A record of production web applications, IoT hardware systems, open-source utilities,
+            and client platforms.
           </p>
         </header>
 

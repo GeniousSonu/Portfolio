@@ -8,7 +8,7 @@ export const metadata = {
   description:
     'Track the current status of KuraCode features across local-first core capabilities, team collaboration, and editor integrations.',
   alternates: {
-    canonical: 'https://genioussonu.me/extensions/kuracode/roadmap',
+    canonical: 'https://www.genioussonu.me/extensions/kuracode/roadmap',
   },
 };
 
@@ -42,17 +42,26 @@ export default function RoadmapPage() {
         <div className={styles.pageHeaderBadge}>DEVELOPMENT PIPELINE</div>
         <h1 className={styles.pageTitle}>Product Roadmap &amp; Feature Status</h1>
         <p className={styles.pageSubtitle}>
-          We clearly delineate what is operational in the current extension build versus features currently in development or planned for subsequent releases.
+          We clearly delineate what is operational in the current extension build versus features
+          currently in development or planned for subsequent releases.
         </p>
       </header>
 
       {/* Status Legend */}
       <div className="flex items-center gap-3 flex-wrap text-xs font-mono mb-8 p-3 rounded-xl border border-border-subtle bg-surface-card">
         <span className="text-text-muted">Legend:</span>
-        <span className={`${styles.statusBadge} ${styles.statusAvailable}`}>Available (In Build)</span>
-        <span className={`${styles.statusBadge} ${styles.statusProgress}`}>In Progress (Store Packaging)</span>
-        <span className={`${styles.statusBadge} ${styles.statusComing}`}>Coming Soon (Next Milestone)</span>
-        <span className={`${styles.statusBadge} ${styles.statusPlanned}`}>Planned (Future Pipeline)</span>
+        <span className={`${styles.statusBadge} ${styles.statusAvailable}`}>
+          Available (In Build)
+        </span>
+        <span className={`${styles.statusBadge} ${styles.statusProgress}`}>
+          In Progress (Store Packaging)
+        </span>
+        <span className={`${styles.statusBadge} ${styles.statusComing}`}>
+          Coming Soon (Next Milestone)
+        </span>
+        <span className={`${styles.statusBadge} ${styles.statusPlanned}`}>
+          Planned (Future Pipeline)
+        </span>
       </div>
 
       {/* Roadmap Phases */}
@@ -66,7 +75,9 @@ export default function RoadmapPage() {
                   {phase.stage}
                 </span>
               </div>
-              <span className={`${styles.statusBadge} ${phase.status.includes('Progress') ? styles.statusProgress : phase.status.includes('Coming') ? styles.statusComing : styles.statusPlanned}`}>
+              <span
+                className={`${styles.statusBadge} ${phase.status.includes('Progress') ? styles.statusProgress : phase.status.includes('Coming') ? styles.statusComing : styles.statusPlanned}`}
+              >
                 {phase.status}
               </span>
             </div>

@@ -47,7 +47,7 @@
 }
 
 .breadcrumbSeparator {
-  color: var(--border);
+  color: var(--text-muted);
   user-select: none;
 }
 
@@ -83,7 +83,7 @@
 /* Featured Showcase Card */
 .featuredCard {
   background: var(--surface-card, #0f1523);
-  border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.1));
+  border: 1px solid var(--border-subtle, var(--border));
   border-radius: var(--radius-lg, 16px);
   padding: clamp(1.75rem, 3.5vw, 2.5rem);
   display: flex;
@@ -143,7 +143,7 @@
   width: 52px;
   height: 52px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--border-dim);
   border: 1px solid var(--border-hairline);
   display: flex;
   align-items: center;
@@ -153,7 +153,7 @@
 }
 
 :global(html[data-theme='light']) .logoContainer {
-  background: rgba(15, 23, 42, 0.03);
+  background: var(--surface-card);
   border-color: rgba(15, 23, 42, 0.08);
 }
 
@@ -213,7 +213,7 @@
 
 /* Specs Panel */
 .specsPanel {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--border-dim);
   border: 1px solid var(--border-hairline);
   border-radius: 12px;
   padding: 1.25rem;
@@ -223,7 +223,7 @@
 }
 
 :global(html[data-theme='light']) .specsPanel {
-  background: rgba(15, 23, 42, 0.02);
+  background: var(--surface-card);
   border-color: rgba(15, 23, 42, 0.06);
 }
 
@@ -266,7 +266,7 @@
   gap: 7px;
   padding: 5px 12px;
   border-radius: 9999px;
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--border-dim);
   border: 1px solid var(--border-hairline);
   font-family: var(--font-mono, monospace);
   font-size: 0.74rem;
@@ -274,7 +274,7 @@
 }
 
 :global(html[data-theme='light']) .statusBadge {
-  background: rgba(15, 23, 42, 0.04);
+  background: var(--surface-card);
   border-color: rgba(15, 23, 42, 0.08);
 }
 
@@ -300,7 +300,7 @@
   padding: 0 1.25rem;
   border-radius: 9999px;
   background: var(--gold);
-  color: #070b14 !important;
+  color: var(--void) !important;
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 600;
@@ -338,11 +338,11 @@
 .secondaryAction:hover {
   color: var(--text-primary);
   border-color: var(--border-subtle);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--border-dim);
 }
 
 :global(html[data-theme='light']) .secondaryAction:hover {
-  background: rgba(15, 23, 42, 0.04);
+  background: var(--surface-card);
 }
 
 /* Architecture Standards Section */
@@ -377,14 +377,14 @@
 }
 
 .standardCard {
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--border-dim);
   border: 1px solid var(--border-hairline);
   border-radius: 12px;
   padding: 18px 20px;
 }
 
 :global(html[data-theme='light']) .standardCard {
-  background: rgba(15, 23, 42, 0.02);
+  background: var(--surface-card);
   border-color: rgba(15, 23, 42, 0.06);
 }
 
@@ -405,4 +405,3 @@
   color: var(--text-secondary);
   margin: 0;
 }
-

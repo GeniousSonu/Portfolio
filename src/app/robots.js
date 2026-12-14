@@ -15,6 +15,6 @@ export default function robots() {
         '/extensions/kuracode/demo',
       ],
     },
-    sitemap: 'https://genioussonu.me/sitemap.xml',
+    sitemap: 'https://www.genioussonu.me/sitemap.xml',
   };
 }

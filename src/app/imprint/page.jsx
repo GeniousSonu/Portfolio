@@ -3,23 +3,23 @@ import Link from 'next/link';
 import styles from '../legal.module.css';
 
 export const metadata = {
-  title: 'Imprint & Operator Notice — SK Sahinur Islam (Genious Sonu)',
+  title: 'Imprint & Operator Notice',
   description:
     'Official statutory notice, operator disclosure, intellectual property statement, and regulatory contact channels for SK Sahinur Islam.',
   alternates: {
-    canonical: 'https://genioussonu.me/imprint',
+    canonical: 'https://www.genioussonu.me/imprint',
   },
   openGraph: {
     title: 'Imprint & Legal Operator Notice — SK Sahinur Islam',
     description:
       'Official statutory disclosure, legal identity, regulatory channels, and copyright notices.',
-    url: 'https://genioussonu.me/imprint',
+    url: 'https://www.genioussonu.me/imprint',
     siteName: 'SK Sahinur Islam (Genious Sonu) Portfolio',
     images: [
       {
-        url: '/icon-512.png',
-        width: 512,
-        height: 512,
+        url: '/hero/og-solar-node.png',
+        width: 1200,
+        height: 630,
         alt: 'SK Sahinur Islam Imprint',
       },
     ],
@@ -32,12 +32,12 @@ export default function ImprintPage() {
     '@type': 'WebPage',
     name: 'Imprint & Operator Notice',
     description: 'Official statutory disclosure and operator identity for SK Sahinur Islam.',
-    url: 'https://genioussonu.me/imprint',
+    url: 'https://www.genioussonu.me/imprint',
     publisher: {
       '@type': 'Person',
       name: 'SK Sahinur Islam',
       alternateName: 'Genious Sonu',
-      url: 'https://genioussonu.me',
+      url: 'https://www.genioussonu.me',
       email: 'sahinurislamm2002@gmail.com',
     },
   };
@@ -64,7 +64,9 @@ export default function ImprintPage() {
       <div className={styles.container}>
         {/* Breadcrumb Navigation */}
         <nav className={styles.breadcrumbs} aria-label="Breadcrumb navigation">
-          <Link href="/" className={styles.breadcrumbLink}>Home</Link>
+          <Link href="/" className={styles.breadcrumbLink}>
+            Home
+          </Link>
           <span className={styles.breadcrumbSeparator}>/</span>
           <span className={styles.breadcrumbCurrent}>Imprint &amp; Legal Notice</span>
         </nav>
@@ -77,7 +79,8 @@ export default function ImprintPage() {
           </div>
           <h1 className={styles.title}>Imprint &amp; Operator Notice</h1>
           <p className={styles.subtitle}>
-            Official legal identity, regulatory representation, intellectual property declarations, and institutional contact channels.
+            Official legal identity, regulatory representation, intellectual property declarations,
+            and institutional contact channels.
           </p>
           <div className={styles.metaRow}>
             <span>Effective: October 2026</span>
@@ -108,28 +111,35 @@ export default function ImprintPage() {
               <span className={styles.sectionNumber}>01</span> Operator &amp; Entity Information
             </h2>
             <p className={styles.paragraph}>
-              This digital platform, associated software sub-domains, and engineering services are owned, architected, and operated by:
+              This digital platform, associated software sub-domains, and engineering services are
+              owned, architected, and operated by:
             </p>
             <div className={styles.callout}>
               <div className={styles.calloutHeader}>Operator Legal Identity</div>
               <p className={styles.paragraph} style={{ margin: 0 }}>
-                <strong className={styles.highlightText}>SK Sahinur Islam</strong> (known professionally as <em>Genious Sonu</em>)<br />
-                Senior Web Application Developer, Co-Founder of WEFIK, and IT Systems Engineer.<br />
+                <strong className={styles.highlightText}>SK Sahinur Islam</strong> (known
+                professionally as <em>Genious Sonu</em>)<br />
+                Senior Web Application Developer, Co-Founder of WEFIK, and IT Systems Engineer.
+                <br />
                 Kolkata, West Bengal, India
               </p>
             </div>
             <p className={styles.paragraph}>
-              Operating as an independent technology specialist and software engineer. All professional contracts, licensing agreements, and project deliverables are executed under the laws of the Republic of India.
+              Operating as an independent technology specialist and software engineer. All
+              professional contracts, licensing agreements, and project deliverables are executed
+              under the laws of the Republic of India.
             </p>
           </section>
 
           {/* 02. Official Contact & Regulatory Channels */}
           <section id="contact" className={styles.section}>
             <h2 className={styles.sectionTitle}>
-              <span className={styles.sectionNumber}>02</span> Official Contact &amp; Regulatory Channels
+              <span className={styles.sectionNumber}>02</span> Official Contact &amp; Regulatory
+              Channels
             </h2>
             <p className={styles.paragraph}>
-              For regulatory communications, statutory inquiries, enterprise engagements, or security vulnerability disclosures:
+              For regulatory communications, statutory inquiries, enterprise engagements, or
+              security vulnerability disclosures:
             </p>
             <ul className={styles.bulletList}>
               <li className={styles.bulletItem}>
@@ -137,7 +147,10 @@ export default function ImprintPage() {
                 <a href="mailto:sahinurislamm2002@gmail.com" className={styles.breadcrumbLink}>
                   sahinurislamm2002@gmail.com
                 </a>{' '}
-                / <a href="mailto:talk2sahinur@gmail.com" className={styles.breadcrumbLink}>talk2sahinur@gmail.com</a>
+                /{' '}
+                <a href="mailto:talk2sahinur@gmail.com" className={styles.breadcrumbLink}>
+                  talk2sahinur@gmail.com
+                </a>
               </li>
               <li className={styles.bulletItem}>
                 <strong className={styles.highlightText}>Interactive Web Portal:</strong>{' '}
@@ -161,12 +174,17 @@ export default function ImprintPage() {
               <span className={styles.sectionNumber}>03</span> Privacy &amp; Data Protection Officer
             </h2>
             <p className={styles.paragraph}>
-              Detailed disclosures regarding technical telemetry, cookie consent protocols via Google Consent Mode v2, and third-party sub-processors (Vercel, Supabase, Firebase, Sanity, Resend, Telegram, Google AI) are codified in our comprehensive Privacy Policy:
+              Detailed disclosures regarding technical telemetry, cookie consent protocols via
+              Google Consent Mode v2, and third-party sub-processors (Vercel, Supabase, Firebase,
+              Sanity, Resend, Telegram, Google AI) are codified in our comprehensive Privacy Policy:
             </p>
             <div className={styles.callout}>
               <div className={styles.calloutHeader}>Data Protection Inquiries</div>
               <p className={styles.paragraph} style={{ margin: 0 }}>
-                The data controller for this platform under the Digital Personal Data Protection Act 2023 (DPDP Act) and General Data Protection Regulation (GDPR) is SK Sahinur Islam. To exercise rights of erasure, access, correction, or consent revocation, consult our{' '}
+                The data controller for this platform under the Digital Personal Data Protection Act
+                2023 (DPDP Act) and General Data Protection Regulation (GDPR) is SK Sahinur Islam.
+                To exercise rights of erasure, access, correction, or consent revocation, consult
+                our{' '}
                 <Link href="/privacy" className={styles.breadcrumbLink}>
                   Privacy Policy (/privacy)
                 </Link>{' '}
@@ -178,36 +196,48 @@ export default function ImprintPage() {
           {/* 04. Liability for Content & Editorial Integrity */}
           <section id="content-liability" className={styles.section}>
             <h2 className={styles.sectionTitle}>
-              <span className={styles.sectionNumber}>04</span> Liability for Content &amp; Editorial Integrity
+              <span className={styles.sectionNumber}>04</span> Liability for Content &amp; Editorial
+              Integrity
             </h2>
             <p className={styles.paragraph}>
-              As an independent service provider under Section 79 of the Information Technology Act 2000, the operator is responsible for their own editorial content and engineering publications on these pages under general statutory laws.
+              As an independent service provider under Section 79 of the Information Technology Act
+              2000, the operator is responsible for their own editorial content and engineering
+              publications on these pages under general statutory laws.
             </p>
             <p className={styles.paragraph}>
-              All technical writeups, cybersecurity guides, architectural diagrams, and code snippets are published for informational, educational, and research purposes only.
+              All technical writeups, cybersecurity guides, architectural diagrams, and code
+              snippets are published for informational, educational, and research purposes only.
             </p>
           </section>
 
           {/* 05. External Links & Third-Party Referrals */}
           <section id="external-links" className={styles.section}>
             <h2 className={styles.sectionTitle}>
-              <span className={styles.sectionNumber}>05</span> External Links &amp; Third-Party Referrals
+              <span className={styles.sectionNumber}>05</span> External Links &amp; Third-Party
+              Referrals
             </h2>
             <p className={styles.paragraph}>
-              Our platform contains hyperlinks to third-party web domains (such as GitHub repositories, WordPress plugins, Spotify playlists, and technology documentation). The operator possesses no control over the content, security policies, or privacy practices of these external websites.
+              Our platform contains hyperlinks to third-party web domains (such as GitHub
+              repositories, WordPress plugins, Spotify playlists, and technology documentation). The
+              operator possesses no control over the content, security policies, or privacy
+              practices of these external websites.
             </p>
           </section>
 
           {/* 06. Intellectual Property & Open Source Licenses */}
           <section id="ip-copyright" className={styles.section}>
             <h2 className={styles.sectionTitle}>
-              <span className={styles.sectionNumber}>06</span> Intellectual Property &amp; Open Source Licenses
+              <span className={styles.sectionNumber}>06</span> Intellectual Property &amp; Open
+              Source Licenses
             </h2>
             <p className={styles.paragraph}>
-              All original media, visual assets, custom UI designs, brand lockups, and editorial blog articles produced by the operator are protected under Indian and international copyright conventions.
+              All original media, visual assets, custom UI designs, brand lockups, and editorial
+              blog articles produced by the operator are protected under Indian and international
+              copyright conventions.
             </p>
             <p className={styles.paragraph}>
-              Open-source software projects and software utilities featured on this portfolio are governed by their respective permissive licenses (e.g., MIT, Apache 2.0, GPLv2/v3).
+              Open-source software projects and software utilities featured on this portfolio are
+              governed by their respective permissive licenses (e.g., MIT, Apache 2.0, GPLv2/v3).
             </p>
           </section>
 
@@ -217,10 +247,15 @@ export default function ImprintPage() {
               <span className={styles.sectionNumber}>07</span> Jurisdiction &amp; Dispute Resolution
             </h2>
             <p className={styles.paragraph}>
-              All legal relationships, terms, and disputes arising from or in connection with the utilization of this platform shall be governed exclusively by the substantive laws of the <strong className={styles.highlightText}>Republic of India</strong>, without regard to conflict-of-law principles.
+              All legal relationships, terms, and disputes arising from or in connection with the
+              utilization of this platform shall be governed exclusively by the substantive laws of
+              the <strong className={styles.highlightText}>Republic of India</strong>, without
+              regard to conflict-of-law principles.
             </p>
             <p className={styles.paragraph}>
-              The courts of competent jurisdiction situated in <strong className={styles.highlightText}>Kolkata, West Bengal, India</strong> shall possess exclusive jurisdiction over any claims or proceedings.
+              The courts of competent jurisdiction situated in{' '}
+              <strong className={styles.highlightText}>Kolkata, West Bengal, India</strong> shall
+              possess exclusive jurisdiction over any claims or proceedings.
             </p>
           </section>
 
@@ -232,7 +267,10 @@ export default function ImprintPage() {
             <div className={`${styles.callout} ${styles.calloutWarning}`}>
               <div className={styles.calloutHeader}>Legal Professional Review Advisory</div>
               <p className={styles.paragraph} style={{ margin: 0 }}>
-                Notice: The statements on this page represent automated statutory declarations compiled according to standard architectural practices and owner guidelines. Users and commercial counterparties are advised that these texts do not constitute formal legal counsel.
+                Notice: The statements on this page represent automated statutory declarations
+                compiled according to standard architectural practices and owner guidelines. Users
+                and commercial counterparties are advised that these texts do not constitute formal
+                legal counsel.
               </p>
             </div>
           </section>

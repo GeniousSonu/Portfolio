@@ -24,11 +24,7 @@ const NAV_CONFIG_PATH = path.join(ROOT_DIR, 'src', 'config', 'navigation.js');
 const navModule = await import(`file://${NAV_CONFIG_PATH}`);
 const { NAVIGATION_ITEMS, FOOTER_LEGAL_ITEMS, EXCLUDED_FROM_NAV } = navModule;
 
-const allItems = [
-  ...NAVIGATION_ITEMS,
-  ...FOOTER_LEGAL_ITEMS,
-  ...EXCLUDED_FROM_NAV,
-];
+const allItems = [...NAVIGATION_ITEMS, ...FOOTER_LEGAL_ITEMS, ...EXCLUDED_FROM_NAV];
 
 console.log(`[check-routes] Verifying ${allItems.length} navigation endpoints against codebase...`);
 
@@ -46,7 +42,9 @@ function checkAnchorExists(anchorId) {
     return true;
   }
   // Check in components
-  const componentFiles = fs.readdirSync(componentDir).filter(f => f.endsWith('.jsx') || f.endsWith('.js'));
+  const componentFiles = fs
+    .readdirSync(componentDir, { recursive: true })
+    .filter((f) => f.endsWith('.jsx') || f.endsWith('.js'));
   for (const file of componentFiles) {
     const content = fs.readFileSync(path.join(componentDir, file), 'utf-8');
     if (content.includes(`id="${cleanId}"`) || content.includes(`id='${cleanId}'`)) {
@@ -59,10 +57,12 @@ function checkAnchorExists(anchorId) {
 function checkPageRouteExists(routePath) {
   // Normalize route path: remove leading /
   const segments = routePath.replace(/^\//, '').split('/').filter(Boolean);
-  
+
   if (segments.length === 0) {
     // Root route /
-    return fs.existsSync(path.join(APP_DIR, 'page.js')) || fs.existsSync(path.join(APP_DIR, 'page.jsx'));
+    return (
+      fs.existsSync(path.join(APP_DIR, 'page.js')) || fs.existsSync(path.join(APP_DIR, 'page.jsx'))
+    );
   }
 
   const targetDir = path.join(APP_DIR, ...segments);
@@ -89,7 +89,9 @@ for (const item of allItems) {
     if (checkAnchorExists(anchorId)) {
       verifiedCount++;
     } else {
-      console.error(`  ❌ Broken anchor link: "${label}" -> ${href} (Anchor id="${anchorId}" not found in homepage components)`);
+      console.error(
+        `  ❌ Broken anchor link: "${label}" -> ${href} (Anchor id="${anchorId}" not found in homepage components)`
+      );
       hasErrors = true;
     }
   } else if (href.startsWith('#')) {
@@ -98,7 +100,9 @@ for (const item of allItems) {
     if (checkAnchorExists(anchorId)) {
       verifiedCount++;
     } else {
-      console.error(`  ❌ Broken anchor link: "${label}" -> ${href} (Anchor id="${anchorId}" not found in homepage components)`);
+      console.error(
+        `  ❌ Broken anchor link: "${label}" -> ${href} (Anchor id="${anchorId}" not found in homepage components)`
+      );
       hasErrors = true;
     }
   } else if (href.startsWith('/')) {
@@ -106,7 +110,9 @@ for (const item of allItems) {
     if (checkPageRouteExists(href)) {
       verifiedCount++;
     } else {
-      console.error(`  ❌ 404 Missing page route: "${label}" -> ${href} (No corresponding page.js/jsx found in src/app${href})`);
+      console.error(
+        `  ❌ 404 Missing page route: "${label}" -> ${href} (No corresponding page.js/jsx found in src/app${href})`
+      );
       hasErrors = true;
     }
   } else {
@@ -119,6 +125,8 @@ if (hasErrors) {
   console.error(`\n[check-routes] FAILED: Broken navigation links detected. Review errors above.`);
   process.exit(1);
 } else {
-  console.log(`[check-routes] SUCCESS: All ${verifiedCount} navigation links verified with 0 errors.`);
+  console.log(
+    `[check-routes] SUCCESS: All ${verifiedCount} navigation links verified with 0 errors.`
+  );
   process.exit(0);
 }

@@ -6,9 +6,10 @@ import { KURACODE_BRAND } from '@/data/kuracode/brand';
 
 export const metadata = {
   title: 'KuraCode Brand Kit & Vector Assets',
-  description: 'Download official KuraCode brand assets, logos, geometric icons, and review brand color guidelines.',
+  description:
+    'Download official KuraCode brand assets, logos, geometric icons, and review brand color guidelines.',
   alternates: {
-    canonical: 'https://genioussonu.me/extensions/kuracode/brand',
+    canonical: 'https://www.genioussonu.me/extensions/kuracode/brand',
   },
 };
 
@@ -17,7 +18,9 @@ export default function BrandPage() {
     <div className="max-w-4xl mx-auto py-8">
       {/* Breadcrumbs */}
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>KuraCode</Link>
+        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>
+          KuraCode
+        </Link>
         <span className={styles.breadcrumbSeparator}>/</span>
         <span className={styles.breadcrumbCurrent}>Brand &amp; Press Kit</span>
       </nav>
@@ -27,7 +30,8 @@ export default function BrandPage() {
           KuraCode Brand &amp; Assets
         </h1>
         <p className="text-base text-text-muted">
-          Official SVG vectors, brand color palettes, and high-resolution marks for press and community mentions.
+          Official SVG vectors, brand color palettes, and high-resolution marks for press and
+          community mentions.
         </p>
       </div>
 
@@ -42,7 +46,10 @@ export default function BrandPage() {
 
         <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
           {KURACODE_BRAND.palette.map((color, idx) => (
-            <div key={idx} className="p-4 rounded-xl border border-border bg-surface-2 flex flex-col gap-3">
+            <div
+              key={idx}
+              className="p-4 rounded-xl border border-border bg-surface-2 flex flex-col gap-3"
+            >
               <div
                 className="w-full h-14 rounded-lg border border-white/10"
                 style={{ backgroundColor: color.hex }}
@@ -59,7 +66,9 @@ export default function BrandPage() {
 
       {/* Downloads Grid */}
       <section className="p-8 rounded-2xl border border-border bg-surface-1">
-        <h2 className="text-xl font-bold text-text-primary mb-6">Press Kit Downloads (Self-Hosted)</h2>
+        <h2 className="text-xl font-bold text-text-primary mb-6">
+          Press Kit Downloads (Self-Hosted)
+        </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {KURACODE_BRAND.downloads.map((item, idx) => (
@@ -69,7 +78,9 @@ export default function BrandPage() {
             >
               <div>
                 <div className="font-bold text-text-primary text-sm">{item.label}</div>
-                <div className="text-xs text-text-muted font-mono">{item.type} • Direct Download</div>
+                <div className="text-xs text-text-muted font-mono">
+                  {item.type} • Direct Download
+                </div>
               </div>
               <a
                 href={item.file}
@@ -85,4 +96,3 @@ export default function BrandPage() {
     </div>
   );
 }
-

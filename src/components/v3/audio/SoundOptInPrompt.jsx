@@ -4,37 +4,42 @@ import React, { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
 import { useSound } from '../SoundProvider';
 import { isQuietRoute } from '@/lib/quietRoutes';
+import { getConsentChoice } from '@/lib/consent';
 
 export default function SoundOptInPrompt() {
   const pathname = usePathname();
   const { optInStatus, soundOptIn } = useSound();
-  const [mounted, setMounted] = useState(false);
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-    // Show prompt after a short delay (2s) to allow page layout to settle
-    const showTimer = setTimeout(() => {
-      if (optInStatus === 'pending') {
-        setVisible(true);
-      }
-    }, 2000);
+    if (optInStatus !== 'pending') return undefined;
+    let showTimer;
+    let autoDismissTimer;
 
-    // Auto-dismiss after 12 seconds so it never lingers indefinitely
-    const autoDismissTimer = setTimeout(() => {
-      if (optInStatus === 'pending') {
+    // Show 2s after the cookie banner has been answered, never alongside it;
+    // auto-dismiss 12s later so it never lingers.
+    const schedule = () => {
+      showTimer = setTimeout(() => setVisible(true), 2000);
+      autoDismissTimer = setTimeout(() => {
         soundOptIn('off');
         setVisible(false);
-      }
-    }, 14000);
+      }, 14000);
+    };
+
+    if (getConsentChoice() !== 'none') {
+      schedule();
+    } else {
+      window.addEventListener('cookie-consent-choice-changed', schedule, { once: true });
+    }
 
     return () => {
+      window.removeEventListener('cookie-consent-choice-changed', schedule);
       clearTimeout(showTimer);
       clearTimeout(autoDismissTimer);
     };
   }, [optInStatus, soundOptIn]);
 
-  if (!mounted || optInStatus !== 'pending' || !visible || isQuietRoute(pathname)) {
+  if (optInStatus !== 'pending' || !visible || isQuietRoute(pathname)) {
     return null;
   }
 

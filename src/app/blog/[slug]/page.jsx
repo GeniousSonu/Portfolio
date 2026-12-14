@@ -29,7 +29,7 @@ export async function generateMetadata({ params }) {
 
   if (!post) {
     return {
-      title: 'Article Not Found — SK Sahinur Islam',
+      title: 'Article Not Found',
     };
   }
 
@@ -38,19 +38,19 @@ export async function generateMetadata({ params }) {
   const imageUrl =
     getOptimizedImageUrl(post.mainImage, 1200, 85) ||
     post.mainImage?.asset?.url ||
-    'https://genioussonu.me/icon-512.png';
+    'https://www.genioussonu.me/hero/og-solar-node.png';
 
   return {
-    title,
+    title: post.title,
     description,
     alternates: {
-      canonical: post.syncMetadata?.canonicalUrl || `https://genioussonu.me/blog/${slug}`,
+      canonical: post.syncMetadata?.canonicalUrl || `https://www.genioussonu.me/blog/${slug}`,
     },
     openGraph: {
       title,
       description,
       type: 'article',
-      url: `https://genioussonu.me/blog/${slug}`,
+      url: `https://www.genioussonu.me/blog/${slug}`,
       siteName: 'SK Sahinur Islam (Genious Sonu) Portfolio',
       publishedTime: post.publishedAt,
       authors: [post.author?.name || 'SK Sahinur Islam (Genious Sonu)'],
@@ -81,7 +81,7 @@ export default async function BlogPostPage({ params }) {
     notFound();
   }
 
-  const postImageUrl = post.mainImage?.asset?.url || 'https://genioussonu.me/og-image.png';
+  const postImageUrl = post.mainImage?.asset?.url || 'https://www.genioussonu.me/og-image.png';
 
   // Schema.org BlogPosting structured data
   const jsonLd = {
@@ -94,16 +94,16 @@ export default async function BlogPostPage({ params }) {
     author: {
       '@type': 'Person',
       name: post.author?.name || 'SK Sahinur Islam (Genious Sonu)',
-      url: 'https://genioussonu.me',
+      url: 'https://www.genioussonu.me',
     },
     publisher: {
       '@type': 'Person',
       name: 'SK Sahinur Islam (Genious Sonu)',
-      url: 'https://genioussonu.me',
+      url: 'https://www.genioussonu.me',
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `https://genioussonu.me/blog/${slug}`,
+      '@id': `https://www.genioussonu.me/blog/${slug}`,
     },
   };
 

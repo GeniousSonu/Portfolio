@@ -15,7 +15,7 @@ export const viewport = {
 };
 
 export const metadata = {
-  metadataBase: new URL('https://genioussonu.me'),
+  metadataBase: new URL('https://www.genioussonu.me'),
   title: {
     default: 'SK Sahinur Islam (Genious Sonu) — Full Stack Developer & IT Engineer Portfolio',
     template: '%s | SK Sahinur Islam (Genious Sonu)',
@@ -44,7 +44,7 @@ export const metadata = {
     'React Developer',
     'Linux Systems Administrator',
   ],
-  authors: [{ name: 'SK Sahinur Islam (Genious Sonu)', url: 'https://genioussonu.me' }],
+  authors: [{ name: 'SK Sahinur Islam (Genious Sonu)', url: 'https://www.genioussonu.me' }],
   creator: 'SK Sahinur Islam (Genious Sonu)',
   publisher: 'SK Sahinur Islam',
   robots: {
@@ -58,12 +58,9 @@ export const metadata = {
       'max-snippet': -1,
     },
   },
-  alternates: {
-    canonical: 'https://genioussonu.me',
-  },
   openGraph: {
     type: 'profile',
-    url: 'https://genioussonu.me',
+    url: 'https://www.genioussonu.me',
     title: 'SK Sahinur Islam (Genious Sonu) — Full Stack Developer & IT Engineer Portfolio',
     description:
       'Official portfolio of SK Sahinur Islam (Genious Sonu, Sahinur) — Senior Web Application Developer at Ib Arts, Co-Founder of WEFIK, and IoT Patent Holder.',
@@ -121,7 +118,6 @@ import SiteVisitTracker from '@/components/SiteVisitTracker';
 import { GoogleAnalytics } from '@next/third-parties/google';
 import { OverlayProvider } from '@/context/OverlayContext';
 import { TransitionProvider } from '@/context/TransitionContext';
-import { PlaygroundProvider } from '@/context/PlaygroundContext';
 import CommandPalette from '@/components/CommandPalette';
 import SiteMenuModal from '@/components/SiteMenuModal';
 import LoadingBar from '@/components/LoadingBar';
@@ -139,7 +135,12 @@ export default function RootLayout({ children }) {
   const buildId = process.env.NEXT_PUBLIC_BUILD_ID || 'prod';
 
   return (
-    <html lang="en" className={`light ${fontClassNames}`} data-build-id={buildId} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`light ${fontClassNames}`}
+      data-build-id={buildId}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" href="/logo.svg" type="image/svg+xml" />
         <link rel="shortcut icon" href="/logo.svg" type="image/svg+xml" />
@@ -261,25 +262,23 @@ export default function RootLayout({ children }) {
           <SoundProvider>
             <OverlayProvider>
               <TransitionProvider>
-                <PlaygroundProvider>
-                  <LoadingBar />
-                  <SmoothScrollProvider />
-                  <PWARegistration />
-                  <UserPreferences />
-                  <CustomCursor />
-                  <Navbar />
-                  <div className="page-transition-shell">{children}</div>
-                  <FooterV3 />
-                  <ConsentAnalyticsGate />
-                  <SiteVisitTracker />
-                  <CookieConsentBanner />
-                  <MobileBottomCTA />
-                  <ChatbotWidget />
-                  <CommandPalette />
-                  <SiteMenuModal />
-                  <SoundOptInPrompt />
-                  <SoundCreditsModal />
-                </PlaygroundProvider>
+                <LoadingBar />
+                <SmoothScrollProvider />
+                <PWARegistration />
+                <UserPreferences />
+                <CustomCursor />
+                <Navbar />
+                <div className="page-transition-shell">{children}</div>
+                <FooterV3 />
+                <ConsentAnalyticsGate />
+                <SiteVisitTracker />
+                <CookieConsentBanner />
+                <MobileBottomCTA />
+                <ChatbotWidget />
+                <CommandPalette />
+                <SiteMenuModal />
+                <SoundOptInPrompt />
+                <SoundCreditsModal />
               </TransitionProvider>
             </OverlayProvider>
           </SoundProvider>

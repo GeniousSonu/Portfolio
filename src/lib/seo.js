@@ -4,7 +4,7 @@
  * Enforces production-grade meta tags, canonical URL assignment, and Open Graph objects.
  */
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://genioussonu.me';
+const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.genioussonu.me';
 
 /**
  * Builds standard Next.js Metadata object
@@ -20,7 +20,7 @@ export function buildMetadata({
   title,
   description,
   path = '',
-  ogImage = '/api/og',
+  ogImage = '/hero/og-solar-node.png',
   noIndex = false,
 }) {
   const cleanPath = path.startsWith('/') ? path : `/${path}`;
@@ -28,7 +28,8 @@ export function buildMetadata({
   const fullTitle = title.includes('SK Sahinur Islam') ? title : `${title} | SK Sahinur Islam`;
 
   return {
-    title: fullTitle,
+    // Bare title: the root layout template appends the site name once.
+    title,
     description,
     alternates: {
       canonical: canonicalUrl,

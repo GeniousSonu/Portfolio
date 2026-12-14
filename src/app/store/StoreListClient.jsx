@@ -12,28 +12,64 @@ function TechIcon({ type }) {
   switch (type) {
     case 'cpu':
       return (
-        <svg className={styles.techIconSvg} width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className={styles.techIconSvg}
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <rect x="4" y="4" width="16" height="16" rx="2" />
           <rect x="9" y="9" width="6" height="6" />
-          <line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" />
-          <line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" />
-          <line x1="20" y1="9" x2="23" y2="9" /><line x1="20" y1="15" x2="23" y2="15" />
-          <line x1="1" y1="9" x2="4" y2="9" /><line x1="1" y1="15" x2="4" y2="15" />
+          <line x1="9" y1="1" x2="9" y2="4" />
+          <line x1="15" y1="1" x2="15" y2="4" />
+          <line x1="9" y1="20" x2="9" y2="23" />
+          <line x1="15" y1="20" x2="15" y2="23" />
+          <line x1="20" y1="9" x2="23" y2="9" />
+          <line x1="20" y1="15" x2="23" y2="15" />
+          <line x1="1" y1="9" x2="4" y2="9" />
+          <line x1="1" y1="15" x2="4" y2="15" />
         </svg>
       );
     case 'gpu':
       return (
-        <svg className={styles.techIconSvg} width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className={styles.techIconSvg}
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <rect x="2" y="6" width="20" height="12" rx="2" />
           <circle cx="8" cy="12" r="2.5" />
           <circle cx="16" cy="12" r="2.5" />
-          <line x1="6" y1="2" x2="6" y2="6" /><line x1="10" y1="2" x2="10" y2="6" />
-          <line x1="14" y1="2" x2="14" y2="6" /><line x1="18" y1="2" x2="18" y2="6" />
+          <line x1="6" y1="2" x2="6" y2="6" />
+          <line x1="10" y1="2" x2="10" y2="6" />
+          <line x1="14" y1="2" x2="14" y2="6" />
+          <line x1="18" y1="2" x2="18" y2="6" />
         </svg>
       );
     case 'monitor':
       return (
-        <svg className={styles.techIconSvg} width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className={styles.techIconSvg}
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <rect x="2" y="3" width="20" height="14" rx="2" />
           <line x1="8" y1="21" x2="16" y2="21" />
           <line x1="12" y1="17" x2="12" y2="21" />
@@ -41,7 +77,17 @@ function TechIcon({ type }) {
       );
     case 'ssd':
       return (
-        <svg className={styles.techIconSvg} width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className={styles.techIconSvg}
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <rect x="3" y="4" width="18" height="16" rx="2" />
           <line x1="7" y1="8" x2="11" y2="8" />
           <circle cx="16" cy="16" r="1.5" />
@@ -50,7 +96,17 @@ function TechIcon({ type }) {
       );
     case 'hdd':
       return (
-        <svg className={styles.techIconSvg} width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className={styles.techIconSvg}
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <rect x="4" y="2" width="16" height="20" rx="2" />
           <circle cx="12" cy="14" r="4" />
           <circle cx="12" cy="14" r="1" />
@@ -59,10 +115,22 @@ function TechIcon({ type }) {
       );
     case 'ram':
       return (
-        <svg className={styles.techIconSvg} width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className={styles.techIconSvg}
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <rect x="2" y="7" width="20" height="10" rx="1" />
-          <line x1="6" y1="17" x2="6" y2="20" /><line x1="9" y1="17" x2="9" y2="20" />
-          <line x1="12" y1="17" x2="12" y2="20" /><line x1="15" y1="17" x2="15" y2="20" />
+          <line x1="6" y1="17" x2="6" y2="20" />
+          <line x1="9" y1="17" x2="9" y2="20" />
+          <line x1="12" y1="17" x2="12" y2="20" />
+          <line x1="15" y1="17" x2="15" y2="20" />
           <line x1="18" y1="17" x2="18" y2="20" />
           <rect x="5" y="10" width="3" height="4" />
           <rect x="10" y="10" width="4" height="4" />
@@ -71,23 +139,55 @@ function TechIcon({ type }) {
       );
     case 'phone':
       return (
-        <svg className={styles.techIconSvg} width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className={styles.techIconSvg}
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <rect x="5" y="2" width="14" height="20" rx="2.5" />
           <line x1="12" y1="18" x2="12.01" y2="18" />
         </svg>
       );
     case 'motherboard':
       return (
-        <svg className={styles.techIconSvg} width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className={styles.techIconSvg}
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <rect x="2" y="2" width="20" height="20" rx="2" />
           <rect x="6" y="6" width="6" height="6" />
-          <line x1="15" y1="6" x2="18" y2="6" /><line x1="15" y1="9" x2="18" y2="9" />
-          <line x1="6" y1="15" x2="18" y2="15" /><line x1="6" y1="18" x2="14" y2="18" />
+          <line x1="15" y1="6" x2="18" y2="6" />
+          <line x1="15" y1="9" x2="18" y2="9" />
+          <line x1="6" y1="15" x2="18" y2="15" />
+          <line x1="6" y1="18" x2="14" y2="18" />
         </svg>
       );
     default:
       return (
-        <svg className={styles.techIconSvg} width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <svg
+          className={styles.techIconSvg}
+          width="40"
+          height="40"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
           <rect x="2" y="3" width="20" height="14" rx="2" />
           <line x1="8" y1="21" x2="16" y2="21" />
           <line x1="12" y1="17" x2="12" y2="21" />
@@ -209,12 +309,18 @@ export default function StoreListClient({ initialProducts = [] }) {
         <div className={styles.grid}>
           {filteredProducts.map((product) => {
             const cloudinaryUrl = product.cloudinaryImage
-              ? buildCloudinaryUrl(product.cloudinaryImage, { width: 640, height: 480, crop: 'fill' })
+              ? buildCloudinaryUrl(product.cloudinaryImage, {
+                  width: 640,
+                  height: 480,
+                  crop: 'fill',
+                })
               : null;
             const sanityUrl = product.image ? getOptimizedImageUrl(product.image, 640, 85) : null;
             const imageUrl = cloudinaryUrl || sanityUrl;
             const imageAlt = product.image?.alt || product.name || 'Product recommendation';
-            const hasAffiliateLink = Boolean(product.affiliateUrl && product.affiliateUrl.trim().length > 0);
+            const hasAffiliateLink = Boolean(
+              product.affiliateUrl && product.affiliateUrl.trim().length > 0
+            );
 
             return (
               <article key={product._id} className={styles.card}>
@@ -240,9 +346,7 @@ export default function StoreListClient({ initialProducts = [] }) {
                 <div className={styles.cardBody}>
                   <h2 className={styles.productName}>{product.name}</h2>
 
-                  {product.specs && (
-                    <span className={styles.specsText}>{product.specs}</span>
-                  )}
+                  {product.specs && <span className={styles.specsText}>{product.specs}</span>}
 
                   <p className={styles.productDescription}>{product.description}</p>
 
@@ -282,7 +386,7 @@ export default function StoreListClient({ initialProducts = [] }) {
                         className={styles.noLinkBtn}
                         title="Personal equipment in daily rig — Amazon affiliate link will be added soon"
                       >
-                        <span style={{ color: '#10B981', marginRight: '4px' }}>●</span>
+                        <span style={{ color: 'var(--green)', marginRight: '4px' }}>●</span>
                         Personal Rig · Link Pending
                       </span>
                     )}
@@ -296,7 +400,16 @@ export default function StoreListClient({ initialProducts = [] }) {
         /* Empty State */
         <div className={styles.emptyState}>
           <div className={styles.emptyIcon} aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <rect x="2" y="3" width="20" height="14" rx="2" />
               <line x1="8" y1="21" x2="16" y2="21" />
               <line x1="12" y1="17" x2="12" y2="21" />
@@ -304,11 +417,21 @@ export default function StoreListClient({ initialProducts = [] }) {
           </div>
           <h2 className={styles.emptyTitle}>No matching gear found</h2>
           <p className={styles.emptyDesc}>
-            No hardware items matched &quot;{searchQuery}&quot;. Try selecting &quot;All&quot; categories or clearing your search filter.
+            No hardware items matched &quot;{searchQuery}&quot;. Try selecting &quot;All&quot;
+            categories or clearing your search filter.
           </p>
           <Link href="/" className={styles.homeBtn}>
             <span>Back to Portfolio</span>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
               <line x1="5" y1="12" x2="19" y2="12" />
               <polyline points="12 5 19 12 12 19" />
             </svg>

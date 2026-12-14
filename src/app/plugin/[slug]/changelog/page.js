@@ -26,6 +26,7 @@ export async function generateMetadata({ params }) {
       canonical: canonicalUrl,
     },
     openGraph: {
+      images: [{ url: '/hero/og-solar-node.png', width: 1200, height: 630 }],
       title,
       description,
       url: canonicalUrl,
@@ -64,10 +65,7 @@ export default async function PluginChangelogPage({ params }) {
             plugins
           </Link>
           <span className={styles.breadcrumbSeparator}>/</span>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}`}
-            className={styles.breadcrumbLink}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}`} className={styles.breadcrumbLink}>
             {PLUGIN_CONFIG.slug}
           </Link>
           <span className={styles.breadcrumbSeparator}>/</span>
@@ -76,16 +74,10 @@ export default async function PluginChangelogPage({ params }) {
 
         {/* Subpage Navigation Bar */}
         <nav className={styles.pluginNav} aria-label="Plugin Navigation">
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}`}
-            className={styles.navPill}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}`} className={styles.navPill}>
             Overview
           </Link>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}/docs`}
-            className={styles.navPill}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}/docs`} className={styles.navPill}>
             Documentation
           </Link>
           <Link
@@ -94,22 +86,13 @@ export default async function PluginChangelogPage({ params }) {
           >
             Changelog
           </Link>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}/support`}
-            className={styles.navPill}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}/support`} className={styles.navPill}>
             Support
           </Link>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}/privacy-policy`}
-            className={styles.navPill}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}/privacy-policy`} className={styles.navPill}>
             Privacy Policy
           </Link>
-          <Link
-            href={`/plugin/${PLUGIN_CONFIG.slug}/terms`}
-            className={styles.navPill}
-          >
+          <Link href={`/plugin/${PLUGIN_CONFIG.slug}/terms`} className={styles.navPill}>
             Terms of Use
           </Link>
           <a
@@ -132,9 +115,9 @@ export default async function PluginChangelogPage({ params }) {
             {PLUGIN_CONFIG.name} <span className={styles.titleGradient}>Changelog</span>
           </h1>
           <p className={styles.subtitle}>
-            All notable improvements, security patches, enterprise features, and architectural updates
-            are documented here. Kept in strict synchronization with the official WordPress plugin
-            readme.txt.
+            All notable improvements, security patches, enterprise features, and architectural
+            updates are documented here. Kept in strict synchronization with the official WordPress
+            plugin readme.txt.
           </p>
         </header>
 
@@ -162,13 +145,19 @@ export default async function PluginChangelogPage({ params }) {
         </aside>
 
         {/* Release Timeline */}
-        <section aria-label="Releases Timeline" style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+        <section
+          aria-label="Releases Timeline"
+          style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}
+        >
           {CHANGELOG_RELEASES.map((rel, idx) => (
             <article
               key={rel.version}
               style={{
                 background: 'var(--graphite, #0f1115)',
-                border: idx === 0 ? '1px solid rgba(212, 175, 55, 0.4)' : '1px solid var(--border, #2a2f38)',
+                border:
+                  idx === 0
+                    ? '1px solid rgba(212, 175, 55, 0.4)'
+                    : '1px solid var(--border, #2a2f38)',
                 borderRadius: '16px',
                 padding: '2rem',
                 position: 'relative',

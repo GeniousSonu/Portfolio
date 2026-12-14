@@ -10,17 +10,18 @@ import styles from './uses.module.css';
 export const revalidate = 30; // ISR cache revalidation every 30 seconds
 
 export const metadata = {
-  title: 'Uses — Workstation Rig, Dual 4K Displays & Dev Toolchain | SK Sahinur Islam',
+  title: 'Uses — Workstation Rig, Dual 4K Displays & Dev Toolchain',
   description:
     'Hardware specifications, dual monitors, storage hierarchy, code editors, terminal configurations, and daily productivity tools used by SK Sahinur Islam (Genious Sonu).',
   alternates: {
-    canonical: 'https://genioussonu.me/uses',
+    canonical: 'https://www.genioussonu.me/uses',
   },
   openGraph: {
+    images: [{ url: '/hero/og-solar-node.png', width: 1200, height: 630 }],
     title: 'Uses — SK Sahinur Islam Workstation Rig & Toolchain',
     description:
       'Ryzen 5 5600X, RTX 5060, 4K Acer Nitro, Dell pivot monitor, 6TB storage tiers, and developer tools used daily.',
-    url: 'https://genioussonu.me/uses',
+    url: 'https://www.genioussonu.me/uses',
   },
 };
 

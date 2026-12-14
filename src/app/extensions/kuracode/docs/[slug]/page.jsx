@@ -24,7 +24,7 @@ export async function generateMetadata({ params }) {
     title: `${doc.title} — KuraCode Docs`,
     description: doc.shortDesc,
     alternates: {
-      canonical: `https://genioussonu.me/extensions/kuracode/docs/${slug}`,
+      canonical: `https://www.genioussonu.me/extensions/kuracode/docs/${slug}`,
     },
   };
 }
@@ -41,21 +41,21 @@ export default async function DocTopicPage({ params }) {
     <div className="max-w-4xl mx-auto py-8">
       {/* Breadcrumbs */}
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>KuraCode</Link>
+        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>
+          KuraCode
+        </Link>
         <span className={styles.breadcrumbSeparator}>/</span>
-        <Link href="/extensions/kuracode/docs" className={styles.breadcrumbLink}>Docs</Link>
+        <Link href="/extensions/kuracode/docs" className={styles.breadcrumbLink}>
+          Docs
+        </Link>
         <span className={styles.breadcrumbSeparator}>/</span>
         <span className={styles.breadcrumbCurrent}>{doc.title}</span>
       </nav>
 
       <article className="p-8 md:p-10 rounded-2xl border border-border bg-surface-1">
         <header className="mb-8 border-b border-border pb-6">
-          <h1 className="text-3xl font-extrabold text-text-primary mb-3">
-            {doc.title}
-          </h1>
-          <p className="text-base text-text-muted">
-            {doc.shortDesc}
-          </p>
+          <h1 className="text-3xl font-extrabold text-text-primary mb-3">{doc.title}</h1>
+          <p className="text-base text-text-muted">{doc.shortDesc}</p>
         </header>
 
         <div
@@ -73,4 +73,3 @@ export default async function DocTopicPage({ params }) {
     </div>
   );
 }
-

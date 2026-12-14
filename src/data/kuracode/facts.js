@@ -1,6 +1,6 @@
 /**
  * KuraCode Single Source of Truth — Product Facts & Status Registry
- * 
+ *
  * Rules:
  * - Never contradict this module in any page or metadata.
  * - Product is in pre-release state: no store claims, no fake reviews, no fake counts.
@@ -10,8 +10,9 @@
 export const KURACODE_FACTS = {
   name: 'KuraCode',
   tagline: 'Code snippet manager for modern developers',
-  oneLinePromise: 'Save code from anywhere on the web in one click, keep where it came from, find it again instantly, and share it with your team.',
-  officialHome: 'https://genioussonu.me/extensions/kuracode',
+  oneLinePromise:
+    'Save code from anywhere on the web in one click, keep where it came from, find it again instantly, and share it with your team.',
+  officialHome: 'https://www.genioussonu.me/extensions/kuracode',
   releaseStatus: 'pre-release', // 'pre-release' | 'live'
   version: '0.1.0-preview',
   lastUpdated: '2026-11-05',
@@ -28,16 +29,32 @@ export const KURACODE_FACTS = {
 
   // Supported platforms & browser targets
   platforms: {
-    chromium: { name: 'Chromium', supported: true, browsers: ['Google Chrome', 'Microsoft Edge', 'Brave', 'Vivaldi', 'Arc', 'Opera'] },
+    chromium: {
+      name: 'Chromium',
+      supported: true,
+      browsers: ['Google Chrome', 'Microsoft Edge', 'Brave', 'Vivaldi', 'Arc', 'Opera'],
+    },
     firefox: { name: 'Mozilla Firefox', supported: true, browsers: ['Firefox Desktop'] },
     safari: { name: 'Apple Safari', supported: false, status: 'Planned' },
   },
 
   // Default keyboard shortcuts
   shortcuts: {
-    captureSelection: { mac: '⌥ + ⇧ + S', win: 'Alt + Shift + S', description: 'Quickly save selected code with provenance' },
-    openQuickSearch: { mac: '⌥ + ⇧ + Y', win: 'Alt + Shift + Y', description: 'Search and copy saved snippets from popup' },
-    triggerAction: { mac: '⌥ + ⇧ + K', win: 'Alt + Shift + K', description: 'Open snippet management palette' },
+    captureSelection: {
+      mac: '⌥ + ⇧ + S',
+      win: 'Alt + Shift + S',
+      description: 'Quickly save selected code with provenance',
+    },
+    openQuickSearch: {
+      mac: '⌥ + ⇧ + Y',
+      win: 'Alt + Shift + Y',
+      description: 'Search and copy saved snippets from popup',
+    },
+    triggerAction: {
+      mac: '⌥ + ⇧ + K',
+      win: 'Alt + Shift + K',
+      description: 'Open snippet management palette',
+    },
   },
 
   // Feature Status Table (Available, Coming soon, Planned)
@@ -65,7 +82,8 @@ export const KURACODE_FACTS = {
   // Privacy & Telemetry Stance
   telemetry: {
     enabledAtLaunch: false,
-    analyticsPolicy: 'No telemetry, zero analytics, zero cookies inside the extension at launch. Optional opt-in telemetry will be content-free.',
+    analyticsPolicy:
+      'No telemetry, zero analytics, zero cookies inside the extension at launch. Optional opt-in telemetry will be content-free.',
     localFirst: true,
     privateBrowsingPolicy: 'Data captured in incognito/private windows is never stored.',
   },
@@ -89,4 +107,3 @@ export const KURACODE_FACTS = {
 };
 
 export default KURACODE_FACTS;
-

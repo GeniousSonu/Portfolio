@@ -5,7 +5,7 @@ import WikiClient from './WikiClient';
 import styles from './wiki.module.css';
 
 export const metadata = buildMetadata({
-  title: 'Personal Wiki & Digital Garden — SK Sahinur Islam',
+  title: 'Personal Wiki & Digital Garden',
   description:
     'Digital garden, patent architecture breakdowns, systems design notes, WebRTC network topology, and Linux hardening specifications curated by SK Sahinur Islam.',
   path: '/wiki',

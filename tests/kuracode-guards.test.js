@@ -45,7 +45,7 @@ describe('KuraCode Guards & Compliance Tests', () => {
     expect(expiresDate.getTime()).toBeGreaterThan(now.getTime());
     expect(expiresDate.getTime()).toBeLessThan(oneYearFromNow.getTime());
 
-    const contactMatch = content.match(/Contact:\s*https:\/\/genioussonu\.me\/contact/);
+    const contactMatch = content.match(/Contact:\s*https:\/\/(www\.)?genioussonu\.me\/contact/);
     expect(contactMatch).not.toBeNull();
   });
 });

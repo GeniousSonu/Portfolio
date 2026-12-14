@@ -6,7 +6,7 @@ import { buildMetadata } from '@/lib/seo';
 import styles from './wefik.module.css';
 
 export const metadata = buildMetadata({
-  title: 'WEFIK — Agency Co-Founder & Technical Leadership | SK Sahinur Islam',
+  title: 'WEFIK — Agency Co-Founder & Technical Leadership',
   description:
     'Overview of digital technology agency WEFIK (Web Era for Innovation & Knowledge), co-founded by SK Sahinur Islam: 30+ client projects, Next.js web applications, UI/UX, and cloud deployments.',
   path: '/wefik',
@@ -204,7 +204,8 @@ export default function WefikPage() {
                 </div>
                 <h2 className={styles.agencySlogan}>&ldquo;Real Life Genie of Your Idea&rdquo;</h2>
                 <p className={styles.agencySubhead}>
-                  Full-stack web application development, UI implementation, and cloud deployment agency.
+                  Full-stack web application development, UI implementation, and cloud deployment
+                  agency.
                 </p>
               </div>
             </div>
@@ -305,10 +306,10 @@ export default function WefikPage() {
                 from founders, enterprises, and growing businesses into production systems.
               </p>
               <p>
-                As <strong>Co-Founder &amp; Technical Lead</strong>, I established the
-                agency&apos;s technical foundations. My direct responsibilities
-                encompass full-stack architecture, backend system design, database modeling, DevOps
-                automation, and ensuring clean code practices, security audits, and high performance.
+                As <strong>Co-Founder &amp; Technical Lead</strong>, I established the agency&apos;s
+                technical foundations. My direct responsibilities encompass full-stack architecture,
+                backend system design, database modeling, DevOps automation, and ensuring clean code
+                practices, security audits, and high performance.
               </p>
               <p>
                 Over more than 5 years of steady execution, WEFIK has partnered with clients across

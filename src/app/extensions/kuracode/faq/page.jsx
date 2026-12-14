@@ -8,7 +8,7 @@ export const metadata = {
   description:
     'Answers to frequently asked questions about KuraCode: local-first storage, automatic code cleaning, browser permissions, secret scanning, and release plans.',
   alternates: {
-    canonical: 'https://genioussonu.me/extensions/kuracode/faq',
+    canonical: 'https://www.genioussonu.me/extensions/kuracode/faq',
   },
   robots: {
     index: true,
@@ -52,18 +52,15 @@ export default function FaqPage() {
         <div className={styles.pageHeaderBadge}>DOCUMENTATION &amp; ANSWERS</div>
         <h1 className={styles.pageTitle}>Frequently Asked Questions</h1>
         <p className={styles.pageSubtitle}>
-          Technical answers concerning local-first architecture, automated code sanitization, browser permissions, and upcoming platforms.
+          Technical answers concerning local-first architecture, automated code sanitization,
+          browser permissions, and upcoming platforms.
         </p>
       </header>
 
       {/* Fast Category Navigation */}
       <nav className={styles.faqNavPills} aria-label="FAQ Category Navigation">
         {KURACODE_FAQS.map((category) => (
-          <a
-            key={category.id}
-            href={`#${category.id}`}
-            className={styles.faqNavPill}
-          >
+          <a key={category.id} href={`#${category.id}`} className={styles.faqNavPill}>
             {category.category} ({category.questions.length})
           </a>
         ))}
@@ -78,9 +75,7 @@ export default function FaqPage() {
                 <h2 className={styles.faqCategoryTitle}>{category.category}</h2>
                 <p className="text-xs text-text-muted mt-1">{category.description}</p>
               </div>
-              <span className={styles.faqCategoryBadge}>
-                {category.questions.length} items
-              </span>
+              <span className={styles.faqCategoryBadge}>{category.questions.length} items</span>
             </div>
 
             <div className={styles.faqAccordionList}>
@@ -108,39 +103,32 @@ export default function FaqPage() {
                         Review the complete privilege breakdown on the{' '}
                         <Link href="/extensions/kuracode/permissions">
                           Extension Permissions Page
-                        </Link>.
+                        </Link>
+                        .
                       </p>
                     )}
                     {item.id === 'storage-location' && (
                       <p className="mt-3 text-xs">
                         Read our detailed data isolation commitments in the{' '}
-                        <Link href="/extensions/kuracode/privacy">
-                          Privacy &amp; Data Policy
-                        </Link>.
+                        <Link href="/extensions/kuracode/privacy">Privacy &amp; Data Policy</Link>.
                       </p>
                     )}
                     {item.id === 'how-cleaning-works' && (
                       <p className="mt-3 text-xs">
                         Test the sanitizer on real sample code in the{' '}
-                        <Link href="/extensions/kuracode/demo">
-                          Interactive Demo Sandbox
-                        </Link>.
+                        <Link href="/extensions/kuracode/demo">Interactive Demo Sandbox</Link>.
                       </p>
                     )}
                     {item.id === 'cloud-sync-availability' && (
                       <p className="mt-3 text-xs">
                         Track upcoming milestones on the{' '}
-                        <Link href="/extensions/kuracode/roadmap">
-                          Product Roadmap
-                        </Link>.
+                        <Link href="/extensions/kuracode/roadmap">Product Roadmap</Link>.
                       </p>
                     )}
                     {item.id === 'bug-reports' && (
                       <p className="mt-3 text-xs">
                         Visit the{' '}
-                        <Link href="/extensions/kuracode/support">
-                          Support &amp; Issue Tracker
-                        </Link>{' '}
+                        <Link href="/extensions/kuracode/support">Support &amp; Issue Tracker</Link>{' '}
                         for contact and triage channels.
                       </p>
                     )}

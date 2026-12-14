@@ -4,11 +4,11 @@ import Image from 'next/image';
 import styles from './extensions.module.css';
 
 export const metadata = {
-  title: 'Browser Extensions — SK Sahinur Islam',
+  title: 'Browser Extensions',
   description:
     'Browser extensions for code capture, developer workflows, and web tools built by SK Sahinur Islam.',
   alternates: {
-    canonical: 'https://genioussonu.me/extensions',
+    canonical: 'https://www.genioussonu.me/extensions',
   },
 };
 
@@ -30,7 +30,8 @@ export default function ExtensionsIndexPage() {
         <header className={styles.pageHeader}>
           <h1 className={styles.pageTitle}>Browser Extensions</h1>
           <p className={styles.pageSubtitle}>
-            Client-side browser extensions built for code capture, workflow speed, and local privacy.
+            Client-side browser extensions built for code capture, workflow speed, and local
+            privacy.
           </p>
         </header>
 
@@ -132,7 +133,8 @@ export default function ExtensionsIndexPage() {
               Extension Architecture Principles
             </h2>
             <p className={styles.standardsDesc}>
-              Every extension published here adheres to strict browser security and user privacy standards.
+              Every extension published here adheres to strict browser security and user privacy
+              standards.
             </p>
           </div>
 
@@ -140,21 +142,24 @@ export default function ExtensionsIndexPage() {
             <div className={styles.standardCard}>
               <h3 className={styles.standardCardTitle}>Local-First Storage</h3>
               <p className={styles.standardCardDesc}>
-                Saved snippets and settings remain in your browser’s sandboxed local storage. No external accounts or central servers required.
+                Saved snippets and settings remain in your browser’s sandboxed local storage. No
+                external accounts or central servers required.
               </p>
             </div>
 
             <div className={styles.standardCard}>
               <h3 className={styles.standardCardTitle}>Zero Telemetry</h3>
               <p className={styles.standardCardDesc}>
-                Extensions do not inject analytics scripts, tracking pixels, or third-party advertising SDKs into your browsing tabs.
+                Extensions do not inject analytics scripts, tracking pixels, or third-party
+                advertising SDKs into your browsing tabs.
               </p>
             </div>
 
             <div className={styles.standardCard}>
               <h3 className={styles.standardCardTitle}>Manifest V3 Compliance</h3>
               <p className={styles.standardCardDesc}>
-                Built strictly on modern browser extension standards with explicit permission scoping and zero remote executable code.
+                Built strictly on modern browser extension standards with explicit permission
+                scoping and zero remote executable code.
               </p>
             </div>
           </div>

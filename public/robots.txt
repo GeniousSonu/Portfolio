@@ -1,7 +1,0 @@
-User-agent: *
-Allow: /
-Disallow: /studio/
-Disallow: /studio-login
-Disallow: /api/
-
-Sitemap: https://genioussonu.me/sitemap.xml

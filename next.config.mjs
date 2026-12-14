@@ -1,7 +1,8 @@
 import { execSync } from 'node:child_process';
 import { withSentryConfig } from '@sentry/nextjs/config';
 
-let gitCommitSha = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || process.env.NEXT_PUBLIC_BUILD_ID;
+let gitCommitSha =
+  process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) || process.env.NEXT_PUBLIC_BUILD_ID;
 if (!gitCommitSha) {
   try {
     gitCommitSha = execSync('git rev-parse --short HEAD').toString().trim();
@@ -24,6 +25,11 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'res.cloudinary.com',
+      },
+      {
+        // WordPress.org plugin screenshots
+        protocol: 'https',
+        hostname: 'ps.w.org',
       },
     ],
   },

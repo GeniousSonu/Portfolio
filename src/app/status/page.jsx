@@ -5,12 +5,16 @@ import styles from './status.module.css';
 export const revalidate = 300; // 5-minute server-side cache to conserve API quota
 
 export const metadata = {
-  title: 'System Health & Service Status — SK Sahinur Islam',
-  description: 'Real-time operational status and response latencies for core services powering genioussonu.me.',
+  alternates: { canonical: '/status' },
+  title: 'System Health & Service Status',
+  description:
+    'Real-time operational status and response latencies for core services powering genioussonu.me.',
   openGraph: {
+    images: [{ url: '/hero/og-solar-node.png', width: 1200, height: 630 }],
     title: 'System Health & Status — SK Sahinur Islam',
-    description: 'Real-time operational health checks for Supabase, Telegram, Resend, and edge services.',
-    url: 'https://genioussonu.me/status',
+    description:
+      'Real-time operational health checks for Supabase, Telegram, Resend, and edge services.',
+    url: 'https://www.genioussonu.me/status',
   },
 };
 
@@ -134,8 +138,8 @@ export default async function StatusPage() {
   const overallText = hasErrors
     ? 'Partial Service Interruption'
     : hasDegraded
-    ? 'Degraded Performance'
-    : 'All Core Systems Operational';
+      ? 'Degraded Performance'
+      : 'All Core Systems Operational';
 
   const lastCheckedTime = new Date().toLocaleTimeString('en-US', {
     timeZone: 'Asia/Kolkata',
@@ -156,7 +160,8 @@ export default async function StatusPage() {
           </div>
           <h1 className={styles.title}>System Status</h1>
           <p className={styles.subtitle}>
-            Live operational health check and response latency metrics for third-party relays, databases, and core APIs.
+            Live operational health check and response latency metrics for third-party relays,
+            databases, and core APIs.
           </p>
         </header>
 
@@ -172,9 +177,7 @@ export default async function StatusPage() {
             />
             <span className={styles.overallTitle}>{overallText}</span>
           </div>
-          <span className={styles.lastUpdated}>
-            Checked at {lastCheckedTime} IST · 5m Cache
-          </span>
+          <span className={styles.lastUpdated}>Checked at {lastCheckedTime} IST · 5m Cache</span>
         </div>
 
         {/* Service Rows */}
@@ -187,18 +190,18 @@ export default async function StatusPage() {
             const dotClass = isOp
               ? styles.dotOperational
               : isDeg
-              ? styles.dotDegraded
-              : isErr
-              ? styles.dotError
-              : styles.dotNeutral;
+                ? styles.dotDegraded
+                : isErr
+                  ? styles.dotError
+                  : styles.dotNeutral;
 
             const badgeClass = isOp
               ? styles.statusOperational
               : isDeg
-              ? styles.statusDegraded
-              : isErr
-              ? styles.statusError
-              : styles.statusNeutral;
+                ? styles.statusDegraded
+                : isErr
+                  ? styles.statusError
+                  : styles.statusNeutral;
 
             return (
               <div key={svc.name} className={styles.serviceRow}>
@@ -214,9 +217,7 @@ export default async function StatusPage() {
                   {typeof svc.latency === 'number' && (
                     <span className={styles.latencyBadge}>{svc.latency}ms</span>
                   )}
-                  <span className={`${styles.statusBadge} ${badgeClass}`}>
-                    {svc.label}
-                  </span>
+                  <span className={`${styles.statusBadge} ${badgeClass}`}>{svc.label}</span>
                 </div>
               </div>
             );
@@ -227,7 +228,10 @@ export default async function StatusPage() {
         <aside className={styles.policyNotice}>
           <h3 className={styles.policyTitle}>Quota-Conserving Health Check Architecture</h3>
           <p>
-            Health probes are executed server-side and cached with a 5-minute Incremental Static Regeneration (ISR) window. This ensures high availability without exhausting free-tier rate allocations or generating unnecessary upstream traffic. Probe failures are sanitized on the client and captured in server-side logs for debugging.
+            Health probes are executed server-side and cached with a 5-minute Incremental Static
+            Regeneration (ISR) window. This ensures high availability without exhausting free-tier
+            rate allocations or generating unnecessary upstream traffic. Probe failures are
+            sanitized on the client and captured in server-side logs for debugging.
           </p>
         </aside>
       </main>

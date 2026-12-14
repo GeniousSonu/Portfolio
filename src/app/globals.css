@@ -82,7 +82,7 @@
   --sec-01-bg: #0f5a47; /* Deep Emerald */
   --sec-02-bg: #442c6e; /* Royal Indigo */
   --sec-03-bg: #d91b38; /* Vivid Crimson */
-  --sec-04-bg: #e10686; /* Electric Magenta */
+  --sec-04-bg: #c80577; /* Electric Magenta (deepened for AA text contrast) */
   --sec-05-bg: #6e1d52; /* Festive Plum */
   --sec-06-bg: #f9841a; /* Bright Tangerine */
   --sec-07-bg: #2b3530; /* Tactical Forest Charcoal */
@@ -158,6 +158,14 @@ html[data-theme='light'] {
   --gold-bright: #b8860b;
   --signal: #0b8058;
   --signal-dim: #056644;
+  /* Status hues darkened for AA contrast on the cream day palette */
+  --green: #047857;
+  --amber: #a15c07;
+  --blue: #0369a1;
+  --red: #b42318;
+  --purple: #7e22ce;
+  --silver: #5c5449;
+  --silver-bright: #16130f;
 
   /* ─── The Solar Node Tokens (Golden Hour) ─── */
   --sn-sky-top: #fdf6ee;
@@ -3760,14 +3768,14 @@ body.mobile-nav-active [class*='backdrop'] {
 }
 
 .cookie-btn-decline {
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #cbd5e1;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
 }
 
 .cookie-btn-decline:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+  background: var(--border-dim);
+  color: var(--text-primary);
 }
 
 .cookie-btn-manage {
@@ -3781,7 +3789,7 @@ body.mobile-nav-active [class*='backdrop'] {
 }
 
 .cookie-btn-manage:hover {
-  color: #10b981;
+  color: var(--green);
 }
 
 /* Preferences Toggle Modal View */

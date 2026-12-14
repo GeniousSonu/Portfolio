@@ -93,7 +93,7 @@
   font-size: 0.72rem;
   padding: 0.2rem 0.55rem;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--border-dim);
   color: var(--text-muted);
   border: 1px solid var(--border-hairline);
 }
@@ -152,13 +152,13 @@
 }
 
 .actionBtnGhost {
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--border-dim);
   color: var(--text-primary);
   border: 1px solid var(--border-hairline);
 }
 
 .actionBtnGhost:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--border-dim);
   border-color: var(--border-brass);
   color: var(--gold);
   transform: translateY(-2px);
@@ -187,7 +187,9 @@
   border-radius: var(--radius-sm);
   padding: 1.25rem 1rem;
   text-align: center;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .metricCard:hover {
@@ -302,7 +304,9 @@
   padding: 1.35rem;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .serviceCard:hover {
@@ -345,7 +349,7 @@
 }
 
 .deliverablesList {
-  background: rgba(0, 0, 0, 0.2);
+  background: var(--surface-card);
   border: 1px solid var(--border-hairline);
   border-radius: var(--radius-sm);
   padding: 0.75rem;
@@ -400,7 +404,7 @@
   font-size: 0.68rem;
   padding: 0.2rem 0.5rem;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--border-dim);
   color: var(--text-muted);
   border: 1px solid var(--border-hairline);
 }
@@ -420,7 +424,9 @@
   padding: 1.35rem;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .caseCard:hover {
@@ -520,7 +526,7 @@
   font-family: var(--font-mono);
   padding: 0.25rem 0.55rem;
   border-radius: var(--radius-sm);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--border-dim);
   color: var(--text-primary);
   border: 1px solid var(--border-hairline);
 }

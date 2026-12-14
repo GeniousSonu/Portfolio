@@ -5,9 +5,10 @@ import { KURACODE_PERMISSIONS } from '@/data/kuracode/permissions';
 
 export const metadata = {
   title: 'KuraCode Browser Permissions & Disclosures',
-  description: 'Detailed explanation of why KuraCode requests activeTab, contextMenus, and storage permissions.',
+  description:
+    'Detailed explanation of why KuraCode requests activeTab, contextMenus, and storage permissions.',
   alternates: {
-    canonical: 'https://genioussonu.me/extensions/kuracode/permissions',
+    canonical: 'https://www.genioussonu.me/extensions/kuracode/permissions',
   },
 };
 
@@ -16,7 +17,9 @@ export default function PermissionsPage() {
     <div className="max-w-4xl mx-auto py-8">
       {/* Breadcrumbs */}
       <nav className={styles.breadcrumbs} aria-label="Breadcrumb">
-        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>KuraCode</Link>
+        <Link href="/extensions/kuracode" className={styles.breadcrumbLink}>
+          KuraCode
+        </Link>
         <span className={styles.breadcrumbSeparator}>/</span>
         <span className={styles.breadcrumbCurrent}>Permissions</span>
       </nav>
@@ -54,15 +57,9 @@ export default function PermissionsPage() {
           <tbody className="divide-y divide-border/60">
             {KURACODE_PERMISSIONS.permissions.map((item, idx) => (
               <tr key={idx} className="hover:bg-surface-2/40 transition-colors">
-                <td className="p-4 font-mono font-bold text-emerald-400">
-                  {item.permission}
-                </td>
-                <td className="p-4 text-text-secondary leading-relaxed">
-                  {item.justification}
-                </td>
-                <td className="p-4 text-xs font-mono text-text-muted">
-                  {item.dataAccessed}
-                </td>
+                <td className="p-4 font-mono font-bold text-emerald-400">{item.permission}</td>
+                <td className="p-4 text-text-secondary leading-relaxed">{item.justification}</td>
+                <td className="p-4 text-xs font-mono text-text-muted">{item.dataAccessed}</td>
                 <td className="p-4 font-mono text-xs text-text-primary">
                   {item.transmittedRemotely}
                 </td>
@@ -74,4 +71,3 @@ export default function PermissionsPage() {
     </div>
   );
 }
-

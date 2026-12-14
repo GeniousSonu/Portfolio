@@ -5,13 +5,14 @@ import { ALL_PLUGINS } from '@/config/plugin';
 import styles from './plugin.module.css';
 
 export const metadata = {
-  title: 'WordPress Plugins & Tools — SK Sahinur Islam',
+  title: 'WordPress Plugins & Tools',
   description:
     'Open-source WordPress plugins, enterprise security auditing utilities, and site hardening tools built by SK Sahinur Islam.',
   alternates: {
     canonical: 'https://www.genioussonu.me/plugin',
   },
   openGraph: {
+    images: [{ url: '/hero/og-solar-node.png', width: 1200, height: 630 }],
     title: 'WordPress Plugins & Tools — SK Sahinur Islam',
     description:
       'Open-source WordPress plugins, enterprise security auditing utilities, and site hardening tools built by SK Sahinur Islam.',
@@ -50,7 +51,8 @@ export default function PluginIndexPage() {
           </div>
           <h1 className={styles.title}>WordPress Plugins</h1>
           <p className={styles.subtitle}>
-            Security auditing utilities and site administration tools built for client and production WordPress sites.
+            Security auditing utilities and site administration tools built for client and
+            production WordPress sites.
           </p>
         </header>
 
@@ -102,10 +104,7 @@ export default function PluginIndexPage() {
                   <span>Explore Plugin</span>
                   <span aria-hidden="true">→</span>
                 </Link>
-                <Link
-                  href={`/plugin/${plugin.slug}/docs`}
-                  className={styles.btnSecondary}
-                >
+                <Link href={`/plugin/${plugin.slug}/docs`} className={styles.btnSecondary}>
                   Documentation
                 </Link>
                 <a
