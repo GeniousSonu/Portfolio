@@ -58,19 +58,19 @@ Production web portfolio and technical knowledge hub engineered by **SK Sahinur 
 
 ## 🛠️ Technology Stack
 
-| Layer | Technology | Function |
-| :--- | :--- | :--- |
-| **Framework** | Next.js 16 (App Router) | Hybrid rendering, server routes, image optimization |
-| **UI Model** | React 19 | Declarative state, modern hooks, server components |
-| **Styling** | Vanilla CSS + Design Tokens | Custom theme variables, responsive grid, zero utility overhead |
-| **Smooth Scroll** | Lenis | Hardware-calibrated desktop smooth scroll |
-| **Animation Engine** | GSAP 3 (ScrollTrigger, TextPlugin) | Responsive card pinning, stagger reveals, magnetic buttons |
-| **3D Graphics** | Three.js & Globe.gl | Interactive WebGL globe visualization |
-| **Content Management** | Sanity.io (v3 Embedded Studio) | Headless blog, category taxonomy, and author management |
-| **Database** | Supabase (PostgreSQL) | Structured persistence and relational storage |
-| **Media Delivery** | Cloudinary | Global media CDN, automated WebP/AVIF format transcoding |
-| **Email Delivery** | Resend | Transactional contact form dispatch |
-| **Deployment** | Vercel Edge Platform | Global CDN distribution and edge compute |
+| Layer                  | Technology                         | Function                                                       |
+| :--------------------- | :--------------------------------- | :------------------------------------------------------------- |
+| **Framework**          | Next.js 16 (App Router)            | Hybrid rendering, server routes, image optimization            |
+| **UI Model**           | React 19                           | Declarative state, modern hooks, server components             |
+| **Styling**            | Vanilla CSS + Design Tokens        | Custom theme variables, responsive grid, zero utility overhead |
+| **Smooth Scroll**      | Lenis                              | Hardware-calibrated desktop smooth scroll                      |
+| **Animation Engine**   | GSAP 3 (ScrollTrigger, TextPlugin) | Responsive card pinning, stagger reveals, magnetic buttons     |
+| **3D Graphics**        | Three.js & Globe.gl                | Interactive WebGL globe visualization                          |
+| **Content Management** | Sanity.io (v3 Embedded Studio)     | Headless blog, category taxonomy, and author management        |
+| **Database**           | Supabase (PostgreSQL)              | Structured persistence and relational storage                  |
+| **Media Delivery**     | Cloudinary                         | Global media CDN, automated WebP/AVIF format transcoding       |
+| **Email Delivery**     | Resend                             | Transactional contact form dispatch                            |
+| **Deployment**         | Vercel Edge Platform               | Global CDN distribution and edge compute                       |
 
 ---
 
@@ -78,7 +78,7 @@ Production web portfolio and technical knowledge hub engineered by **SK Sahinur 
 
 ### Prerequisites
 
-- Node.js 18.18+ or 20+
+- Node.js 22.12+ (matches CI and the Vitest 5 requirement)
 - npm 9+
 
 ### Setup Instructions
