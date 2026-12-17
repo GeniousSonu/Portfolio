@@ -28,14 +28,8 @@ export function getPersonEntity() {
     email: 'mailto:sahinurislamm2002@gmail.com',
     jobTitle: 'Senior Web Application Developer & Network Engineer',
     description:
-      'Senior Web Application Developer at Ib Arts, Co-Founder of WEFIK, Systems Administrator, and IoT Patent Holder.',
+      'Senior Web Application Developer, Co-Founder of WEFIK, Systems Administrator, and IoT Patent Holder.',
     worksFor: [
-      {
-        '@type': 'Organization',
-        name: 'Ib Arts',
-        role: 'Senior Web Application Developer',
-        startDate: '2026-07',
-      },
       {
         '@type': 'Organization',
         name: 'WEFIK',

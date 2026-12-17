@@ -24,13 +24,13 @@ const DEFAULT_FAQ_CONTEXT = [
     category: 'career',
     question: 'Who is SK Sahinur Islam?',
     answer:
-      'SK Sahinur Islam is a Senior Web Application Developer at Ib Arts, Co-Founder of WEFIK, and an IT Engineer based in Kolkata, India. He holds an Indian IoT patent in vaccine preservation and specializes in backend architecture, DevOps, Node.js, Next.js, and cloud systems.',
+      'SK Sahinur Islam is a Senior Web Application Developer, Co-Founder of WEFIK, and an IT Engineer based in Kolkata, India. He holds an Indian IoT patent in vaccine preservation and specializes in backend architecture, DevOps, Node.js, Next.js, and cloud systems.',
   },
   {
     category: 'career',
     question: 'Where does Sahinur work currently?',
     answer:
-      'Sahinur is currently a Senior Web Application Developer at Ib Arts, where he builds scalable enterprise systems, REST APIs, and automated cloud workflows.',
+      'Sahinur is currently a Senior Web Application Developer who builds scalable enterprise systems, REST APIs, and automated cloud workflows.',
   },
   {
     category: 'career',
@@ -622,7 +622,7 @@ export async function POST(req) {
       `[CHATBOT_ROUTING] Query: "${rawMessage.slice(0, 40)}" -> Handled by: GEMINI (${matchedCount} FAQ matches)`
     );
 
-    const systemPrompt = `You are genious.exe, the portfolio assistant for SK Sahinur Islam. Sahinur is a Senior Web Application Developer at Ib Arts, Co-Founder of WEFIK, and an IT Engineer based in Kolkata, India.
+    const systemPrompt = `You are genious.exe, the portfolio assistant for SK Sahinur Islam. Sahinur is a Senior Web Application Developer, Co-Founder of WEFIK, and an IT Engineer based in Kolkata, India.
 
 ROLE & OBJECTIVE:
 Answer user questions about Sahinur's background, engineering career, tech stack, IoT vaccine patent, projects, and reading list accurately and concisely based on the FAQ context below.
@@ -775,7 +775,7 @@ Example: "Sahinur holds an Indian Patent (Patent No. 544062) for an IoT-based re
   );
 
   const openRouterSystemPrompt = `You are genious.exe, an assistant on SK Sahinur Islam's portfolio site.
-Sahinur is a Senior Web Application Developer at Ib Arts, Co-Founder of WEFIK, and an IT Engineer based in Kolkata, India.
+Sahinur is a Senior Web Application Developer, Co-Founder of WEFIK, and an IT Engineer based in Kolkata, India.
 
 ROLE & OBJECTIVE:
 Answer user questions helpfully, concisely, and factually.

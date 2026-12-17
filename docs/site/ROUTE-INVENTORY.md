@@ -12,7 +12,7 @@
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `/` | `src/app/page.js` | Client / Dynamic shell | Main Landing & Operator Console | Real | Yes (Home / Logo) |
 | `/#about` | `src/app/page.js` (`#about`) | Client section | Operator bio, education & certifications overview | Real | Yes (About) |
-| `/#experience` | `src/app/page.js` (`#experience`) | Client section | Pinned career timeline (Ib Arts, WEFIK, ARC) | Real | Yes (Work) |
+| `/#experience` | `src/app/page.js` (`#experience`) | Client section | Pinned career timeline (WEFIK, ARC) | Real | Yes (Work) |
 | `/#projects` | `src/app/page.js` (`#projects`) | Client section | Selected works & patent cold-chain card | Real | Yes (Work) |
 | `/#skills` | `src/app/page.js` (`#skills`) | Client section | Core competencies & tech matrices | Real | No (Anchor) |
 | `/#certifications`| `src/app/page.js` (`#certifications`)| Client section | 30+ verified security & cloud credentials | Real | Yes (About) |

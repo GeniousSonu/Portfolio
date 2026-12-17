@@ -12,7 +12,7 @@
 - **Full Legal Name**: SK Sahinur Islam
 - **Professional Aliases**: Genious Sonu, Sonu, Sahinur
 - **Primary Roles**:
-  - Senior Web Application Developer at **Ib Arts** (Jul 2026 – Present) — leading backend architecture, REST API design, DevOps pipelines, containerized deployments, and cloud infrastructure.
+  - Senior Web Application Developer (Jul 2026 – Present) — leading backend architecture, REST API design, DevOps pipelines, containerized deployments, and cloud infrastructure.
   - Co-Founder at **WEFIK** (Mar 2021 – Present) — directing technical delivery for 30+ international web and mobile applications across clients in 5+ countries.
   - Freelance Full-Stack Developer on **Upwork** (Apr 2025 – Present) — specialized in high-performance web applications, Shopify, WordPress, Laravel, and AI integrations.
   - Former QA Engineer at **ARC Document Solutions** (Sep 2025 – Jun 2026) — validated document processing pipelines, OCR integrity, and regression testing.
