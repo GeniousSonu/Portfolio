@@ -70,9 +70,9 @@ export default function AboutV3() {
               <p>
                 I&apos;m an IT Engineer and Senior Web Application Developer from Kolkata, India
                 with a B.Tech in Information Technology from Guru Nanak Institute of Technology
-                (CGPA: 8.17). Currently, I serve as Senior Web Application Developer, leading
-                backend architecture and DevOps systems. Since 2021, I&apos;ve co-founded digital
-                agency WEFIK, led dev teams in esports, interned in document QA at ARC, and
+                (CGPA: 8.17). Currently, I serve as Senior Web Application Developer at Ib Arts,
+                leading backend architecture and DevOps systems. Since 2021, I&apos;ve co-founded
+                digital agency WEFIK, led dev teams in esports, interned in document QA at ARC, and
                 engineered software for global clients.
               </p>
               <p>

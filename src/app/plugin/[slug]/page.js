@@ -702,9 +702,9 @@ export default async function PluginLandingPage({ params }) {
             <div className={styles.authorInfo}>
               <h2 className={styles.authorName}>{PLUGIN_CONFIG.author}</h2>
               <p className={styles.authorBio}>
-                Senior Web Application Developer, Co-Founder of WEFIK, and IT Engineer. Author of
-                GeniousSonu Site Checkup, focusing on scalable backend systems, WordPress security
-                hardening, and agency DevOps workflows.
+                Senior Web Application Developer at Ib Arts, Co-Founder of WEFIK, and IT Engineer.
+                Author of GeniousSonu Site Checkup, focusing on scalable backend systems, WordPress
+                security hardening, and agency DevOps workflows.
               </p>
               <div className={styles.authorLinks}>
                 <a

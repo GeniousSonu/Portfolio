@@ -39,7 +39,7 @@ export default function AboutPage() {
                 </div>
                 <div className={styles.profileMeta}>
                   <h2 className={styles.ownerName}>SK Sahinur Islam</h2>
-                  <p className={styles.ownerRole}>Senior Web Application Developer</p>
+                  <p className={styles.ownerRole}>Senior Web Application Developer at Ib Arts</p>
                 </div>
               </div>
 
@@ -47,6 +47,10 @@ export default function AboutPage() {
                 <div className={styles.factItem}>
                   <dt className={styles.factLabel}>Role</dt>
                   <dd className={styles.factValue}>Senior Web Application Developer</dd>
+                </div>
+                <div className={styles.factItem}>
+                  <dt className={styles.factLabel}>Company</dt>
+                  <dd className={styles.factValue}>Ib Arts</dd>
                 </div>
                 <div className={styles.factItem}>
                   <dt className={styles.factLabel}>Co-founder</dt>
@@ -189,7 +193,8 @@ export default function AboutPage() {
                     operating systems, and distributed backend architectures.
                   </p>
                   <p>
-                    Currently, I work as <strong>Senior Web Application Developer</strong>, leading
+                    Currently, I work as{' '}
+                    <strong>Senior Web Application Developer at Ib Arts</strong>, where I lead
                     backend architecture, API scalability, and cloud deployments. My daily
                     responsibilities center on architecting Next.js applications, building
                     microservices with Node.js and Laravel, managing PostgreSQL and MongoDB

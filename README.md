@@ -33,7 +33,7 @@ Production web portfolio and technical knowledge hub engineered by **SK Sahinur 
 
 ### Key Highlights
 
-- 🛠️ **Current Role**: Senior Web Application Developer (Jul 2026 – Present), building scalable backend architecture, distributed systems, and cloud infrastructure.
+- 🛠️ **Current Role**: Senior Web Application Developer at **Ib Arts** (Jul 2026 – Present), building scalable backend architecture, distributed systems, and cloud infrastructure.
 - 🚀 **Entrepreneurship**: Co-Founder at **WEFIK** (Mar 2021 – Present), directing end-to-end technical delivery for 30+ international web and mobile applications.
 - 📜 **Granted Patent**: Solar-Powered IoT Vaccine Preservation System with real-time MQTT telemetry (Patent No. 202531060002 A).
 - 🎓 **Credentials**: 30+ professional certifications across CompTIA A+, TryHackMe, Coursera (IBM, Duke, UC Irvine), and LinkedIn Learning.

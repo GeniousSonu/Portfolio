@@ -7,6 +7,16 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 /* ── Current Roles Data ── */
 export const CURRENT_ROLES = [
   {
+    company: 'Ib Arts',
+    type: 'Full-time · On-site',
+    role: 'Senior Web Application Developer',
+    date: 'Jul 2026 – Present',
+    duration: '2 mos',
+    logo: '/logo/ibarts.png',
+    desc: 'Driving backend architecture and DevOps infrastructure for production-grade web applications. Designing scalable RESTful APIs, optimizing CI/CD pipelines, managing containerized deployments, and ensuring high-availability server configurations. Collaborating cross-functionally to bridge frontend delivery with reliable backend systems.',
+    tags: ['Node.js', 'Express', 'Docker', 'CI/CD', 'AWS', 'MongoDB', 'PostgreSQL', 'DevOps'],
+  },
+  {
     company: 'Upwork',
     type: 'Freelance · Remote',
     role: 'Freelance Full-Stack Developer & Web Solutions Specialist',

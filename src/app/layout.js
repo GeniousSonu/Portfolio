@@ -21,7 +21,7 @@ export const metadata = {
     template: '%s | SK Sahinur Islam (Genious Sonu)',
   },
   description:
-    'Official portfolio of SK Sahinur Islam (Genious Sonu, Sahinur) — Senior Web Application Developer, Co-Founder of WEFIK, Patent Holder, and IT Engineer. Explore full stack projects, backend architecture, and engineering articles.',
+    'Official portfolio of SK Sahinur Islam (Genious Sonu, Sahinur) — Senior Web Application Developer at Ib Arts, Co-Founder of WEFIK, Patent Holder, and IT Engineer. Explore full stack projects, backend architecture, and engineering articles.',
   keywords: [
     'SK Sahinur Islam',
     'Sahinur Islam',
@@ -33,6 +33,7 @@ export const metadata = {
     'Sahinur Islam portfolio',
     'Sonu portfolio',
     'Senior Web Application Developer',
+    'Ib Arts',
     'WEFIK Co-Founder',
     'Full Stack Developer Kolkata',
     'Backend Developer',
@@ -62,7 +63,7 @@ export const metadata = {
     url: 'https://www.genioussonu.me',
     title: 'SK Sahinur Islam (Genious Sonu) — Full Stack Developer & IT Engineer Portfolio',
     description:
-      'Official portfolio of SK Sahinur Islam (Genious Sonu, Sahinur) — Senior Web Application Developer, Co-Founder of WEFIK, and IoT Patent Holder.',
+      'Official portfolio of SK Sahinur Islam (Genious Sonu, Sahinur) — Senior Web Application Developer at Ib Arts, Co-Founder of WEFIK, and IoT Patent Holder.',
     images: [
       {
         url: '/hero/og-solar-node.png',
@@ -83,7 +84,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'SK Sahinur Islam (Genious Sonu) — Full Stack Developer & IT Engineer Portfolio',
     description:
-      'Official portfolio of SK Sahinur Islam (Genious Sonu, Sahinur) — Senior Web Application Developer, Co-Founder of WEFIK, and IoT Patent Holder.',
+      'Official portfolio of SK Sahinur Islam (Genious Sonu, Sahinur) — Senior Web Application Developer at Ib Arts, Co-Founder of WEFIK, and IoT Patent Holder.',
     creator: '@GeniousSonu',
     images: ['/hero/og-solar-node.png'],
   },

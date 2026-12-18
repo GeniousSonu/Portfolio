@@ -231,7 +231,7 @@ A production full-stack web platform combining a portfolio, a headless-CMS blog 
 | ---- | ------------- | ---------- | --------------------- |
 | FR-LAND-01 | Boot preloader shows multilingual typewriter greetings (Bengali, Hindi, Japanese, Russian, Arabic, English) once per browser session | MUST | Given a first visit in a session, the sequence plays and sets `hasBootedInSession`; given a return visit or bfcache restore, it is skipped; total duration ≤ 2.5s; skippable by keypress or tap |
 | FR-LAND-02 | Hero presents headline, availability badge, and CTAs (Get in Touch, Explore Architecture, Download Resume) | MUST | CTAs are keyboard reachable; resume downloads a PDF ≤ 1 MB |
-| FR-LAND-03 | About section summarizes experience, leadership (WEFIK) and patent | MUST | Content editable without code change (COULD move to Sanity in a later release) |
+| FR-LAND-03 | About section summarizes experience, leadership (Ib Arts, WEFIK) and patent | MUST | Content editable without code change (COULD move to Sanity in a later release) |
 | FR-LAND-04 | Experience timeline with desktop card stacking (GSAP ScrollTrigger + Lenis) | MUST | On touch or reduced-motion, degrades to a normal vertical list; no scroll-jank (INP within budget) |
 | FR-LAND-05 | Projects showcase with technology filters (Full-Stack, Backend, IoT/Cloud, WordPress/Shopify) and detail modals | MUST | Filter changes in ≤ 100ms; modals registered through `openOverlay` |
 | FR-LAND-06 | Certifications and patent ledger (Indian Patent No. 544062; 30+ credentials) | MUST | Each credential links to a verification URL where one exists |

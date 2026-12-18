@@ -81,12 +81,12 @@ VALUES
   (
     'career',
     'Who is SK Sahinur Islam?',
-    'SK Sahinur Islam is a Senior Web Application Developer, Co-Founder of WEFIK, and an IT Engineer based in Kolkata, India. He holds an IoT patent in vaccine preservation and specializes in backend architecture, DevOps, and cloud systems.'
+    'SK Sahinur Islam is a Senior Web Application Developer at Ib Arts, Co-Founder of WEFIK, and an IT Engineer based in Kolkata, India. He holds an IoT patent in vaccine preservation and specializes in backend architecture, DevOps, and cloud systems.'
   ),
   (
     'career',
     'Where does Sahinur work currently?',
-    'Sahinur is currently a Senior Web Application Developer who builds scalable enterprise systems, REST APIs, and automated cloud workflows.'
+    'Sahinur is currently a Senior Web Application Developer at Ib Arts, where he builds scalable enterprise systems, REST APIs, and automated cloud workflows.'
   ),
   (
     'tech_stack',
